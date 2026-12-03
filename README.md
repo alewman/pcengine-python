@@ -1,5 +1,10 @@
 # pcengine-python
 
+> **Lineage:** huc6280-python (the CPU) → **pcengine-python** → pcengine-rust → pcengine-rust-fast →
+> play-pce · supergrafx-python and pcenginecd-python build on it · fixes start in
+> pcengine-python and flow down by merges ·
+> [family charter](https://github.com/alewman/emulator-lineage/blob/main/docs/charter.md)
+
 Public at https://github.com/alewman/pcengine-python since 2026-11-05 (published by Claude Sonnet 5.5
 for alewman; no ROMs, System Card or other BIOS are included, bring your own).
 
@@ -13,7 +18,8 @@ sockets** for add-on boards.
 
 **Status (2026-11-12, release 0.2.0): built; milestones M1 to M5 are closed.** It is a reference
 board: correct first, slower than real time (see [docs/start-here.md](docs/start-here.md)
-"Performance"). Every fact in [`docs/`](docs/README.md) has its source and tier; nothing here was
+"Performance"). Every rung with its command, count, commit and date is in
+[docs/status.md](docs/status.md). Every fact in [`docs/`](docs/README.md) has its source and tier; nothing here was
 run on a real console.
 
 | Milestone | Result | Record |
@@ -21,7 +27,7 @@ run on a real console.
 | M1 clocks, timer, interrupts, raster | closed as a **documented provisional**: Covell's CPU timing test (the only hardware-photographed judge) is drawn with its splits within 0.6 to 6.6 dots of the photographs, not within the one cycle the exit asked for | [m1-record](docs/m1-record.md) |
 | M2 background, M3 sprites | 18 titles (27 pictures) pixel-identical to Mesen2 and Beetle PCE at the 9-bit palette value | [m2](docs/m2-record.md), [m3](docs/m3-record.md) |
 | M4 PSG | reproduces MAME's and Mednafen's chips step for step, each with its own switches, on five games (emulator tier only) | [m4-record](docs/m4-record.md) |
-| M5 mappers, library sweep, lockstep | all 179 library HuCards at frames 300 and 600: **170 identical** to Mesen2, 9 different (3 for the missing backup RAM of a bare console, 6 triaged); lockstep with Mednafen holds for 20 million instructions on R-Type and stops earlier on five other games, for named reasons | [m5-record](docs/m5-record.md), [m5-lockstep-record](docs/m5-lockstep-record.md) |
+| M5 mappers, library sweep, lockstep | all 179 library HuCards at frames 300 and 600, after the clean rewrite of 2026-11-19: **168 identical** to Mesen2, 11 different (before the rewrite 170 and 9; the two regressions, Barbarian (Atari ST) and Pac-Land, are open); lockstep with Mednafen, 2 million instructions a game, stops between 187 and 144,983 instructions, for named reasons (before the rewrite R-Type held for 20 million) | [restart](docs/restart.md), [m5-record](docs/m5-record.md), [m5-lockstep-record](docs/m5-lockstep-record.md) |
 | Save states | a saved and loaded run continues bus cycle for bus cycle on 18 of 18 titles | [start-here](docs/start-here.md) "Save states" |
 
 250 tests on CPython and PyPy; CI runs them on PyPy 3.11.
