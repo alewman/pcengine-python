@@ -120,6 +120,10 @@ def fetch_files(verify_only: bool) -> int:
 def fetch_repos(verify_only: bool) -> int:
     problems = 0
     for entry in json.loads(REPOS.read_text(encoding="utf-8")):
+        if entry.get("withdrawn"):
+            # Kept as a record of the pin; never fetched into this MIT repository.
+            print(f"withdrawn {entry['path']} ({entry['withdrawn'][:10]})")
+            continue
         path = ROOT / entry["path"]
         if path.exists():
             head = subprocess.run(

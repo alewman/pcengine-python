@@ -48,7 +48,7 @@ table. They are the judge for "what a register is for"; they are **not** a timin
 | "CD Unit SCH.pdf" | MiSTer `docs/` | **an Altium redraw dated 2020-06 titled "New Output"**: a community reverse-engineered schematic, not NEC's (metadata read with `pdfinfo`); useful as a netlist-level guide to the CD unit |
 | `Super CD-ROM2 System V3.00 (J).ASM` | MiSTer `docs/` | a commented disassembly of the BIOS; community |
 | pce-devel: `PCE_Controller_Info`, `PCE_Soundtest`, `PCE_Games_with_Bugs`, `PCECD_seek`, `TG16_Palette`, `icc_palettes` | `reference/src/*` | measurements and tests by the community; provenance per repository, **not read in this phase** except as listed |
-| 240p Test Suite source (PCE: HuCard, CD, SCD) | `reference/src/240pTestSuite` | needs the HuC toolchain (`reference/src/huc`) to build; no stable URL for prebuilt ROMs; not built |
+| 240p Test Suite source (PCE: HuCard, CD, SCD) | `reference/src/240pTestSuite` (pin withdrawn 2026-12-03, GPL-2.0 source not fetched: provenance.md; built from `$EMU_TOOLS_GPL` if ever wanted) | needs the HuC toolchain (`reference/src/huc`) to build; no stable URL for prebuilt ROMs; not built |
 
 ## Tier 5: emulator-derived (detectors)
 

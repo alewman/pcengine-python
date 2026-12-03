@@ -223,6 +223,18 @@ changed. Identity check, 2026-11-25: `mednafen_record.py` on huc6280-python's ow
 card, `--count 300000`, with the old program and the tool's: the same `error.log` byte for byte
 (13,367,056 bytes, sha1 `fb30b743`; OBSERVED).
 
+## Licence clean-up, wave 5 (2026-12-03)
+
+`reference/src/240pTestSuite` (ArtemioUrbina/240pTestSuite @ `89adfdd`, GPL-2.0; sparse: LICENSE,
+README and the PCE `.c/.h/.bat/.cue` and README.TXT; git-ignored, never committed, never built)
+moved unopened to `/data/backup/licence-moveout-2026-12-03/pcengine-python/` (approved by Aubrey
+2026-12-03). An MIT repository never fetches or keeps closed-box source (CLAUDE.md); sources.md's
+240p row (decision L2, 2026-11-25) says the suite is built and run from emu-tools-gpl
+(`$EMU_TOOLS_GPL`) when wanted, as neogeo-, segacd- and sega32x-python did in wave 2. The pin is
+marked `withdrawn` and `fetch_references.py` skips withdrawn pins. Nothing read the tree at run
+time. The Mednafen pin (`mednafen-pce-dev`) is untouched: moving it is Aubrey's call (LICENCE-ISSUES
+row 1).
+
 ## Author respect (2026-11-26)
 
 Kept apart from the licence findings above. furrtek objects to AI use of his work; the family

@@ -125,6 +125,7 @@
  },
  {
   "path": "reference/src/240pTestSuite",
+  "withdrawn": "2026-12-03 (licence wave 5): GPL-2.0 source is not fetched or kept in this MIT repository (CLAUDE.md; emulator-lineage sources.md 240p row, decision L2: built and run from emu-tools-gpl, $EMU_TOOLS_GPL, when wanted). The checkout was moved out unopened (docs/provenance.md); it was never built here and nothing read it at run time",
   "url": "https://github.com/ArtemioUrbina/240pTestSuite",
   "rev": "89adfdd66853746fa9db9105104314ac58021791",
   "date": "2026-09-25T18:05:59-06:00",

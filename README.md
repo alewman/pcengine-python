@@ -90,7 +90,7 @@ Nothing third-party is committed; ROMs, CD images and the System Card are bring-
 Covell's CPU test, eight PCEdev wiki pages) and `scripts/pinned_repos.json` (17 repositories at full
 commit SHAs, sparse where large: MAME 0.285's PC Engine sources, Mednafen via pce-devel, Beetle PCE,
 Geargrafx, ares, Mesen2, the TurboGrafx16 MiSTer core **with its `docs/`** (Hudson's manuals), pce-devel's
-research repos, HuC, the 240p Test Suite source, ...):
+research repos, HuC, ...; the 240p Test Suite pin is withdrawn since 2026-12-03, GPL source):
 
 ```sh
 python -I scripts/fetch_references.py            # everything missing (~100 MB before building the cores)
