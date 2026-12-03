@@ -29,7 +29,19 @@ import presses as press_specs  # noqa: E402
 #: separate program: mesen2-runner at $EMU_TOOLS_GPL/tools/mesen2/run.py, machine pce, with
 #: --no-sprites (0.2.0) for the background alone and --input for presses. Each run's
 #: directory (OUTDIR/run-<name>_<n>/) keeps its manifest.json, the provenance of the picture.
-MESEN_RUN = emu_tools.require(emu_tools.MESEN2_RUN)
+#: Looked up when first needed, not on import, so a module that imports this one (m5_sweep.py
+#: and its tests) still loads where $EMU_TOOLS_GPL is unset; main() looks it up first thing.
+_MESEN_RUN: Path | None = None
+
+
+def mesen_run() -> Path:
+    """The Mesen2 runner's path; exit status 3 without it (emu_tools.require)."""
+    global _MESEN_RUN
+    if _MESEN_RUN is None:
+        _MESEN_RUN = emu_tools.require(emu_tools.MESEN2_RUN)
+    return _MESEN_RUN
+
+
 #: Beetle PCE runs as a program: the core built here before 2026-11-24 (its source is not
 #: fetched since, Aubrey's rule) or a shipped libretro build at the same path.
 BEETLE = ROOT / "reference/build-beetle-pce/mednafen_pce_libretro.so"
@@ -42,7 +54,7 @@ def run_one(card: Path, out: Path, frames: int, which: str, presses: tuple[str, 
         name = "mesen_ns" if which == "mesen" else "mesen"
         run = out / f"run-{name}_{frames}"
         run.mkdir(parents=True, exist_ok=True)
-        cmd = [sys.executable, "-I", str(MESEN_RUN), "--machine", "pce", "--rom", str(card),
+        cmd = [sys.executable, "-I", str(mesen_run()), "--machine", "pce", "--rom", str(card),
                "--out", str(run), "--frames", str(frames), "--frames-out"]  # fmt: skip
         if which == "mesen":
             cmd.append("--no-sprites")
@@ -73,6 +85,7 @@ def main() -> int:
     p.add_argument("--window", type=int, default=12)
     p.add_argument("--jobs", type=int, default=16)
     a = p.parse_args()
+    mesen_run()
     a.out.mkdir(parents=True, exist_ok=True)
     jobs = [
         (n, w)

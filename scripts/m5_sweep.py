@@ -171,6 +171,7 @@ def main() -> int:
         "--refs-cache", type=Path, help="keep the referees' pictures here per card (no ROM bytes)"
     )
     a = p.parse_args()
+    m2_refs.mesen_run()  # exit status 3 here, before any card, without $EMU_TOOLS_GPL's runner
     TARGETS = tuple(a.targets)
     done = set()
     if a.results.exists():
