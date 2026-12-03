@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Provenance check: is anything in a repository copied or transcribed from a reference tree?
 
     python3 -I scripts/provenance_check.py --repo . [--repo ../other ...] --reference reference/src

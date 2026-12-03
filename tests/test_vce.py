@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The VCE against pcetech section 6 and the Hudson VCE manual."""
 
 import random

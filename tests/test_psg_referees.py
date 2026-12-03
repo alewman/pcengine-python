@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The PSG model against MAME's c6280 and Mednafen's PCE_PSG at the step rate (M4).
 
 A 0.84 s excerpt of Alien Crush's register writes (tests/psg_logs, recorded by

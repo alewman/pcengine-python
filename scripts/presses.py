@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Scripted pad input shared by the picture scripts: one spelling for the board and the detectors.
 
 A press is `BUTTONS@FRAME+HOLD`: the buttons (joined with `-`) are held on pad 1 while the count

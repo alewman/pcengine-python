@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Record the PSG register writes a HuCard makes, with their master-clock times (M4).
 
     .venv-pypy/bin/python scripts/psg_record.py CARD.pce OUT.bin [--frames 600] [--tg16]

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run Mesen2 (sprites disabled) and Beetle PCE over a window of frames for one HuCard (M2).
 
     python -I scripts/m2_refs.py CARD.pce OUTDIR --around 300 [--window 12]

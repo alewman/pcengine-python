@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """SF2, Populous, Tennokoe and the card factory (docs/cartridge.md; emulator tier for all three)."""
 
 import hashlib

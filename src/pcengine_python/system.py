@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The machine as a whole: a board, a CPU on it, and frame-by-frame running.
 
 The CPU is any object with the huc6280-python bus contract: it is built with the board's

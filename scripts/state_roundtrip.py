@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Save states, proven complete: a run saved and loaded continues as the run that wasn't.
 
     .venv-pypy/bin/python scripts/state_roundtrip.py CARD.pce... [--tg16] [--at 120] [--to 180]

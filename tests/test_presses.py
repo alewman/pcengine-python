@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """scripts/presses.py: the scripted pad input the picture scripts share."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The PSG against Hudson's PSG manual (tier 3), pcetech section 10 (tier 2) and the step
 rules its docstring names. Writes are made at master-clock times: step n starts at 6 * n."""
 

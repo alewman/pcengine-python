@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Sprites against pcetech 5.3 (tier 2) and Hudson's VDC manual (tier 3): placement, flips,
 sizes, priority, the 16-entry limit and the overflow flag, sprite 0's collision flag, the
 two-plane mode. The palette of `make()` maps each 9-bit value to itself, so a picture value says

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Measure what the PixelPath socket costs on the per-line path (M3's measurement).
 
     .venv-pypy/bin/python scripts/pixelpath_bench.py CARD.pce [--frames 20] [--repeats 6]

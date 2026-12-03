@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Socket 9: the board mixes `audio_sources` (docs/issues/0003)."""
 
 from pcengine_python.board import Board

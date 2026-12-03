@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Summarise scripts/m5_sweep.py's JSON lines: one row per card, counts per class.
 
     python3 scripts/m5_summary.py RESULTS.jsonl [--table]

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Measure where the raster split starts in Covell's hardware photographs (tier 1).
 
     python scripts/covell_photo_splits.py            # needs Pillow; reads tests/test_roms/CPU_Test

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The board's bus: pricing, the decode, interrupts and the sockets, driven by a scripted
 stand-in for the CPU core (the core's contract is in huc6280-python's docs/handoff-brief.md)."""
 

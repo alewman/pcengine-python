@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """HuCard mirroring (docs/cartridge.md): tier 3-4, confirmed only by games running."""
 
 import pytest

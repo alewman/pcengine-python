@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The sockets (docs/sockets.md), exercised with the test-only fakes: every Protocol has a fake
 and the base board works with each of them plugged in, and unchanged without."""
 

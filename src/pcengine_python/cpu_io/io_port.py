@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The I/O port ($1000-$13FF, one register) and what answers on the pad pins.
 
 [hw: pcetech 4] Reads: D7 CD-unit sense (1 = not attached; C6 records sgxtech's opposite

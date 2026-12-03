@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Instruction-stream lockstep of the board against MAME 0.285 or Mednafen 1.32.1 (tier 5 each).
 
     python scripts/lockstep.py mame     TRACE CARD.pce [--tg16] [--max N]

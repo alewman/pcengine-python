@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The picture capture: 9-bit palette values per dot, with CPU palette writes landing on the
 dot they were made on (the mechanism of Covell's CPU test: tier 1 judges the *positions*, this
 checks the mechanism)."""

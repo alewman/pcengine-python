@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 import pytest
 from fake_devices import FakeCard
 

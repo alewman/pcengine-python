@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """M5 library sweep: one HuCard (or all) on this board against Mesen2 and Beetle PCE.
 
     python3 -I scripts/m5_sweep.py LIBDIR SCRATCH RESULTS.jsonl [--only SUBSTR] [--names FILE]

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The sockets: narrow Protocols an add-on board implements to plug into this one.
 
 Designed after the Sega console pattern (docs/sockets.md): `pcenginecd-python` and

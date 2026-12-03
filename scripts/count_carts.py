@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Census of a local PC Engine / TurboGrafx-16 / SuperGrafx / CD library, read in place.
 
 HuCards (``.7z``/``.zip`` holding one ``.pce``/``.sgx`` image): each image is

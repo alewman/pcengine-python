@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Run HuCards on three detectors (MAME 0.285, Mesen2, Beetle PCE = Mednafen) and compare the pictures.
 
     python -I scripts/detectors_compare.py CARD.pce [CARD.7z ...] [--jobs 8] [--seconds 5]

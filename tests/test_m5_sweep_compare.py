@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """scripts/m5_sweep.py's frame choice: ties on the sampled score go to the exact picture."""
 
 from __future__ import annotations

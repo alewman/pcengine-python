@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Save states: the whole console between two instructions, as bytes, and back.
 
 The same design as famicom-python's `state.py` (the family's first), adapted to this board and

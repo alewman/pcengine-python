@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Instruction-stream lockstep of the board against MAME 0.285's trace (a detector, tier 5).
 
     python scripts/mame_lockstep.py TRACE_ERROR_LOG CARD.pce [--max N] [--context K]

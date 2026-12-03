@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """scripts/lockstep.py's two trace readers (no referee is run)."""
 
 from __future__ import annotations

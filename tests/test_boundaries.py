@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Import boundaries (Aubrey's rule): cpu_io, vdc and psg are modules that can move out into a
 core or a repository of their own, so they may import only the shared constants and Protocols
 and themselves; and nothing in the package reads module-level mutable state (a second VDC is a

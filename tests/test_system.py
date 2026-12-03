@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 from fake_devices import FakePort
 
 from pcengine_python.board import Board

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Replay a recorded PSG register log into this model and into MAME's c6280 and Mednafen's PCE_PSG,
 and compare the step streams (M4). Every result is tier 5: there is no hardware audio reference.
 

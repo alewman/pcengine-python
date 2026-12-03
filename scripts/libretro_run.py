@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run a PC Engine card or CD on a libretro core headless (ctypes) and save its last frame.
 
 The core is Beetle PCE (Mednafen's PCE core, https://github.com/libretro/beetle-pce-libretro

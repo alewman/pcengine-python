@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Place the split of Covell's CPU test on the board's raster and against the hardware photographs.
 
     python scripts/covell_calibrate.py [--vblank-dots N ...] [--mode ram|rom]   # needs Pillow

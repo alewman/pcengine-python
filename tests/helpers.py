@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Small drivers shared by the board-level tests."""
 
 from pcengine_python.machine import HARDWARE_BASE, LINE_CLOCKS

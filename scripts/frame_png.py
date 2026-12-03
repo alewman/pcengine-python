@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Write a captured frame as a PNG for looking at (needs Pillow; not a judge).
 
     from frame_png import write_png

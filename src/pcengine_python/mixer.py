@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The audio mixer: sums the board's `audio_sources` (socket 9) into one stereo stream.
 
 The sockets list a source as `(rate_hz, gain, take_samples(mclk))`; until this module nothing

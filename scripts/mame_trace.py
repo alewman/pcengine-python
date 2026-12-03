@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Record MAME 0.285's per-instruction HuC6280 trace for a HuCard.
 
 Runs the recipe in docs/mame-oracle.md in a fresh directory (default

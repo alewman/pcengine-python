@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Compare this board's picture with Mesen2's and Beetle PCE's at the 9-bit palette value (M2).
 
     python scripts/m2_compare.py REFDIR OURS.pkl      # needs Pillow and numpy

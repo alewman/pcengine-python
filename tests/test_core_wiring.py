@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The real core on the board (huc6280-python, pinned): the two handoff checks of the brief and
 the first instructions of a program."""
 

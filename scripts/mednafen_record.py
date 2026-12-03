@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Record Mednafen 1.32.1's per-instruction trace of a HuCard, for scripts/lockstep.py.
 
     python -I scripts/mednafen_record.py CARD.pce|CARD.7z --out DIR [--count 20000000]

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run a HuCard on this board (with the real core) for N frames and save the frame as 9-bit rows.
 
     .venv-pypy/bin/python scripts/m2_ours.py CARD.pce OUT.pkl [--frames 300] [--tg16]

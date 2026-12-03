@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Test-only fakes for the sockets (docs/sockets.md): the Protocols are exercised without any
 add-on, and without a CPU core.
 

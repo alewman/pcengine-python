@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Save states (state.py): a saved and loaded run continues as the run that was not interrupted."""
 
 from __future__ import annotations
