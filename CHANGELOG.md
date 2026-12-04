@@ -11,6 +11,13 @@ The clean rewrite of 2026-11-19 ([docs/restart.md](docs/restart.md)): the parts 
 marked "rewrite" or "unclear" were withdrawn unread and written again from Hudson's manuals,
 pcetech.txt and MAME's BSD-3 files; no GPL source was read.
 
+- **`PortDevice.next_due()`** (socket 5, 2026-12-04): a port device may say the earliest master
+  clock at which its state or its pins can change with no CPU access (`None`, the default, keeps
+  "every cycle"; `NEVER` = nothing scheduled). The board calls `catch_up` at the first advance
+  that reaches it, before every access to the device's pages and before a reset. Nothing a CPU
+  sees moves (`tests/test_sockets.py`: a test-only alarm device, honoured and every-cycle runs
+  equal); proposed by pcengine-rust-fast's docs/not-kept.md ("Coarser catch-up of the CD unit").
+
 - **Mesen2 through mesen2-runner 0.2.0 only** (2026-11-24): `scripts/m2_refs.py` runs
   `$EMU_TOOLS_GPL/tools/mesen2/run.py --machine pce` with `--no-sprites` and `--input` (presses
   through `presses.contract_input`) instead of the old command line; pictures identical before and

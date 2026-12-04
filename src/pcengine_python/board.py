@@ -147,6 +147,7 @@ class Board:
     def read_byte(self, address: int) -> int:
         cycle = self._cycle_clocks()
         self.advance(cycle)
+        self._port_before_access(address)
         value = self.pages.read(address, self.mclk)
         self._finish_access(address, cycle)
         return value
@@ -154,6 +155,7 @@ class Board:
     def write_byte(self, address: int, value: int) -> None:
         cycle = self._cycle_clocks()
         self.advance(cycle)
+        self._port_before_access(address)
         self.pages.write(address, value, self.mclk)
         self._finish_access(address, cycle)
 
@@ -194,8 +196,20 @@ class Board:
         for chip in self.vdcs:
             chip.catch_up(target)
         self.cpu_io.catch_up(target)
-        if self.port is not None:
-            self.port.catch_up(target)  # socket 5, issue 0002: a port device acts by itself
+        port = self.port
+        if port is not None:
+            # socket 5, issue 0002: a port device acts by itself; at every advance unless it has
+            # promised (`next_due`) that nothing of it changes before a later time
+            due = port.next_due()
+            if due is None or target >= due:
+                port.catch_up(target)
+
+    def _port_before_access(self, address: int) -> None:
+        """Socket 5: a port device whose `next_due` let the board pass it by is brought to the
+        clock before its pages are accessed (one that is caught up every cycle is there)."""
+        port = self.port
+        if port is not None and port.next_due() is not None and self.pages.handler(address) is port:
+            port.catch_up(self.mclk)
 
     def _step(self, target: int) -> int | None:
         """Handle the earliest event due at or before `target` and return its time; None if
@@ -294,7 +308,10 @@ class Board:
         the VDC has /RST [wiki: VDC pinout] but Hudson's manual says nothing of what it clears,
         and the PSG manual is silent too; the PC Engine has no reset button (`ResetKind`). A host
         that wants to power the machine on again builds a new `Board`."""
-        for device in (self.slot.card, self.port):
+        port = self.port
+        if port is not None and port.next_due() is not None:
+            port.catch_up(self.mclk)  # socket 5: a device that skipped cycles is brought to now
+        for device in (self.slot.card, port):
             if device is not None:
                 device.reset(kind)
         if kind is ResetKind.POWER_ON:

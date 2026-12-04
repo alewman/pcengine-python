@@ -12,7 +12,8 @@ Numbering follows docs/sockets.md.
  2. PortDevice             the expansion port (EXT BUS)
  3. PageHandler            one decode for every bus master (the page table is in pagetable.py)
  4. BoardPins.hold         bus timing: wait states go through the board
- 5. Clocked                clock domains: catch_up(mclk) callable inside an access
+ 5. Clocked                clock domains: catch_up(mclk) callable inside an access;
+                           PortDevice.next_due() says when the port device next needs it
  6. IrqLine                interrupt levels, one bit per source, wired-OR
  7. PixelPath              per-line 9-bit pixels between the VDC(s) and the VCE
  8. VideoTiming            one record per line
@@ -158,7 +159,23 @@ class PortDevice(PageHandler, Protocol):
 
     def catch_up(self, mclk: int) -> None: ...
 
+    def next_due(self) -> int | None:
+        """Socket 5: the earliest master clock at which this device's state or its pins (IRQ2,
+        audio) may change with no CPU access, or None ("every cycle": the default).
+
+        A promise the device makes about itself only: the board calls `catch_up` at the first
+        advance that reaches the time named, before every access to the device's pages and
+        before a reset, and may call it earlier at any time with the same result. `NEVER`
+        means nothing changes until the CPU next touches the device. Asked again after every
+        call, since an access or a catch-up can move it."""
+        return None
+
     def reset(self, kind: ResetKind) -> None: ...
+
+
+#: A `PortDevice.next_due` answer: nothing is scheduled, so nothing changes before the CPU's next
+#: access to the device (the same far time the board's VRAM wait steps towards).
+NEVER = 1 << 62
 
 
 # --- 7 and 8. Pixels and per-line timing -----------------------------------------------------

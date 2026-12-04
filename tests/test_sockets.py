@@ -3,6 +3,7 @@
 and the base board works with each of them plugged in, and unchanged without."""
 
 from fake_devices import (
+    AlarmPort,
     FakeAudioSource,
     FakeCard,
     FakeController,
@@ -25,6 +26,7 @@ from pcengine_python.sockets import (
     PageHandler,
     PixelPath,
     PortDevice,
+    ResetKind,
     VideoTiming,
 )
 from pcengine_python.vce import Vce
@@ -155,6 +157,63 @@ def test_a_port_device_runs_with_the_board_clock_and_can_raise_irq2_by_itself():
     assert port.caught_up[-1] == 5000
     assert board.irq2.level
     assert board.lines()[1] is True
+
+
+def test_next_due_is_honoured_the_device_is_left_alone_until_the_time_it_names():
+    """Socket 5's `next_due`: the board calls `catch_up` at the first advance that reaches the
+    time, not at every one before it, and not at all while the answer is NEVER."""
+    port = AlarmPort([(0x1FF8, 0x1FF8)], alarm=5000, promise=True)
+    board = Board(port=port)
+    for _ in range(416):  # to 4992, in CPU cycles of 12 master clocks
+        board.advance(12)
+    assert port.caught_up == [] and not board.irq2.level
+    board.advance(12)  # 5004: the first advance at or past the alarm
+    assert port.caught_up == [5004] and board.irq2.level
+    for _ in range(100):
+        board.advance(12)
+    assert port.caught_up == [5004]  # nothing due any more (NEVER)
+
+
+def test_next_due_the_device_is_brought_to_the_clock_before_an_access_and_a_reset():
+    port = AlarmPort([(0x1FF8, 0x1FF8)], alarm=1 << 40, promise=True)
+    board = Board(port=port)
+    cpu = ScriptedCpu(board)
+    cpu.idle(10)
+    assert port.caught_up == []
+    assert cpu.read(0x1FF800) == board.mclk & 0xFF  # the device stood at the access's time
+    assert port.caught_up == [board.mclk]
+    cpu.read(0x1F0000)  # work RAM: not the device's page, so not caught up
+    assert port.caught_up == [board.mclk - 12]
+    cpu.idle(3)
+    board.reset(ResetKind.POWER_ON)
+    assert port.caught_up[-1] == board.mclk and port.resets == [ResetKind.POWER_ON]
+
+
+def _alarm_run(promise: bool):
+    port = AlarmPort([(0x1FF8, 0x1FF8)], alarm=3000, promise=promise)
+    board = Board(port=port)
+    cpu = ScriptedCpu(board)
+    seen = []
+    for step in range(600):
+        if step % 97 == 13:
+            cpu.write(0x1FF800, 1 + step % 5)  # acknowledge and re-arm
+        elif step % 41 == 7:
+            seen.append(cpu.read(0x1FF801))
+        elif step % 3 == 0:
+            cpu.read(0x1F0000 + step)
+        else:
+            cpu.idle()
+    return cpu.line_log, seen, port.reads, port.writes, board.irq2.level
+
+
+def test_next_due_a_promise_kept_changes_nothing_the_cpu_can_see():
+    """The same program against the same device, once caught up every cycle and once only when
+    it said: the interrupt lines reach the CPU at the same clocks, the reads answer the same, and
+    the device sees the same accesses at the same times."""
+    every = _alarm_run(promise=False)
+    promised = _alarm_run(promise=True)
+    assert any(lines[1] for _, lines in every[0])  # IRQ2 was raised (the case is not empty)
+    assert promised == every
 
 
 def test_instances_not_modules_two_boards_two_vdcs_do_not_share_state():

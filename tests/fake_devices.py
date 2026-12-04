@@ -9,7 +9,7 @@ the board's pricing and device timing are tested before the core exists.
 
 from __future__ import annotations
 
-from pcengine_python.sockets import BoardPins, ResetKind
+from pcengine_python.sockets import NEVER, BoardPins, ResetKind
 
 
 class FakeCard:
@@ -56,9 +56,46 @@ class FakePort(FakeCard):
     def catch_up(self, mclk: int) -> None:
         self.caught_up.append(mclk)
 
+    def next_due(self) -> int | None:
+        return None  # every cycle (socket 5's default)
+
     def set_irq2(self, level: bool) -> None:
         assert self.pins is not None
         self.pins.irq2.set("fake-port", level)
+
+
+class AlarmPort(FakePort):
+    """A port device with its own timer: IRQ2 rises at `alarm` (a master clock) and stays up until
+    a write to its page clears it and sets the next alarm (the written value times 1000 clocks
+    later). `promise=True` answers `next_due` with the alarm, `False` with None (every cycle), so
+    the two runs can be compared."""
+
+    def __init__(self, ranges: list[tuple[int, int]], alarm: int, *, promise: bool) -> None:
+        super().__init__(ranges)
+        self.alarm: int | None = alarm
+        self.promise = promise
+        self.now = 0
+
+    def catch_up(self, mclk: int) -> None:
+        super().catch_up(mclk)
+        self.now = mclk
+        if self.alarm is not None and mclk >= self.alarm:
+            self.alarm = None
+            self.set_irq2(True)
+
+    def next_due(self) -> int | None:
+        if not self.promise:
+            return None
+        return NEVER if self.alarm is None else self.alarm
+
+    def read(self, address: int, mclk: int) -> int:
+        super().read(address, mclk)
+        return self.now & 0xFF  # how far the device's clock had been brought when read
+
+    def write(self, address: int, value: int, mclk: int) -> None:
+        super().write(address, value, mclk)
+        self.set_irq2(False)
+        self.alarm = self.now + value * 1000
 
 
 class FakeAudioSource:

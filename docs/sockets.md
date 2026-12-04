@@ -47,7 +47,9 @@ which found the first draft short in six places. Each finding is a design rule h
 4. **Bus timing**: access carries its master-clock time `mclk`; wait states go through
    `Board.hold(master_clocks)` (the board lengthens the cycle). The VDC/VCE one-cycle penalty is the
    base's own use of it.
-5. **Clock domains**: `Clocked.catch_up(mclk)`; the CD drive and CD-DA keep their own rational
+5. **Clock domains**: `Clocked.catch_up(mclk)`; a port device also answers `next_due()`, the
+   earliest master clock at which its state or pins may change with no CPU access (`None` =
+   every cycle, the default; see "the port device says when it is next due" below); the CD drive and CD-DA keep their own rational
    ratio and remainder (the CD is asynchronous to the master); ADPCM also runs from the **CD unit's own crystal**: MAME clocks the MSM5205 from a 9.216 MHz
    `PCE_CD_CLOCK` / 6 with a /48 prescaler [emu, `nec/pce_cd.cpp`]; whether the real unit's crystal is
    9.216 MHz is not confirmed by a pinned manufacturer source (U8).
@@ -140,3 +142,27 @@ Nothing consumed `Board.audio_sources` ([issues/0003](issues/0003-nothing-consum
 `pcengine_python/mixer.py` sums them (hold to 44.1 kHz, gain unless the source applies its own, clip) and
 `Board.take_audio()` returns what every source has produced up to the board clock. A source must emit one
 stereo sample per 1/`rate_hz` second and zeros when silent.
+
+## The port device says when it is next due (2026-12-04)
+
+With a device on the port the board called its `catch_up` at every advance (issue 0002), because
+it could not know when the device next had work. pcengine-rust-fast measured what that costs a
+CD frame (docs/not-kept.md there, "Coarser catch-up of the CD unit": the board's event loop 22 %,
+the device 10 %) and proposed this socket method; it starts here and is carried down.
+
+`PortDevice.next_due() -> int | None` is a promise the device makes about itself only: the
+earliest master clock at which its state or its pins (IRQ2, audio) may change with no CPU access.
+`None` means "every cycle" (the default, and the only answer for a device that cannot promise);
+`sockets.NEVER` means nothing is scheduled. The board:
+
+- calls `catch_up(target)` at every advance whose target reaches the time named (asking again
+  after each call, since an access or a catch-up moves it);
+- calls `catch_up(mclk)` before every access to the device's pages, and before a reset, when the
+  device answered with a time (one caught up every cycle is there already);
+- may call `catch_up` earlier at any time; the device's results must not depend on it.
+
+Nothing a CPU or a player sees moves: `tests/test_sockets.py` runs one program against a
+test-only device caught up every cycle and only when it said, and the interrupt lines, reads and
+accesses are equal. What can differ is the device's own clock while it waits (a save state taken
+then holds it where it stands, and continues identically). pcenginecd-python's CD unit answers
+from its soonest event.
