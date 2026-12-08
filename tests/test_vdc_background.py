@@ -6,10 +6,10 @@ background pixel value `palette << 4 | colour` to a distinct colour (its own ind
 import pytest
 from fake_devices import ScriptedCpu
 from helpers import line_of, standard_display, vdc_reg
+from huc6270_python import regs as r
 
 from pcengine_python.board import Board
 from pcengine_python.machine import ACTIVE_LINES, LINE_CLOCKS, TOP_BLANK_LINES, Machine
-from pcengine_python.vdc import regs as r
 
 FIXED_263 = Machine("test machine, 263 lines", country_pc_engine=True, lines_follow_vce_bit2=False)
 FIRST_DOT = 24  # (HDS 2 + 1) * 8 dots after the sync ends [mfr: HSR; docs/restart.md]

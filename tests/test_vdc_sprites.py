@@ -6,10 +6,9 @@ which pixel won: sprite pixels are `$100 | palette << 4 | colour`, background
 `palette << 4 | colour`."""
 
 from helpers import vdc_reg
+from huc6270_python import regs as r
+from huc6270_python import sprites
 from test_vdc_background import FIRST_DOT, FIRST_ROW, frame_after, make, put_tile
-
-from pcengine_python.vdc import regs as r
-from pcengine_python.vdc import sprites
 
 SPRITES_ON = 0x0040 | 0x0008
 

@@ -28,6 +28,11 @@ dependencies = [
     # 03d1247: huc6280-python's main, its history reset 5cff9e8 (2026-11-21, 6ce348e's core,
     # SPDX lines since) plus the repin of 6502-python after that repository's history rewrite.
     "huc6280-python @ git+https://github.com/alewman/huc6280-python@03d1247660aeb50086240abd88ee2cb4b90f5d4e",
+    # The VDC core, huc6270-python, pinned by git commit: the HuC6270 broken out of this
+    # repository's vdc/ package with its history on 2026-12-07 (behaviour unchanged: docs/status.md).
+    # Until its GitHub repository exists, install it from a sibling clone:
+    #   pip install git+file://$PWD/../huc6270-python@bd8ac38
+    "huc6270-python @ git+https://github.com/alewman/huc6270-python@bd8ac388434d3b7a0323fbdafac80233023b4789",
 ]
 
 [project.urls]

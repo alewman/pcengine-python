@@ -11,10 +11,10 @@ line). The sub-line position of each event is provisional emulator tier 5 (U19):
 import pytest
 from fake_devices import ScriptedCpu
 from helpers import standard_display, vdc_reg
+from huc6270_python import regs as r
 
 from pcengine_python.board import Board
 from pcengine_python.machine import LINE_CLOCKS, PC_ENGINE, Machine
-from pcengine_python.vdc import regs as r
 
 FIXED_263 = Machine("test machine, 263 lines", country_pc_engine=True, lines_follow_vce_bit2=False)
 
@@ -154,8 +154,9 @@ def test_a_display_that_starts_before_the_row_is_cropped_and_the_row_keeps_its_l
     """A small HDS can put the display start inside the sync, before the row's first dot
     (supergrafx-rust found it on the SuperGrafx probe card in compat mode, 2026-11-19: the row
     grew to 682 dots, and pcengine-rust panicked). The early columns are dropped."""
+    from huc6270_python import Vdc
+
     from pcengine_python.machine import HSYNC_CLOCKS
-    from pcengine_python.vdc import Vdc
 
     vdc = Vdc()
     seq = vdc.seq

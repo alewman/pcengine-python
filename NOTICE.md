@@ -13,7 +13,8 @@ Permissively licensed material is acknowledged here.
   BSD-3-Clause, copyright Wilbert Pol, and **MAME's HuC6280**, `src/devices/cpu/h6280/h6280.cpp`,
   BSD-3-Clause, copyright Bryan McPhail. They were read as a description of the chips where
   Hudson's manuals and MacDonald's notes are silent, and the behaviour they describe informs
-  `src/pcengine_python/vdc/sequencer.py`, `vdc/chip.py` (the vertical scroll counter, BYR on either
+  the VDC (`vdc/sequencer.py`, `vdc/chip.py`, since 2026-12-07 huc6270-python, which carries this
+  notice too: the vertical scroll counter, BYR on either
   byte) and the constants `HSYNC_CLOCKS` and `LINE_CLOCKS` in `machine.py`. No code was
   transcribed; the files name this source in their headers. The same BSD-3-Clause notice as below
   applies to anything taken from them.

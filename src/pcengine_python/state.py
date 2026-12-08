@@ -58,7 +58,11 @@ if TYPE_CHECKING:
 FORMAT = "pcengine-python state"
 VERSION = 1
 #: Top-level packages whose objects are part of the state. Add-ons add theirs (register_package).
-PACKAGES = {"pcengine_python"}
+#: The HuC6270 core (huc6270-python) is part of every board.
+PACKAGES = {"pcengine_python", "huc6270_python"}
+#: Modules whose classes moved (old prefix, new prefix): a state saved before the HuC6270 left this
+#: package for its own core (2026-12-07) names its classes by their old modules.
+MOVED = (("pcengine_python.vdc.", "huc6270_python."),)
 #: Attributes that are not state, by name (none needed so far beyond the rules above).
 SKIPPED: set[str] = set()
 #: An immutable `bytes` at least this long is a ROM image: saved as its SHA-1, never its content.
@@ -103,6 +107,14 @@ def _attributes(value: object) -> dict[str, Any]:
 
 def _qualified(cls: type) -> str:
     return f"{cls.__module__}.{cls.__qualname__}"
+
+
+def _current(name: str) -> str:
+    """A saved class name as the code names it now (MOVED)."""
+    for old, new in MOVED:
+        if name.startswith(old):
+            return new + name[len(old) :]
+    return name
 
 
 def _rom(value: bytes) -> dict:
@@ -307,7 +319,7 @@ class _Decoder:
         if isinstance(encoded, dict) and "object" in encoded:
             if (
                 _ours(current)
-                and _qualified(type(current)) == encoded["object"]
+                and _qualified(type(current)) == _current(encoded["object"])
                 and id(current) not in self.claimed
             ):
                 self.claimed.add(id(current))
@@ -341,7 +353,7 @@ class _Decoder:
 
 def _class(name: str) -> type:
     """A class of a registered package by its qualified name."""
-    module, _, qualname = name.rpartition(".")
+    module, _, qualname = _current(name).rpartition(".")
     while module and module.split(".", 1)[0] in PACKAGES:
         try:
             found: Any = importlib.import_module(module)

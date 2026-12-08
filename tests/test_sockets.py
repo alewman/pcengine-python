@@ -11,6 +11,7 @@ from fake_devices import (
     FakePort,
     ScriptedCpu,
 )
+from huc6270_python import Vdc
 
 from pcengine_python.board import Board
 from pcengine_python.machine import LINE_CLOCKS
@@ -30,7 +31,6 @@ from pcengine_python.sockets import (
     VideoTiming,
 )
 from pcengine_python.vce import Vce
-from pcengine_python.vdc import Vdc
 
 
 def test_fakes_satisfy_the_protocols_structurally():

@@ -76,7 +76,7 @@ both are built (private repositories at the time of writing).
 | TurboGrafx-16 (US): a machine-table row, region bit | here |
 | SuperGrafx | supergrafx-python |
 | CD-ROM², Super CD-ROM², Arcade Card | pcenginecd-python |
-| PC-FX (shares the VDC family; beyond the 1990 cutoff) | recorded as a possible later consumer only |
+| PC-FX (two HuC6270s on its HuC6261; beyond the 1990 cutoff) | pcfx-python, through the VDC core huc6270-python (broken out of this board's `vdc/` on 2026-12-07) |
 
 Judges that run here headless: MAME 0.285, Mesen2, Beetle PCE (Mednafen's core, built from the
 pinned tree), Mednafen 1.32.1 and Geargrafx; the only hardware-photographed judge found is Chris

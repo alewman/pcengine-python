@@ -46,7 +46,8 @@ pcengine_python/
   pagetable.py   8192 x 256-byte pages: who answers which physical address; work RAM
   hardware_page.py  the decode of bank $FF (VDC, VCE, PSG, timer, I/O port, interrupt registers)
   cpu_io/        timer, $1402/$1403 interrupt registers, $1000 I/O port, the I/O buffer   (board-owned, pin-shaped)
-  vdc/           HuC6270 (instances): regs, chip, sequencer (timing), background, sprites, dma   (import boundary)
+  (the HuC6270)  its own core since 2026-12-07: huc6270-python (pinned in pyproject), imported by
+                 board.py and hardware_page.py only; the board passes it the VCE's line geometry
   vce.py         palette, dot clock, 262/263 lines
   video.py       the frame timeline and the line capture (what a frame is)
   psg/           C6280 six channels (import boundary)

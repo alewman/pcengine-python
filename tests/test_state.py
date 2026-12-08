@@ -78,13 +78,33 @@ def test_a_loaded_run_of_covells_cpu_test_continues_the_same():
     assert passed, what
 
 
-def test_a_state_holds_no_rom_bytes_and_names_only_this_package():
+def test_a_state_holds_no_rom_bytes_and_names_only_this_package_and_its_vdc_core():
     system = system_with(RomCard(program()))
     system.run_frame()
     body = json.loads(zlib.decompress(save_state(system)))
-    assert body["format"] == FORMAT and body["packages"] == ["pcengine_python"]
+    assert body["format"] == FORMAT and body["packages"] == ["huc6270_python", "pcengine_python"]
     card = body["board"]["fields"]["slot"]["fields"]["card"]["fields"]["data"]
     assert set(card) == {"rom", "length"} and card["length"] == len(program())
+
+
+def test_a_state_saved_before_the_vdc_moved_to_its_core_still_loads():
+    """States name classes by module: before 2026-12-07 the VDC's were pcengine_python.vdc.*,
+    and the state carried no huc6270_python attributes (the line geometry, the PC-FX options)."""
+    system = system_with(RomCard(program()))
+    system.run_frame()
+    body = json.loads(zlib.decompress(save_state(system)))
+    for vdc in body["board"]["fields"]["vdcs"]:
+        for name in ("line_clocks", "hsync_clocks", "port_width", "raw_pixels"):
+            del vdc["fields"][name]
+    text = json.dumps(body).replace('"huc6270_python.', '"pcengine_python.vdc.')
+    body = json.loads(text)
+    body["packages"] = ["pcengine_python"]
+    old = zlib.compress(json.dumps(body, separators=(",", ":")).encode())
+    other = system_with(RomCard(program()))
+    load_state(other, old)
+    system.run_frame()
+    other.run_frame()
+    assert save_state(other) == save_state(system)
 
 
 def test_the_mappers_registers_and_ram_come_back():

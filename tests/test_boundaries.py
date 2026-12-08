@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Import boundaries (Aubrey's rule): cpu_io, vdc and psg are modules that can move out into a
-core or a repository of their own, so they may import only the shared constants and Protocols
-and themselves; and nothing in the package reads module-level mutable state (a second VDC is a
-second instance)."""
+"""Import boundaries (Aubrey's rule): cpu_io and psg are modules that can move out into a core or a
+repository of their own, so they may import only the shared constants and Protocols and
+themselves; and nothing in the package reads module-level mutable state (a second chip is a
+second instance). The VDC moved out on 2026-12-07 (huc6270-python): only the board and the
+hardware page import it."""
 
 import ast
 from pathlib import Path
@@ -13,7 +14,6 @@ SRC = Path(__file__).resolve().parent.parent / "src" / "pcengine_python"
 
 ALLOWED = {
     "cpu_io": {"pcengine_python.cpu_io", "pcengine_python.sockets"},
-    "vdc": {"pcengine_python.vdc", "pcengine_python.machine"},
     "psg": {"pcengine_python.psg"},
 }
 
@@ -47,6 +47,14 @@ def test_only_system_imports_the_cpu_core():
             continue
         for name in imports_of(path):
             assert not name.startswith("huc6280"), f"{path} imports {name}"
+
+
+def test_only_the_board_and_the_hardware_page_import_the_vdc_core():
+    for path in SRC.rglob("*.py"):
+        if path.name in ("board.py", "hardware_page.py"):
+            continue
+        for name in imports_of(path):
+            assert not name.startswith("huc6270_python"), f"{path} imports {name}"
 
 
 def test_no_module_level_mutable_state_in_the_chip_packages():

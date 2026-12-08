@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import random
 
+from huc6270_python import Vdc
+
 from pcengine_python.cards import RomCard
 from pcengine_python.cpu_io import CpuIo
 from pcengine_python.hardware_page import map_hardware_page
@@ -41,7 +43,6 @@ from pcengine_python.sockets import (
     ResetKind,
 )
 from pcengine_python.vce import Vce
-from pcengine_python.vdc import Vdc
 from pcengine_python.video import Capture, Timeline
 
 
@@ -85,6 +86,10 @@ class Board:
                 power_on=rng,
                 vblank_dots=vblank_dots,
                 dma_resumes=dma_resumes,
+                # the VCE's line (machine.py): the core's defaults are the same values; passed
+                # so the board, not the core, states its sync generator
+                line_clocks=LINE_CLOCKS,
+                hsync_clocks=HSYNC_CLOCKS,
             )
             for _ in range(machine.vdc_count)
         ]

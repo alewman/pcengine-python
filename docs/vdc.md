@@ -1,5 +1,11 @@
 # The HuC6270 VDC: registers, memory, sprites, DMA, per-line timing, and what is still open
 
+**Since 2026-12-07 the VDC is its own core, huc6270-python** (moved from `src/pcengine_python/vdc/`
+with its history; Aubrey: "extract the HuC6270", when pcfx-python became its second board). This
+page stays as the PC Engine board's account of the chip; the code and its tests are there. The
+board passes the core its line geometry (`LINE_CLOCKS`, `HSYNC_CLOCKS`) and keeps the PC Engine's
+defaults for the PC-FX options (8-bit port, the 9-bit pixel row).
+
 Sources, by tier ([validation.md](validation.md)): **[mfr]** Hudson's *HuC6270 CMOS Video Display
 Controller Manual* (`reference/src/turbografx-mister/docs/`, 69 KB of extracted text), **[hw]**
 MacDonald's `pcetech.txt` §5-§7 (tested by him on a TurboGrafx-16; note that the file *titles*

@@ -13,11 +13,12 @@ $1A00-$1AFF); the page table's claim replaces these handlers.
 
 from __future__ import annotations
 
+from huc6270_python import Vdc
+
 from pcengine_python.cpu_io import CpuIo
 from pcengine_python.machine import HARDWARE_FIRST_PAGE
 from pcengine_python.pagetable import PageTable
 from pcengine_python.vce import Vce
-from pcengine_python.vdc import Vdc
 
 
 class VdcPage:
