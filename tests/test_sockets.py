@@ -12,10 +12,10 @@ from fake_devices import (
     ScriptedCpu,
 )
 from huc6270_python import Vdc
+from huc6280_psg_python import Psg
 
 from pcengine_python.board import Board
 from pcengine_python.machine import LINE_CLOCKS
-from pcengine_python.psg import Psg
 from pcengine_python.sockets import (
     AudioSource,
     Card,

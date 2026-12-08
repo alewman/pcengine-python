@@ -27,7 +27,8 @@ Permissively licensed material is acknowledged here.
 
 One small table has a permissively licensed origin:
 
-- `src/pcengine_python/psg/chip.py`, the sixteen values of the optional `scale_table_quirk` volume
+- `src/pcengine_python/psg/chip.py` (since 2026-12-08 huc6280-psg-python's
+  `src/huc6280_psg_python/chip.py`, which carries this notice too), the sixteen values of the optional `scale_table_quirk` volume
   table, are those of MAME's `src/devices/sound/c6280.cpp`, which is BSD-3-Clause, copyright
   Charles MacDonald. Redistribution of that file's material requires its notice: "Redistribution
   and use in source and binary forms, with or without modification, are permitted provided that

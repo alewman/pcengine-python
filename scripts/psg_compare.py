@@ -27,8 +27,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-
-from pcengine_python.psg import VARIANTS, Psg
+from huc6280_psg_python import VARIANTS, Psg
 
 ROOT = Path(__file__).resolve().parents[1]
 

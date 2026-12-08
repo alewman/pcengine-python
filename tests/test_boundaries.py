@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Import boundaries (Aubrey's rule): cpu_io and psg are modules that can move out into a core or a
-repository of their own, so they may import only the shared constants and Protocols and
-themselves; and nothing in the package reads module-level mutable state (a second chip is a
-second instance). The VDC moved out on 2026-12-07 (huc6270-python): only the board and the
-hardware page import it."""
+"""Import boundaries (Aubrey's rule): cpu_io is a module that can move out into a core or a
+repository of its own, so it may import only the shared constants and Protocols and itself; and
+nothing in the package reads module-level mutable state (a second chip is a second instance). The
+VDC moved out on 2026-12-07 (huc6270-python): only the board and the hardware page import it. The
+PSG moved out on 2026-12-08 (huc6280-psg-python): only the board imports it."""
 
 import ast
 from pathlib import Path
@@ -14,7 +14,6 @@ SRC = Path(__file__).resolve().parent.parent / "src" / "pcengine_python"
 
 ALLOWED = {
     "cpu_io": {"pcengine_python.cpu_io", "pcengine_python.sockets"},
-    "psg": {"pcengine_python.psg"},
 }
 
 
@@ -46,7 +45,8 @@ def test_only_system_imports_the_cpu_core():
         if path.name == "system.py":
             continue
         for name in imports_of(path):
-            assert not name.startswith("huc6280"), f"{path} imports {name}"
+            # the CPU core's package is `huc6280`; huc6280_psg_python is the PSG core
+            assert name.split(".")[0] != "huc6280", f"{path} imports {name}"
 
 
 def test_only_the_board_and_the_hardware_page_import_the_vdc_core():
@@ -55,6 +55,14 @@ def test_only_the_board_and_the_hardware_page_import_the_vdc_core():
             continue
         for name in imports_of(path):
             assert not name.startswith("huc6270_python"), f"{path} imports {name}"
+
+
+def test_only_the_board_imports_the_psg_core():
+    for path in SRC.rglob("*.py"):
+        if path.name == "board.py":
+            continue
+        for name in imports_of(path):
+            assert not name.startswith("huc6280_psg_python"), f"{path} imports {name}"
 
 
 def test_no_module_level_mutable_state_in_the_chip_packages():

@@ -50,7 +50,8 @@ pcengine_python/
                  board.py and hardware_page.py only; the board passes it the VCE's line geometry
   vce.py         palette, dot clock, 262/263 lines
   video.py       the frame timeline and the line capture (what a frame is)
-  psg/           C6280 six channels (import boundary)
+  (the PSG)      its own core since 2026-12-08: huc6280-psg-python (pinned in pyproject), imported
+                 by board.py only
   mixer.py       the `audio_sources` list mixed to 44.1 kHz stereo
   cards.py       standard ROM + mirroring, SF2, Populous, Tennokoe
   sockets.py     the Protocols add-ons plug into (the test-only fakes are tests/fake_devices.py)

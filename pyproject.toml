@@ -33,6 +33,12 @@ dependencies = [
     # Until its GitHub repository exists, install it from a sibling clone:
     #   pip install git+file://$PWD/../huc6270-python@a7170c4  (a7170c4 = bd8ac38 + vram_words, default unchanged)
     "huc6270-python @ git+https://github.com/alewman/huc6270-python@a7170c4273c6018cf59691a270cd7dc439f887a2",
+    # The PSG core, huc6280-psg-python, pinned by git commit: the PSG broken out of this
+    # repository's psg/ package with its history on 2026-12-08 for pcfx-python's HuC6230
+    # (behaviour unchanged: docs/status.md). Until its GitHub repository exists, install it from a
+    # sibling clone:
+    #   pip install git+file://$PWD/../huc6280-psg-python@9e75523
+    "huc6280-psg-python @ git+https://github.com/alewman/huc6280-psg-python@9e75523f8541362571c7e4059a6eb7ab389fec61",
 ]
 
 [project.urls]

@@ -78,11 +78,15 @@ def test_a_loaded_run_of_covells_cpu_test_continues_the_same():
     assert passed, what
 
 
-def test_a_state_holds_no_rom_bytes_and_names_only_this_package_and_its_vdc_core():
+def test_a_state_holds_no_rom_bytes_and_names_only_this_package_and_its_chip_cores():
     system = system_with(RomCard(program()))
     system.run_frame()
     body = json.loads(zlib.decompress(save_state(system)))
-    assert body["format"] == FORMAT and body["packages"] == ["huc6270_python", "pcengine_python"]
+    assert body["format"] == FORMAT and body["packages"] == [
+        "huc6270_python",
+        "huc6280_psg_python",
+        "pcengine_python",
+    ]
     card = body["board"]["fields"]["slot"]["fields"]["card"]["fields"]["data"]
     assert set(card) == {"rom", "length"} and card["length"] == len(program())
 
@@ -97,8 +101,26 @@ def test_a_state_saved_before_the_vdc_moved_to_its_core_still_loads():
         for name in ("line_clocks", "hsync_clocks", "port_width", "raw_pixels"):
             del vdc["fields"][name]
     text = json.dumps(body).replace('"huc6270_python.', '"pcengine_python.vdc.')
+    text = text.replace('"huc6280_psg_python.', '"pcengine_python.psg.')
     body = json.loads(text)
     body["packages"] = ["pcengine_python"]
+    old = zlib.compress(json.dumps(body, separators=(",", ":")).encode())
+    other = system_with(RomCard(program()))
+    load_state(other, old)
+    system.run_frame()
+    other.run_frame()
+    assert save_state(other) == save_state(system)
+
+
+def test_a_state_saved_before_the_psg_moved_to_its_core_still_loads():
+    """Before 2026-12-08 the PSG's classes were pcengine_python.psg.* (the same attributes)."""
+    system = system_with(RomCard(program()))
+    system.run_frame()
+    body = json.loads(zlib.decompress(save_state(system)))
+    text = json.dumps(body).replace('"huc6280_psg_python.', '"pcengine_python.psg.')
+    assert '"pcengine_python.psg.chip.Psg"' in text
+    body = json.loads(text)
+    body["packages"] = ["huc6270_python", "pcengine_python"]
     old = zlib.compress(json.dumps(body, separators=(",", ":")).encode())
     other = system_with(RomCard(program()))
     load_state(other, old)

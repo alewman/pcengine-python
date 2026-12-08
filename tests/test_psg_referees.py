@@ -63,7 +63,7 @@ def test_the_model_with_each_referees_switches_reproduces_its_step_stream(compar
     records = psg_compare.read_log(LOG)
     log = tmp_path / "referee.log"
     log.write_bytes(psg_compare.referee_log(records, steps))
-    from pcengine_python.psg import VARIANTS
+    from huc6280_psg_python import VARIANTS
 
     mame = psg_compare.run_referee(out / "mame_c6280", log, steps, 0)
     medn = psg_compare.run_referee(out / "mednafen_psg", log, steps, 0, "0")

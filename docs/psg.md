@@ -1,4 +1,10 @@
-# The HuC6280's PSG: six wavetable channels (board-owned module)
+# The HuC6280's PSG: six wavetable channels (its own core since 2026-12-08)
+
+**Since 2026-12-08 the PSG is its own core, huc6280-psg-python** (moved from
+`src/pcengine_python/psg/` with its history, pinned in pyproject.toml): pcfx-python's HuC6230
+SoundBox contains the same generator and is the second board that needs it. The rules below are
+unchanged; the code they name lives in that core's `src/huc6280_psg_python/chip.py`. The placement
+paragraph below is the history of the decision before the second board arrived.
 
 Tiers: **[mfr]** Hudson's *HuC6280 CMOS Programmable Sound Generator Manual* (37 KB of text,
 `reference/src/turbografx-mister/docs/`), **[hw]** MacDonald `pcetech.txt` §10 and §2.4, **[emu]**

@@ -7,6 +7,10 @@ Not on PyPI (the CPU core is pinned by git commit).
 
 ## Unreleased
 
+- **The PSG moves to its own core, huc6280-psg-python** (2026-12-08, pinned by commit): the
+  second board that needs it is pcfx-python (the HuC6230 contains the same generator). Behaviour
+  unchanged (docs/status.md); a state saved before the move still loads (`state.MOVED`).
+
 The clean rewrite of 2026-11-19 ([docs/restart.md](docs/restart.md)): the parts the licence audit
 marked "rewrite" or "unclear" were withdrawn unread and written again from Hudson's manuals,
 pcetech.txt and MAME's BSD-3 files; no GPL source was read.

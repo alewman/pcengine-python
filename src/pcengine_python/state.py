@@ -58,11 +58,16 @@ if TYPE_CHECKING:
 FORMAT = "pcengine-python state"
 VERSION = 1
 #: Top-level packages whose objects are part of the state. Add-ons add theirs (register_package).
-#: The HuC6270 core (huc6270-python) is part of every board.
-PACKAGES = {"pcengine_python", "huc6270_python"}
-#: Modules whose classes moved (old prefix, new prefix): a state saved before the HuC6270 left this
-#: package for its own core (2026-12-07) names its classes by their old modules.
-MOVED = (("pcengine_python.vdc.", "huc6270_python."),)
+#: The HuC6270 core (huc6270-python) and the PSG core (huc6280-psg-python) are part of every
+#: board.
+PACKAGES = {"pcengine_python", "huc6270_python", "huc6280_psg_python"}
+#: Modules whose classes moved (old prefix, new prefix): a state saved before the HuC6270
+#: (2026-12-07) or the PSG (2026-12-08) left this package for its own core names its classes by
+#: their old modules.
+MOVED = (
+    ("pcengine_python.vdc.", "huc6270_python."),
+    ("pcengine_python.psg.", "huc6280_psg_python."),
+)
 #: Attributes that are not state, by name (none needed so far beyond the rules above).
 SKIPPED: set[str] = set()
 #: An immutable `bytes` at least this long is a ROM image: saved as its SHA-1, never its content.

@@ -16,6 +16,7 @@ from __future__ import annotations
 import random
 
 from huc6270_python import Vdc
+from huc6280_psg_python import Psg
 
 from pcengine_python.cards import RomCard
 from pcengine_python.cpu_io import CpuIo
@@ -31,7 +32,6 @@ from pcengine_python.machine import (
 )
 from pcengine_python.mixer import Mixer
 from pcengine_python.pagetable import PageTable, Ram
-from pcengine_python.psg import Psg
 from pcengine_python.sockets import (
     BoardPins,
     Card,
