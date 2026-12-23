@@ -1,0 +1,485 @@
+# SPDX-License-Identifier: MIT
+# One row a run: the 2026-12-22 sweep. The columns are explained in compatibility.md.
+game	kind	machine	class	cause	by	play	mesen2	beetle	compared
+1941 - Counter Attack (Japan)	official	supergrafx	moving	-	rule	moving	same	same	2026-12-23
+1943 Kai (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+21 Emon - Mezase! Hotel Ou (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Adventure Island (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Aero Blasters (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Aero Blasters (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+After Burner II (Japan) (En)	official	pc-engine	moving	one-detector	rule	moving	differs	same	2026-11-19
+Air Zonk (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Air Zonk (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Aldynes - The Misson Code for Rage Crisis (Japan) (En)	official	supergrafx	moving	-	rule	moving	same	same	2026-12-23
+Alien Crush (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Alien Crush (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+All Star Power League (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Andre Panza Kick Boxing (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Ankoku Densetsu (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Aoi Blink (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Appare! Gateball (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Armed F (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Artist Tool (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Atomic Robo-Kid Special (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+AV Poker - World Gambler (Japan) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Ballistix (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Ballistix (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Barbarian (World) (Amiga 500) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Barbarian (World) (Amstrad CPC) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Barbarian (World) (Atari ST) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	ten-pixels	rule	moving	differs	differs	2026-11-19
+Barbarian (World) (Commodore 64) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Barbarian (World) (ZX Spectrum) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Bari Bari Densetsu (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Barunba (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Batman (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Battle Ace (Japan) (En)	official	supergrafx	moving	-	rule	moving	same	same	2026-12-23
+Battle Lode Runner (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Battle Royale (USA)	official	turbografx-16	moving	other-moment	rule	moving	differs	differs	2026-11-19
+Be Ball (Hong Kong) (Ja) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Be Ball (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Benkei Gaiden (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Benkei Gaiden (Japan) (Wii Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Bikkuriman World (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Binary Star (World) (Audio) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	one-detector	rule	moving	same	differs	2026-11-19
+Blazing Lazers (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Blazing Lazers (World) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Blodia (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Bloody Wolf (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Bodycon Quest II - Kyuseishu (Japan) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Bomberman '93 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Bomberman '93 (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Bomberman '93 (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Bomberman '93 (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Bomberman '93 - Special Version (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Bomberman '94 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Bomberman '94 (World) (Ja) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Bomberman (Japan) (En)	official	pc-engine	moving	no-backup-memory	rule	moving	differs	differs	2026-12-23
+Bomberman (USA)	official	turbografx-16	moving	no-backup-memory	rule	moving	differs	differs	2026-11-19
+Bomberman (USA) (Bomberman Collection)	re-release	turbografx-16	moving	no-backup-memory	rule	moving	differs	differs	2026-12-23
+Bomberman - Users Battle (Japan)	official	pc-engine	moving	asks-multitap	rule	still	same	same	2026-12-23
+Bonk 3 - Bonk's Big Adventure (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Bonk 3 - Bonk's Big Adventure (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Bonk's Adventure (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Bonk's Adventure (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Bonk's Revenge (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Bonk's Revenge (USA) (Alt 2)	official	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Bonk's Revenge (USA) (Alt)	official	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Bonk's Revenge (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Bouken Danshaku Don - The Lost Sunheart (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Boxyboy (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Bravoman (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Break In (Japan) (En)	official	pc-engine	still	-	rule	moving	same	same	2026-11-19
+Bubblegum Crash! (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Bug Hunt (World) (NEO Coding Compo 2013) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Bull Fight - Ring no Hasha (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Burning Angels (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Cadash (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Cadash (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Champion Wrestler (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Champions Forever Boxing (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Chase H.Q. (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Chew-Man-Fu (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Chibi Maruko-chan - Quiz de Piihyara (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Chikudenya Toubei - Kubikiri Yakata Yori (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+China Warrior (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Chou Zetsurinjin Bravoman (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Circus Lido (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+City Hunter (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Columns (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Coryoon (Japan)	official	pc-engine	moving	scroll-1-pixel	rule	moving	differs	differs	2026-12-23
+Crash (World) (v1.01) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Cratermaze (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Cross Wiber - Cyber Combat Police (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Cyber Core (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Cyber Cross (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Cyber Dodge (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Cyber Knight (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Cyber-Core (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Daichi-kun Crisis - Do Natural (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Daimakaimura (Japan) (En)	official	supergrafx	moving	-	rule	moving	same	same	2026-12-23
+Daisenpuu (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Darius Alpha (Japan) (En) (SG Enhanced)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Darius Alpha (Japan) (En) (SG Enhanced)	official	supergrafx	moving	-	rule	moving	-	-	-
+Darius Alpha (World) (SG Enhanced) (Darius Cozmic Collection)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Darius Alpha (World) (SG Enhanced) (Darius Cozmic Collection)	re-release	supergrafx	moving	-	rule	moving	-	-	-
+Darius Plus (Japan) (En) (SG Enhanced)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Darius Plus (Japan) (En) (SG Enhanced)	official	supergrafx	moving	-	rule	moving	-	-	-
+Darkwing Duck (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Davis Cup Tennis (USA)	official	turbografx-16	still	one-detector	rule	moving	differs	same	2026-11-19
+Dead Moon (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Dead Moon - Getsu Sekai no Akumu (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Death Sword (World) (Apple II) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Death Sword (World) (PC) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Deep Blue (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Deep Blue - Kaitei Shinwa (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Detana!! TwinBee (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Devil Crash - Naxat Pinball (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Devil Crash - Naxat Pinball (Japan) (En) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Devil's Crush (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Devil's Crush (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Die Hard (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Digital Champ - Battle Boxing (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Dinoforce (Japan) (En) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Don Doko Don! (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Doraemon - Meikyuu Daisakusen (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Doraemon - Nobita no Dorabian Night (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Double Dungeons (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Double Dungeons (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Double Dungeons (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Double Dungeons (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Down Load (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Dragon Egg! (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Dragon Saber (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Dragon Spirit (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Dragon Spirit (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Dragon's Curse (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Drop Off (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Drop Rock Hora Hora (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Dungeon Explorer (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Dungeon Explorer (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Dungeons & Dragons - Order of the Griffon (USA)	official	turbografx-16	still	-	rule	moving	same	same	2026-11-19
+Energy (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Eternal City - Toshi Tensou Keikaku (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+F-1 Dream (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+F-1 Pilot - You're King of Kings (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+F1 Circus '91 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+F1 Circus '92 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+F1 Circus (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+F1 Triple Battle (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Falcon (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Fantasy Zone (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Fantasy Zone (Japan) (En) (PC Engine Mini)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Fantasy Zone (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Fighting Run (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Final Blaster (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Final Lap Twin (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Final Lap Twin (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Final Match Tennis (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Final Soldier (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Final Soldier (World) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Final Soldier - Special Version (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Fire Pro Wrestling - 2nd Bout (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Fire Pro Wrestling - Combination Tag (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Fire Pro Wrestling 3 - Legend Bout (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Formation Soccer - Human Cup '90 (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Formation Soccer - On J.League (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Fushigi no Yume no Alice (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Gai Flame (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Gai Flame (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Gaia no Monshou (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Galaga '88 (Japan) (En)	official	pc-engine	moving	random-start	rule	moving	differs	differs	2026-12-23
+Galaga '90 (Hong Kong) (En) (Unl)	unlicensed	pc-engine	moving	random-start	rule	moving	differs	differs	2026-12-23
+Galaga '90 (USA)	official	turbografx-16	moving	random-start	rule	moving	differs	differs	2026-11-19
+Ganbare! Golf Boys (Japan)	official	pc-engine	moving	one-detector	rule	moving	same	near	2026-12-23
+Gekisha Boy (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Genji Tsuushin Agedama (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Genpei Toumaden (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Genpei Toumaden - Kan no Ni (Japan)	official	pc-engine	moving	one-detector	rule	moving	differs	same	2026-12-23
+Ghost Manor (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Gokuraku! Chuuka Taisen (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Gomola Speed (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Gradius (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Gradius (Japan) (En) (PC Engine Mini)	re-release	pc-engine	frozen	raster-compare	eye	still	same	same	2026-12-23
+Gradius (World) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Great Fumo Binning, The (World) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Gunboat (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Gunhed (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Gunhed - Special Version (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Hana Taaka Daka! (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Hanii in the Sky (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Hanii on the Road (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Hatris (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Heavy Unit (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Hisou Kihei X-SERD (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Hit the Ice - VHL - The Official Video Hockey League (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Hit the Ice - VHL - The Video Hockey League (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Honoo no Toukyuuji - Dodge Danpei (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Humpball (World) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+HuZERO (World) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Hyper Dyne - SideArms (Hong Kong) (En) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Hyper Dyne - SideArms (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Idol Hanafuda Fan Club (Japan) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+ImageFight (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Impossamole (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Island Adventure (World) (NEO Coding Compo 2012) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+J.J. & Jeff (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+J.League Greatest Eleven (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Jack Nicklaus' Greatest 18 Holes of Major Championship Golf (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Jack Nicklaus' Turbo Golf (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Jackie Chan (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Jackie Chan's Action Kung Fu (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Jaseiken Necromancer (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Jaseiken Necromancer (Japan) (Wii Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Jaseiken Necromancer (World) (Ja) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Jigoku Meguri (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Jinmu Denshou (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Juuouki (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Kaizou Choujin Shubibinman (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Kaizou Choujin Shubibinman 2 - Aratanaru Teki (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Kato-chan Ken-chan (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Kattobi! Takuhai-kun (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Keith Courage in Alpha Zones (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+KickBall (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Kiki Kaikai (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+King of Casino (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+King of Casino (USA)	official	turbografx-16	still	-	rule	moving	same	same	2026-11-19
+Klax (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Klax (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Knight Rider Special (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Kore ga Pro Yakyuu '89 (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Kore ga Pro Yakyuu '90 (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Kung Fu, The (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Kung Fu, The (Japan) (Wii Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Kyuukyoku Mahjong - Idol Graphic (Japan) (Unl)	unlicensed	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Kyuukyoku Mahjong II - Super Idol Graphic (Japan) (Unl)	unlicensed	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Kyuukyoku Tiger (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Lady Sword - Ryakudatsu Sareta 10-nin no Otome (Japan) (Unl)	unlicensed	pc-engine	moving	no-backup-memory	rule	moving	differs	differs	2026-12-23
+Legend of Hero Tonma (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Legend of Hero Tonma (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Legendary Axe II (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Legendary Axe, The (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Lode Runner - Lost Labyrinth (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Loop 2 (World) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Madou King Granzort (Japan) (En)	official	supergrafx	moving	one-detector	rule	moving	near	same	2026-12-23
+Maerchen Maze (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Magical Chase (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Magical Chase (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Mahjong Gakuen - Touma Soushirou Toujou (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Mahjong Gakuen Mild - Touma Soushirou Toujou (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Mahjong Gokuu Special (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Mahjong Haouden - Kaiser's Quest (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Mahjong Shikaku Retsuden - Mahjong Wars (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Mai Nurse (World) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Maison Ikkoku (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Makai Hakkenden - Shada (Japan)	official	pc-engine	moving	other-moment	rule	moving	differs	differs	2026-12-23
+Makai Prince Dorabocchan (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Makyou Densetsu (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Maniac Pro Wres - Asu e no Tatakai (Japan)	official	pc-engine	moving	no-backup-memory	rule	moving	differs	differs	2026-12-23
+Maria (World) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Mashin Eiyuuden Wataru (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Mega Man (World) (v1.01) (Aftermarket) (Unl)	aftermarket	pc-engine	still	-	rule	moving	same	same	2026-11-19
+Mesopotamia (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Metal Stoker (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Meteor Blaster DX (World) (v1.01) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Military Madness (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Mizubaku Daibouken (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Momotarou Densetsu Gaiden - Dai-1-shuu (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Momotarou Densetsu II (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Momotarou Densetsu Turbo (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Momotarou Katsugeki (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Monster Pro Wres (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Morita Shougi PC (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Moto Roader (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Moto Roader (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Moto Roader II (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Mr. Heli no Daibouken (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Nantettatte Engine (World) (Aftermarket) (Unl)	aftermarket	pc-engine	still	-	rule	moving	same	same	2026-11-19
+Narazumono Sentou Butai - Bloody Wolf (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Naxat Open (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Naxat Stadium (Hong Kong) (Ja) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Naxat Stadium (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Nazo no Mascarade (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Necros no Yousai (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Nectaris (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Nekketsu Koukou Dodgeball-bu - PC Bangai Hen (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Nekketsu Koukou Dodgeball-bu - PC Soccer Hen (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Neutopia (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Neutopia (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Neutopia - Frey no Shou (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Neutopia - Frey no Shou (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Neutopia II (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Neutopia II (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Neutopia II (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Neutopia II (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+New Adventure Island (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+New Adventure Island (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+NewZealand Story, The (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+NHK Taiga Drama - Taiheiki (Japan)	official	pc-engine	moving	no-backup-memory	rule	moving	differs	differs	2026-12-23
+Night Creatures (USA)	official	turbografx-16	moving	other-moment	rule	moving	differs	differs	2026-11-19
+Ninja Ryuuken Den (Japan) (En,Ja,Zh)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Ninja Spirit (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Ninja Spirit (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Ninjawarriors, The (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Obocchama-kun (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Okaasan to Issho - Niko Niko Pun (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Operation Wolf (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Ordyne (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Ordyne (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Out Live (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+OutRun (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Override (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+P-47 - The Freedom Fighter (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Pac-Land (Japan) (En)	official	pc-engine	moving	raster-compare	rule	moving	differs	differs	2026-12-23
+Pac-Land (USA)	official	turbografx-16	moving	raster-compare	rule	moving	differs	differs	2026-11-19
+Pachio-kun - Juuban Shoubu (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Paranoia (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Parasol Stars - The Story of Bubble Bobble III (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Parasol Stars - The Story of Bubble Bobble III (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Parodius Da! - Shinwa kara Owarai e (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+PC Denjin - Punkic Cyborgs (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+PC Denjin - Punkic Cyborgs (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+PC Genjin - Pithecanthropus Computerurus (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+PC Genjin - Pithecanthropus Computerurus (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+PC Genjin 2 - Pithecanthropus Computerurus (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+PC Genjin 2 - Pithecanthropus Computerurus (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+PC Genjin 2 - Pithecanthropus Computerurus (Japan) (Wii Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+PC Genjin 3 - Pithecanthropus Computerurus (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+PC Genjin 3 - Pithecanthropus Computerurus (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+PC Pachi-Slot - Idol Gambler (Japan) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Populous (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Power Drift (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Power Eleven (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Power Gate (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Power Golf (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Power Golf (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Power League '93 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Power League (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Power League 4 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Power League 5 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Power League II (Japan)	official	pc-engine	moving	raster-compare	rule	moving	differs	differs	2026-12-23
+Power League III (Japan)	official	pc-engine	moving	raster-compare	rule	moving	differs	differs	2026-12-23
+Power Sports (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Power Sports (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Power Tennis (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Pro Tennis - World Court (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Pro Yakyuu World Stadium '91 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Pro Yakyuu World Stadium (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Psycho Chaser (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Psychosis (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Puzzle Boy (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Puzznic (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Quiz Toukou Shashin (Japan) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+R-Type (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+R-Type I (Hong Kong) (En) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+R-Type I (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+R-Type II (Hong Kong) (En) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+R-Type II (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+R-Type II (Japan) (En) (V1.1)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Rabio Lepus Special (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Racing Damashii (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Raiden (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Raiden (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Rastan Saga II (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Reflectron (World) (Aftermarket) (Unl)	aftermarket	pc-engine	still	-	rule	moving	same	same	2026-11-19
+Rock-On (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Ryuukyuu (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+S.C.I. - Special Criminal Investigation (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Sadakichi Seven - Hideyoshi no Ougon (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Saigo no Nindou - Ninja Spirit (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Saigo no Nindou - Ninja Spirit (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Salamander (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Salamander (Japan) (En) (PC Engine Mini)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Salamander (World) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Samurai-Ghost (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Santatlantean (World) (Aftermarket) (Unl)	aftermarket	pc-engine	still	no-backup-memory	rule	moving	differs	differs	2026-11-19
+Sekigahara (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Sengoku Mahjong (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Shanghai (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Shinobi (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Shiryou Sensen - War of the Dead (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Shockman (USA)	official	turbografx-16	still	-	rule	moving	same	same	2026-11-19
+Shougi Shodan Icchokusen (Japan)	official	pc-engine	moving	one-detector	rule	moving	same	differs	2026-12-23
+Shougi Shoshinsha Muyou (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+SideArms (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Silent Debuggers (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Silent Debuggers (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Sindibad - Chitei no Daimakyuu (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Sinistron (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Skweek (Japan) (En)	official	pc-engine	still	-	rule	moving	same	same	2026-11-19
+Soldier Blade (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Soldier Blade (Japan) (En) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Soldier Blade (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Soldier Blade (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Soldier Blade - Special Version (Japan) (En)	official	pc-engine	moving	raster-compare	rule	moving	differs	differs	2026-12-23
+Somer Assault (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Son Son II (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Sonic Spike - World Championship Beach Volleyball (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Soukoban World (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Space Harrier (Japan) (En)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Space Harrier (USA)	official	turbografx-16	still	-	rule	moving	same	same	2026-11-19
+Space Invaders - Fukkatsu no Hi (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Spin Pair (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Spiral Wave (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Splatterhouse (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Splatterhouse (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Stratego (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Street Fighter II' - Champion Edition (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Strip Fighter II (Japan) (Unl)	unlicensed	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Super Metal Crusher (Japan) (En)	official	pc-engine	moving	other-moment	rule	moving	differs	differs	2026-11-19
+Super Momotarou Dentetsu (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Super Momotarou Dentetsu (Japan) (Alt)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Super Momotarou Dentetsu II (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Super Star Soldier (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Super Star Soldier (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Super Star Soldier (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Super Star Soldier (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Super Volley Ball (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Super Volleyball (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Susanoou Densetsu (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Taito Chase H.Q. (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Takahashi Meijin no Shin Bouken-jima (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Takahashi Meijin no Shin Bouken-jima (Japan) (En) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Takeda Shingen (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Takin' It to the Hoop (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+TaleSpin (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Tatsujin (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Tatsunoko Fighter (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Ten no Koe Bank (Japan)	official	pc-engine	moving	no-backup-memory	rule	still	same	same	2026-12-23
+Tenseiryuu - Saint Dragon (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Terra Cresta II - Mandoler no Gyakushuu (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Thunder Blade (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Tiger Road (USA)	official	turbografx-16	moving	no-backup-memory	rule	moving	differs	differs	2026-11-19
+Time Cruise (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Time Cruise II (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Timeball (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Titan (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Toilet Kids (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Tongueman's Logic (World) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Tora e no Michi (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Tower of Druaga, The (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Toy Shop Boys (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Tricky (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Tricky Kick (USA)	official	turbografx-16	still	-	rule	moving	same	same	2026-11-19
+Tsuppari Oozumou - Heisei Ban (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Tsuru Teruhito no Jissen Kabushiki Bai Bai Game (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Turrican (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+TV Sports Basketball (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+TV Sports Basketball (USA)	official	turbografx-16	still	-	rule	moving	same	same	2026-11-19
+TV Sports Football (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+TV Sports Football (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+TV Sports Hockey (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+TV Sports Hockey (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+USA Pro Basketball (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+UWOL - Quest for Money (World) (v1.1) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Valkyrie no Densetsu (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Veigues - Tactical Gladiator (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Veigues - Tactical Gladiator (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Victory Run (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Victory Run (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Victory Run - Eikou no 13,000km (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Victory Run - Eikou no 13,000km (Japan) (En) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Vigilante (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Vigilante (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+Violent Soldier (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Volfied (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+W Ring - The Double Rings (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
+Wai Wai Mahjong - Yukai na Janyuu-tachi (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Wallaby!! (Japan)	official	pc-engine	moving	random-start	rule	moving	differs	differs	2026-12-23
+Wallaby!! (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	random-start	rule	moving	differs	differs	2026-12-23
+Winning Shot (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Wonder Momo (Japan)	official	pc-engine	moving	one-detector	rule	moving	differs	same	2026-12-23
+World Beach Volley (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+World Circuit (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+World Class Baseball (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+World Class Baseball (USA, Europe) (Wii Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+World Court Tennis (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+World Jockey (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+World Sports Competition (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
+World Sports Competition (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
+Xevious - Fardraut Densetsu (Japan)	official	pc-engine	still	-	rule	moving	same	same	2026-12-23
+Yo' Bro (USA)	official	turbografx-16	still	-	rule	moving	same	same	2026-11-19
+You-You Jinsei (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Youkai Douchuuki (Japan)	official	pc-engine	moving	one-detector	rule	moving	same	differs	2026-12-23
+Zero4 Champ (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Zero4 Champ (Japan) (V1.5)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
+Zipang (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19

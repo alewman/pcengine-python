@@ -22,6 +22,7 @@ history, kept as written: where they differ from status.md and restart.md, those
 | [cartridge.md](cartridge.md) | The HuCard connector, mirroring, mappers (SF2, Populous, Tennokoe), the library census |
 | [cd.md](cd.md) | CD-ROM², Super CD-ROM², Arcade Card in brief; BIOS handling; what boots here |
 | [validation.md](validation.md) | Every oracle by tier with pins and provenance; what ran here; the detector comparison |
+| [compatibility.md](compatibility.md) | The library sweep of 2026-12-22: 479 HuCards to 18,000 frames, what came up, what differs from the detectors and why; one row an image in [compatibility.tsv](compatibility.tsv) |
 | [mame-oracle.md](mame-oracle.md) | The verified MAME 0.285 recipe, output format, seven traps |
 | [handoff-brief.md](handoff-brief.md) | Decisions, the embedding contract for huc6280-python, 8 milestones with judges, U and C lists, the 14 decisions (all taken): the historical plan |
 | [provenance.md](provenance.md) | The rule that no GPL or LGPL code is copied or transcribed, the check that looks for it, and the run of 2026-11-12 (one transcription found in the core and removed) |

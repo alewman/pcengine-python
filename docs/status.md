@@ -42,7 +42,9 @@ the behaviour main has, by way of the two "behaviour unchanged" rows, not by an 
 | Downstream: supergrafx-python, pcenginecd-python, pcengine-rust | their own docs/status.md | | |
 
 The last run of the whole HuCard collection is the "M5. Library sweep" row: 168 of 179 identical
-to Mesen2 at frames 300 and 600, 2026-11-19. It has not been rerun since.
+to Mesen2 at frames 300 and 600, 2026-11-19. On 2026-12-23 a wider run took 479 images to 18,000
+frames on the Rust versions, and compared the 300 new ones with both detectors at 300 and 600:
+[compatibility.md](compatibility.md).
 
 ## Not rerun, and why that is safe (or not)
 
