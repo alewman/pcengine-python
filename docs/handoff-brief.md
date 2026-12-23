@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Handoff: build `pcengine-python`, the PC Engine / TurboGrafx-16 board
 
 > **A historical document.** This is the plan the board was built from (2026-10-23), kept as

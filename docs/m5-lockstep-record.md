@@ -1,4 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Milestone 5, lockstep half: the board against MAME and Mednafen, instruction by instruction
+
+> **History.** The record of this milestone as it was closed, kept as it was written. The video
+> timing these numbers were measured on was replaced on 2026-11-19. The current state is in
+> [status.md](status.md) and [restart.md](restart.md); where they differ, they are right.
 
 Run 2026-10-24 with `scripts/lockstep.py` (the library sweep and the card mappers are in
 [m5-record.md](m5-record.md)). Both referees are **emulators, tier 5**: neither is a judge, and a

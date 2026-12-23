@@ -1,4 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Milestone 1 record: what is built, what judges it, what is provisional
+
+> **History.** The record of this milestone as it was closed, kept as it was written. The video
+> timing these numbers were measured on was replaced on 2026-11-19. The current state is in
+> [status.md](status.md) and [restart.md](restart.md); where they differ, they are right.
 
 Status: **closed as a documented provisional on 2026-11-04** ("Decision (2026-11-04)" below): the
 exit as written does not hold and no parameter makes it hold. As first written (2026-10-24, updated

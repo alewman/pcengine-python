@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # The clean rewrite of 2026-11-19
 
 Aubrey, 2026-11-19: "rewrite the modules that used GPL sources if we haven't already." The

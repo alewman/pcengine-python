@@ -1,4 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Milestone 3 record: sprites
+
+> **History.** The record of this milestone as it was closed, kept as it was written. The video
+> timing these numbers were measured on was replaced on 2026-11-19. The current state is in
+> [status.md](status.md) and [restart.md](restart.md); where they differ, they are right.
 
 Status (2026-10-24): **the exit holds.** With sprites on, the board's picture is pixel- and
 row-identical (9-bit palette value, whole frame) to Mesen2 as shipped and to Beetle PCE for the first ten

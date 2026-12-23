@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # CD-ROM², Super CD-ROM², the Arcade Card (a brief, for the add-on board)
 
 > **A planning brief, kept as written (2026-10-23).** The add-on it plans is built:

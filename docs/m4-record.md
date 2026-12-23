@@ -1,4 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Milestone 4 record: the PSG, and the timer finished
+
+> **History.** The record of this milestone as it was closed, kept as it was written. The sound
+> generator moved to its own core, huc6280-psg-python, on 2026-12-08 (behaviour unchanged). The
+> current state is in [status.md](status.md); where they differ, it is right.
 
 Status (2026-10-24): **built; the step stream is reproduced with 0 differences by each referee's own
 switches, and the differences that remain between the manual's reading and each referee are named.**

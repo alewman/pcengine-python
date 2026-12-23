@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Changelog
 
-Releases are git tags; install one with
-`pip install "pcengine-python @ git+https://github.com/alewman/pcengine-python@v0.2.0"`.
-Not on PyPI (the CPU core is pinned by git commit).
+Releases were git tags. The tags `v0.1.0` and `v0.2.0` no longer exist: they went with the
+history reset of 2026-11-21 (docs/provenance.md), and no tag has been made since (noted
+2026-12-22). Install the main line, or a commit, with
+`pip install "pcengine-python @ git+https://github.com/alewman/pcengine-python"`.
+Not on PyPI (the cores are pinned by git commit).
 
 ## Unreleased
 

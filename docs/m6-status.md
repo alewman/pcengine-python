@@ -1,4 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Milestone 6 status: the SuperGrafx (2026-11-05)
+
+> **History.** The record of this milestone as it was closed, kept as it was written. The video
+> timing these numbers were measured on was replaced on 2026-11-19. The current state is in
+> [status.md](status.md) and [restart.md](restart.md); where they differ, they are right.
 
 The SuperGrafx is built as the add-on
 [supergrafx-python](https://github.com/alewman/supergrafx-python) (local when this was written;

@@ -1,12 +1,19 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Documents
 
 Public repository: https://github.com/alewman/pcengine-python (since 2026-11-05).
 
-Read in this order.
+Read in this order. The current counts are in [status.md](status.md); the rewrite of 2026-11-19,
+its results and what stays open are in [restart.md](restart.md); the scripts and what is fetched
+are in [scripts.md](scripts.md). The milestone records (m1 to m6) and the handoff brief are
+history, kept as written: where they differ from status.md and restart.md, those two are right.
 
 | Document | What it holds |
 | --- | --- |
-| [start-here.md](start-here.md) | The machines as data (PC Engine, TG-16, SuperGrafx, CD); the clocks; the module shape; performance as an extrapolation; floors and rules |
+| [status.md](status.md) | Every check with its command, count, commit and date; what was not rerun; pins; what is owed |
+| [restart.md](restart.md) | The clean rewrite of 2026-11-19: what was replaced and from which sources, every judge before and after, what stays open and what would settle it |
+| [scripts.md](scripts.md) | Each script; what `fetch_references.py` fetches |
+| [start-here.md](start-here.md) | The machines as data (PC Engine, TG-16, SuperGrafx, CD); the clocks; the module shape; using the board; save states; performance, extrapolated and then measured; floors and rules |
 | [memory-map.md](memory-map.md) | The HuC6280's MMU and the 21-bit map, the hardware page, the I/O buffer, the I/O port and pads, interrupts, the timer, clocks; **who owns what** between core and board |
 | [sockets.md](sockets.md) | What the Sega socket list teaches; the 12 sockets; CD and SuperGrafx as add-on or mode; what each add-on needs |
 | [vdc.md](vdc.md) | The HuC6270: registers, VRAM, BAT, sprites, DMA, burst mode, the display and the memory schedule, what is unknown |

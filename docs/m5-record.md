@@ -1,4 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Milestone 5 as built: the library sweep, and where the lockstep stands
+
+> **History.** The record of this milestone as it was closed, kept as it was written. The video
+> timing these numbers were measured on was replaced on 2026-11-19. The current state is in
+> [status.md](status.md) and [restart.md](restart.md); where they differ, they are right.
 
 Run 2026-10-30 on the code after the DMA and status-flag work (commits f6fb910..5826715), then
 again after two small board fixes this sweep found (below). Judges: **Mesen2 (sprites on) and

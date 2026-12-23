@@ -1,4 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Milestone 2 record: the VDC background, DMA, burst mode, and the first ten titles
+
+> **History.** The record of this milestone as it was closed, kept as it was written. The video
+> timing these numbers were measured on was replaced on 2026-11-19. The current state is in
+> [status.md](status.md) and [restart.md](restart.md); where they differ, they are right.
 
 Status (2026-10-24): **the exit holds for the background**: the first ten library titles reach
 their title screens and every one is pixel- and row-identical, at the 9-bit palette value, to
