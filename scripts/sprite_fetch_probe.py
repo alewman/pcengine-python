@@ -339,7 +339,8 @@ def report(machine: str, got: list, start: int, end: int, divider: int, a) -> No
             points.append((place, wait, line % 263))
         if vertical:
             points = [
-                (((line - 204) % 263 - 20) * 1365 + place, wait, line) for place, wait, line in points
+                (((line - 204) % 263 - 20) * 1365 + place, wait, line)
+                for place, wait, line in points
             ]
         points.sort()
         if not points:
