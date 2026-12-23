@@ -37,6 +37,13 @@ Experiments (off by default; each names what it overrides, to look behind a diff
   --adopt-io-waits   add Mednafen's VDC/VCE wait states to the board's clock after an instruction
                      that touched $FF:0000-07FF (Mednafen's board model, U18; the board charges one
                      cycle); the count and the clocks adopted are reported
+  --vblank-lead N, --raster-compare N   the blanking flag N dots before the display start, the
+                     raster compare N dots before the display's end (the core: 24 and 15)
+  --raster-shift N   the board's raster N master clocks earlier against the CPU (negative: later)
+  --adopt-cut-blanking   a display that the vertical sync cuts short has its blanking on that same
+                     line, as Mednafen is observed to (the core: on the next line, pcetech 5)
+  Mednafen's places, as its traces show them (docs/restart.md, the lockstep of 2026-12-23):
+  `--vblank-lead 0 --raster-compare 4 --raster-shift -31 --adopt-cut-blanking`.
 
 Looking behind a difference (they change nothing in the run):
 
@@ -55,6 +62,7 @@ from collections import Counter, deque
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+from huc6270_python import sequencer
 from mame_lockstep import B_FLAG, RESET_CLOCKS, mame_core
 
 from pcengine_python.board import Board
@@ -159,6 +167,8 @@ def make_system(referee: str, card_path: str, tg16: bool, args):
         start_offset += args.raster_shift
         start_line = (start_line + start_offset // LINE_CLOCKS) % 263
         start_offset %= LINE_CLOCKS
+    if args.raster_compare is not None:
+        sequencer.RASTER_COMPARE_DOTS = args.raster_compare
     board = Board(
         machine,
         card=RomCard.from_path(card_path),
@@ -166,6 +176,8 @@ def make_system(referee: str, card_path: str, tg16: bool, args):
         start_offset=start_offset,
         vblank_lead=args.vblank_lead,
     )
+    if args.adopt_cut_blanking:
+        blank_on_the_cut_line(board.vdc.seq)
     watch = (
         IoWatch(board) if args.adopt_io_waits or args.check_reads else None
     )  # before the core binds the methods
@@ -184,6 +196,21 @@ def make_system(referee: str, card_path: str, tg16: bool, args):
             board.vce.palette[i] = 0 if (i ^ (i >> 3)) & 1 else 0x1FF
     gate = TimerGate(system.cpu, board) if args.adopt_timer_lag else None
     return system, watch, gate
+
+
+def blank_on_the_cut_line(seq: sequencer.Sequencer) -> None:
+    """Experiment (--adopt-cut-blanking): the vertical blanking of a display that the vertical sync
+    cuts short comes on the sync's own line."""
+    original = seq.vsync
+
+    def vsync() -> None:
+        original()
+        if seq._vblank_owed:
+            seq._vblank_owed = False
+            dots = (seq.chip.regs.hds + 1) * sequencer.CHARACTER_DOTS - seq.vblank_lead
+            seq.schedule(seq.origin + seq.chip.hsync_clocks + dots * seq.divider, "vblank")
+
+    seq.vsync = vsync
 
 
 class TimerGate:
@@ -415,6 +442,8 @@ def main() -> int:
     ap.add_argument("--start-line", type=int)
     ap.add_argument("--start-offset", type=int)
     ap.add_argument("--raster-shift", type=int, default=0)
+    ap.add_argument("--raster-compare", type=int, metavar="DOTS")
+    ap.add_argument("--adopt-cut-blanking", action="store_true")
     ap.add_argument("--mame-csh", action="store_true")
     ap.add_argument("--mame-blocks", action="store_true")
     ap.add_argument("--mame-entry7", action="store_true")

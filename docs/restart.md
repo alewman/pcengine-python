@@ -223,6 +223,37 @@ new geometry) a few ticks before Mednafen, whose display start is 8 dots later; 
 "Full" conventions were built for the withdrawn geometry and would need re-deriving. No VDC or
 VCE read value differed before the stops.
 
+**Again on 2026-12-23, and explained.** Fresh traces of 2,000,000 instructions, this board with
+huc6270-python `adadbe0` and huc6280-python `1fcc0ed`. With the old flags every stop is where the
+table has it (Bonk's five instructions sooner): moving the compare to the display's end did not
+help, because Mednafen's places are others again. Its interrupt entries, listed beside this board's
+own, show them (OBSERVED, from the closed box's trace):
+
+- Its line lies 23 to 31 master clocks later against the CPU than this board's, blanking flag and
+  raster compare alike (`--raster-shift -31`). That is the "8 dots later" above.
+- Its raster compare is then 4 dots before the display's end, which is what Beetle PCE showed on the
+  probe card ([raster-line.md](raster-line.md)); the board has 15.
+- When the vertical sync cuts a display short, its blanking comes on the sync's own line
+  (`--adopt-cut-blanking`). The board has it on the next line, after pcetech section 5 (hardware
+  tests, a better source than an emulator). Gradius and Final Soldier meet this once, at the first
+  vertical sync after they switch the display on: it was their early stop.
+
+With those four overrides (`scripts/lockstep.py` names them), and nothing changed in the board:
+
+| Game | Old flags | Mednafen's places | The stop now |
+| --- | ---: | ---: | --- |
+| R-Type I | 144,983 | **2,000,000, all** (shift -23) | none. At shift -31 it stops at 147,121: one interrupt a single instruction apart, which the script cannot rejoin |
+| Gradius | 16,903 | 107,737 | the interrupt seen one instruction apart (U21); the same stop as in 2026-10 |
+| Final Soldier | 17,352 | 830,985 | Mednafen waits 30 ticks on a VDC data write (U18) and a timer interrupt follows at once, so the script cannot adopt the wait. In 2026-10: 630,583 |
+| After Burner II | 187 | 187 | the CPU held by the SAT transfer (U32), unchanged |
+| Bomberman '94 | 140,978 | 343,164 | a RAM byte from a VDC status read; the same stop as in 2026-10 |
+| Bonk's Adventure | 58,058 | 142,068 | BSY in the status byte (U20): Mednafen has it set; the same cause as in 2026-10 |
+
+So the early stops of 2026-11-19 were these conventions and not a fault in the new line machine.
+No stop is left that the 2026-10 record did not already name as a cause. Two limits: R-Type wants a
+shift of 22 to 24 and the other games 31, a difference within one instruction that is not explained;
+and Mednafen is a tier-5 referee, so none of its places is adopted here.
+
 ## What the Rust transcription (pcengine-rust) must carry
 
 > Items 1 (where RCR is compared) and 4 changed on 2026-12-23: carry
@@ -269,7 +300,8 @@ transcribed the withdrawn one) is tainted the same way and must be rewritten fro
 ## What stays open, and what would settle it
 
 - (2026-12-23: the next two items are answered at the emulator tier by [raster-line.md](raster-line.md).
-  Pac-Land is fixed; Barbarian ST's ten pixels are not, and have another cause. The hardware
+  Pac-Land is fixed; Barbarian ST's ten pixels are not, and have another cause, found the same day:
+  the CPU's wait for the sprite fetch, [compatibility.md](compatibility.md). The hardware
   observation is still missing.)
 - **The raster compare's place in the line, and mid-frame scroll writes** (the lockstep's earlier
   stops; Barbarian ST's ten pixels and Pac-Land's one-line split, the sweep's two regressions):
