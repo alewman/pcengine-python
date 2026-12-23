@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import zlib
@@ -14,7 +15,7 @@ from pcengine_python import pads
 from pcengine_python.board import Board
 from pcengine_python.cards import PopulousCard, RomCard, Sf2Card, TennokoeCard
 from pcengine_python.machine import PC_ENGINE, TURBOGRAFX_16
-from pcengine_python.state import FORMAT, StateError, load_state, save_state
+from pcengine_python.state import FORMAT, VERSION, StateError, load_state, save_state
 from pcengine_python.system import build
 
 pytestmark = pytest.mark.needs_cpu
@@ -91,42 +92,44 @@ def test_a_state_holds_no_rom_bytes_and_names_only_this_package_and_its_chip_cor
     assert set(card) == {"rom", "length"} and card["length"] == len(program())
 
 
-def test_a_state_saved_before_the_vdc_moved_to_its_core_still_loads():
-    """States name classes by module: before 2026-12-07 the VDC's were pcengine_python.vdc.*,
-    and the state carried no huc6270_python attributes (the line geometry, the PC-FX options)."""
+def test_a_state_of_the_older_format_is_refused_and_the_system_left_as_it_was():
+    """Version 1 kept other fields of the video chip: it would load without a word and draw the
+    line in progress by flags of another moment."""
     system = system_with(RomCard(program()))
     system.run_frame()
     body = json.loads(zlib.decompress(save_state(system)))
-    for vdc in body["board"]["fields"]["vdcs"]:
-        for name in ("line_clocks", "hsync_clocks", "port_width", "raw_pixels"):
-            del vdc["fields"][name]
-    text = json.dumps(body).replace('"huc6270_python.', '"pcengine_python.vdc.')
-    text = text.replace('"huc6280_psg_python.', '"pcengine_python.psg.')
-    body = json.loads(text)
-    body["packages"] = ["pcengine_python"]
-    old = zlib.compress(json.dumps(body, separators=(",", ":")).encode())
+    assert body["version"] == VERSION == 2
+    body["version"] = 1
+    old = zlib.compress(json.dumps(body).encode())
     other = system_with(RomCard(program()))
-    load_state(other, old)
-    system.run_frame()
-    other.run_frame()
-    assert save_state(other) == save_state(system)
+    before = save_state(other)
+    with pytest.raises(StateError, match=r"version 1, and this is version 2: .*an older"):
+        load_state(other, old)
+    assert save_state(other) == before
 
 
-def test_a_state_saved_before_the_psg_moved_to_its_core_still_loads():
-    """Before 2026-12-08 the PSG's classes were pcengine_python.psg.* (the same attributes)."""
+def test_the_saved_field_names_are_the_ones_this_version_was_given_for():
+    """If this fails, a saved attribute was added, removed or renamed, here or in a core: raise
+    `state.VERSION`, then put the new digest here."""
     system = system_with(RomCard(program()))
     system.run_frame()
     body = json.loads(zlib.decompress(save_state(system)))
-    text = json.dumps(body).replace('"huc6280_psg_python.', '"pcengine_python.psg.')
-    assert '"pcengine_python.psg.chip.Psg"' in text
-    body = json.loads(text)
-    body["packages"] = ["huc6270_python", "pcengine_python"]
-    old = zlib.compress(json.dumps(body, separators=(",", ":")).encode())
-    other = system_with(RomCard(program()))
-    load_state(other, old)
-    system.run_frame()
-    other.run_frame()
-    assert save_state(other) == save_state(system)
+    names = {f"cpu.{name}" for name in body["cpu"]}
+
+    def walk(value):
+        if isinstance(value, dict):
+            if isinstance(value.get("fields"), dict):
+                kind = value.get("object") or value.get("value")
+                names.update(f"{kind}.{name}" for name in value["fields"])
+            for item in value.values():
+                walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(body["board"])
+    digest = hashlib.sha1("\n".join(sorted(names)).encode()).hexdigest()[:12]
+    assert (VERSION, len(names), digest) == (2, 192, "2b9834372bbd")
 
 
 def test_the_mappers_registers_and_ram_come_back():

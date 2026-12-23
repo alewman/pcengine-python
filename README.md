@@ -118,8 +118,8 @@ pcengine-rust, transcribes it line by line and must match it on every bus cycle;
 pcengine-rust-fast, makes that faster without changing a cycle. A bug found in a Rust version
 is reported here, fixed here, and carried down by merges. It is built on separate cores, each
 with its own versions, each depended on at a fixed commit (a pin):
-[huc6280-python](https://github.com/alewman/huc6280-python) (the CPU, `03d1247`),
-[huc6270-python](https://github.com/alewman/huc6270-python) (the video chip, `ee7c482`) and
+[huc6280-python](https://github.com/alewman/huc6280-python) (the CPU, `1fcc0ed`),
+[huc6270-python](https://github.com/alewman/huc6270-python) (the video chip, `adadbe0`) and
 [huc6280-psg-python](https://github.com/alewman/huc6280-psg-python) (sound, `9e75523`).
 supergrafx-python and pcenginecd-python depend on this board at `b1e02a0`; pcengine-rust
 follows it at `4fd534c`. A browser player, play-pce, runs the fast version.

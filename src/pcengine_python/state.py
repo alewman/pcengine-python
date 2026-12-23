@@ -56,18 +56,16 @@ if TYPE_CHECKING:
     from pcengine_python.system import System
 
 FORMAT = "pcengine-python state"
-VERSION = 1
+#: Raise it whenever a saved attribute is added, removed, renamed or changes meaning anywhere in
+#: the graph, the cores included: loading writes names, so an old state would load without a word
+#: and leave the new attributes at the loading system's values. An add-on's fields count too.
+#: 2 (2026-12-23): the video chip's raster compare, scroll and blanking flag (huc6270-python), and
+#: the CPU's opcode (huc6280-python).
+VERSION = 2
 #: Top-level packages whose objects are part of the state. Add-ons add theirs (register_package).
 #: The HuC6270 core (huc6270-python) and the PSG core (huc6280-psg-python) are part of every
 #: board.
 PACKAGES = {"pcengine_python", "huc6270_python", "huc6280_psg_python"}
-#: Modules whose classes moved (old prefix, new prefix): a state saved before the HuC6270
-#: (2026-12-07) or the PSG (2026-12-08) left this package for its own core names its classes by
-#: their old modules.
-MOVED = (
-    ("pcengine_python.vdc.", "huc6270_python."),
-    ("pcengine_python.psg.", "huc6280_psg_python."),
-)
 #: Attributes that are not state, by name (none needed so far beyond the rules above).
 SKIPPED: set[str] = set()
 #: An immutable `bytes` at least this long is a ROM image: saved as its SHA-1, never its content.
@@ -112,14 +110,6 @@ def _attributes(value: object) -> dict[str, Any]:
 
 def _qualified(cls: type) -> str:
     return f"{cls.__module__}.{cls.__qualname__}"
-
-
-def _current(name: str) -> str:
-    """A saved class name as the code names it now (MOVED)."""
-    for old, new in MOVED:
-        if name.startswith(old):
-            return new + name[len(old) :]
-    return name
 
 
 def _rom(value: bytes) -> dict:
@@ -324,7 +314,7 @@ class _Decoder:
         if isinstance(encoded, dict) and "object" in encoded:
             if (
                 _ours(current)
-                and _qualified(type(current)) == _current(encoded["object"])
+                and _qualified(type(current)) == encoded["object"]
                 and id(current) not in self.claimed
             ):
                 self.claimed.add(id(current))
@@ -358,7 +348,7 @@ class _Decoder:
 
 def _class(name: str) -> type:
     """A class of a registered package by its qualified name."""
-    module, _, qualname = _current(name).rpartition(".")
+    module, _, qualname = name.rpartition(".")
     while module and module.split(".", 1)[0] in PACKAGES:
         try:
             found: Any = importlib.import_module(module)
@@ -385,8 +375,14 @@ def load_state(system: System, data: bytes) -> None:
         raise StateError(f"not a save state: {error}") from None
     if not isinstance(body, dict) or body.get("format") != FORMAT:
         raise StateError(f"not a {FORMAT}")
-    if body.get("version") != VERSION:
-        raise StateError(f"a {FORMAT} of version {body.get('version')}, not {VERSION}")
+    version = body.get("version")
+    if version != VERSION:
+        older = isinstance(version, int) and version < VERSION
+        raise StateError(
+            f"a {FORMAT} of version {version}, and this is version {VERSION}: it was saved by "
+            f"{'an older' if older else 'another'} pcengine-python whose chips keep other fields, "
+            "and cannot be loaded"
+        )
     board = system.board
     if body["machine"] != board.machine.name:
         raise StateError(f"a state of the {body['machine']}, not the {board.machine.name}")

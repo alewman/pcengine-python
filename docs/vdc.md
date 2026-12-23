@@ -225,7 +225,7 @@ chip holds the CPU is still U30/C26.
 | Bit | Board (since 2026-11-19) | Mednafen / Beetle (learned before 2026-11-19) | Mesen2 (the same) | MAME (read) |
 | --- | --- | --- | --- | --- |
 | BSY | an access is pending (slot wait in the display, a DMA, never otherwise) | pending behind a DMA, and in a short window of each line (U33) | pending, including a few clocks after each access | never |
-| VD | first line after the display, `vblank_dots` after the line step (U19) | the display start of that line | the display start of that line | at the line step that ends the display |
+| VD | first line after the display, `vblank_lead` = 24 dots before that line's display start (U19, [raster-line.md](raster-line.md)) | the display start of that line | the display start of that line | at the line step that ends the display |
 | DS | three lines after the vertical blanking begins [hw: pcetech 5.4] | about three lines at 5 MHz | about three lines at 5 MHz | 4 lines after the vblank flag |
 | DV | 2 dots a word at VM 0 [mfr: MWR VM] | 2 dots a word | 2 dots a word | at once |
 | OR | at the line step, for the line; also when the manual's fetch budget is short | at the scan for the next line | at the next line's display start | at the sprite scan, only if enabled |

@@ -58,7 +58,7 @@ class Board:
         power_on_seed: int | None = None,
         start_line: int = 0,
         start_offset: int = 0,
-        vblank_dots: int | None = -16,
+        vblank_lead: int = 24,
         dma_resumes: bool = True,
     ) -> None:
         """`power_on_seed=None` powers up with zeros (U7, deterministic); a seed randomises RAM,
@@ -84,7 +84,7 @@ class Board:
                 hold=self.hold,
                 serve=self._serve_vram,
                 power_on=rng,
-                vblank_dots=vblank_dots,
+                vblank_lead=vblank_lead,
                 dma_resumes=dma_resumes,
                 # the VCE's line (machine.py): the core's defaults are the same values; passed
                 # so the board, not the core, states its sync generator

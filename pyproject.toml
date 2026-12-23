@@ -27,14 +27,16 @@ authors = [{ name = "alewman" }]
 dependencies = [
     # 03d1247: huc6280-python's main, its history reset 5cff9e8 (2026-11-21, 6ce348e's core,
     # SPDX lines since) plus the repin of 6502-python after that repository's history rewrite.
-    "huc6280-python @ git+https://github.com/alewman/huc6280-python@03d1247660aeb50086240abd88ee2cb4b90f5d4e",
+    # 1fcc0ed = 03d1247 + CPUState.opcode and the refusal of halted=True; no bus cycle changes.
+    "huc6280-python @ git+https://github.com/alewman/huc6280-python@1fcc0edcdf9f694ee98f8efa55506660d95a2baa",
     # The VDC core, huc6270-python, pinned by git commit: the HuC6270 broken out of this
     # repository's vdc/ package with its history on 2026-12-07 (behaviour unchanged: docs/status.md).
     # Until its GitHub repository exists, install it from a sibling clone:
-    #   pip install git+file://$PWD/../huc6270-python@ee7c482
+    #   pip install git+file://$PWD/../huc6270-python@adadbe0
     # a7170c4 = bd8ac38 + vram_words, default unchanged. ee7c482 = a7170c4 + the raster compare and
-    # the scroll's place in the line, which changes the machine (docs/raster-line.md).
-    "huc6270-python @ git+https://github.com/alewman/huc6270-python@ee7c4826e592e164c65c5ea113a19f2880628d7c",
+    # the scroll's place in the line; adadbe0 = that + the blanking flag's. Both change the machine
+    # (docs/raster-line.md) and the saved state (state.VERSION 2).
+    "huc6270-python @ git+https://github.com/alewman/huc6270-python@adadbe02de4c243449b8a18246da96a4c0730b60",
     # The PSG core, huc6280-psg-python, pinned by git commit: the PSG broken out of this
     # repository's psg/ package with its history on 2026-12-08 for pcfx-python's HuC6230
     # (behaviour unchanged: docs/status.md). Until its GitHub repository exists, install it from a

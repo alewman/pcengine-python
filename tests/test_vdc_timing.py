@@ -74,13 +74,14 @@ def test_vblank_flag_rises_on_the_first_line_after_the_active_display():
     when = step_until(board, lambda: board.vdc.status & r.VD)
     line, offset = line_and_offset(board, when)
     assert line == 25 + 0xDF + 1  # 249: first line after VDW + 1 = 224 lines from line 25
-    # U19: the default is 16 dots before the sync ends (the fit to Covell's photographs)
-    assert abs(offset - (237 - 16 * 4)) <= 4
+    # U19: the default is 24 dots before the display start (docs/raster-line.md), which for HDS 2
+    # is the end of the sync
+    assert abs(offset - 237) <= 4
 
 
-def test_vblank_dots_none_puts_the_flag_at_the_display_start():
+def test_a_vblank_lead_of_0_puts_the_flag_at_the_display_start():
     """[emu: MAME huc6270.cpp's comment] the display start of the first line after the display."""
-    board = Board(FIXED_263, vblank_dots=None)
+    board = Board(FIXED_263, vblank_lead=0)
     cpu = ScriptedCpu(board, high_speed=True)
     standard_display(cpu, cr=0x00C8 | 0x0004)
     board.advance(LINE_CLOCKS * 263)
@@ -143,16 +144,19 @@ def test_raster_146_interrupts_at_line_24_of_the_next_frame():
     assert frame_line == 23 and abs(at - RASTER_FLAG) <= 4  # line 24's, as line 23's display ends
 
 
-def test_a_negative_vblank_position_raises_the_flag_before_the_sync_ends():
-    """The fit to Covell's photographs puts the flag about 8 dots before the sync ends (U19)."""
-    board = Board(FIXED_263, vblank_dots=-8)
+def test_the_blanking_flag_of_covells_geometry_comes_before_the_sync_ends():
+    """Covell's card has HDS 0, HDW $23. There the photographs put the flag 16 dots before the end
+    of the sync (U19), which is 24 before the display start."""
+    board = Board(FIXED_263)
     cpu = ScriptedCpu(board, high_speed=True)
     standard_display(cpu, cr=0x00C8 | 0x0004)
+    vdc_reg(cpu, r.HSR, 0x0002)
+    vdc_reg(cpu, r.HDR, 0x0423)
     board.advance(LINE_CLOCKS * 263)
     board.vdc.status = 0
     when = step_until(board, lambda: board.vdc.status & r.VD, step=1)
     _, offset = line_and_offset(board, when)
-    assert offset == 237 - 8 * 4
+    assert offset == 237 - 16 * 4
 
 
 def test_a_display_that_starts_before_the_row_is_cropped_and_the_row_keeps_its_length():

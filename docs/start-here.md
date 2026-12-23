@@ -162,8 +162,10 @@ load_state(another_system, data)  # the same card on the same machine; continues
   bytes, lists, dicts, deques, enums, dataclasses, objects of the package), not in closures. An
   object that can appear while the machine runs must be a dataclass (the loader builds nothing else).
 - **Not promised:** a state is for the same revision of the code. The version number in the header
-  changes when the format does, not when a chip gains an attribute; a state from an older revision
-  may load and continue differently. Nothing here is a format other emulators read.
+  is raised when a saved attribute is added, removed, renamed or changes meaning, in this package or
+  in a core (a test holds the names), and a state of another number is refused. It is 2 since
+  2026-12-23; until then it stayed 1 through such changes. A change of behaviour alone does not
+  raise it. Nothing here is a format other emulators read.
 
 ## Performance: correct, not fast
 

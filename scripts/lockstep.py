@@ -164,7 +164,7 @@ def make_system(referee: str, card_path: str, tg16: bool, args):
         card=RomCard.from_path(card_path),
         start_line=start_line,
         start_offset=start_offset,
-        vblank_dots=args.vblank_dots,
+        vblank_lead=args.vblank_lead,
     )
     watch = (
         IoWatch(board) if args.adopt_io_waits or args.check_reads else None
@@ -406,11 +406,11 @@ def main() -> int:
     ap.add_argument("--max", type=int, default=10**9)
     ap.add_argument("--context", type=int, default=6)
     ap.add_argument(
-        "--vblank-dots",
-        type=lambda v: None if v == "mednafen" else int(v),
-        default=-16,
-        help="the board's vblank test position (default -16, U19); 'mednafen': the start of the "
-        "display width (the position Mednafen is observed to use)",
+        "--vblank-lead",
+        type=lambda v: 0 if v == "mednafen" else int(v),
+        default=24,
+        help="the blanking flag's place, dots before the display start (default 24, U19); "
+        "'mednafen' is 0: the start of the display width (the place Mednafen is observed to use)",
     )
     ap.add_argument("--start-line", type=int)
     ap.add_argument("--start-offset", type=int)

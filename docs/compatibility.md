@@ -108,19 +108,28 @@ that only moved the compare 100 clocks improved all six and spoiled Bomberman '9
 Bomberman '94 and After Burner II stay as they were. The cards are listed in
 `tests/detectors/smoke-raster-2026-12-23.txt`.
 
-### The board's own: both detectors agree against it (2)
+### The board's own: both detectors agree against it (1)
 
 | Group | Images | Signature | Next step |
 | --- | ---: | --- | --- |
-| scroll-1-pixel | 1 | Coryoon: rows 4 to 58, the top scroll band, are the band of the detectors' **next** frame (all 55 rows, at 300 and 600), so its scroll value reaches the board a frame early. Not moved by the new rule | find when the game computes the band's scroll against its interrupts |
 | ten-pixels | 1 | Barbarian (Atari ST): ten pixels from row 152 at 600. Not moved by the new rule | as in [restart.md](restart.md) |
 
-### By design: a bare console has no such hardware (10)
+### By design: a bare console has no such hardware (11)
 
 | Group | Images | What they are | Trial |
 | --- | ---: | --- | --- |
-| no-backup-memory | 9 | Bomberman (Japan, USA, Bomberman Collection), Tiger Road (USA), Santatlantean, Lady Sword, NHK Taiheiki, Maniac Pro Wres, Ten no Koe Bank: a missing menu line, a notice, or an intro that comes sooner (U36) | with a CD unit's 2 KiB: Bomberman (Japan), Lady Sword and NHK Taiheiki become the same as both detectors, and Maniac Pro Wres the same as Mesen2 (Beetle shows a white screen); in Tiger Road the rows that differ change. The other four were not tried |
+| no-backup-memory | 10 | Bomberman (Japan, USA, Bomberman Collection), Tiger Road (USA), Santatlantean, Lady Sword, NHK Taiheiki, Maniac Pro Wres, Ten no Koe Bank, Coryoon (below): a missing menu line, a notice, or an intro that comes sooner (U36) | with a CD unit's 2 KiB: Bomberman (Japan), Lady Sword, NHK Taiheiki and Coryoon become the same as both detectors, and Maniac Pro Wres the same as Mesen2 (Beetle shows a white screen); in Tiger Road the rows that differ change. The other four were not tried |
 | asks-multitap | 1 | Bomberman - Users Battle | goes on to its match menu with a multitap (pcengine-rust-fast's `multitap` device) |
+
+**Coryoon** was listed until 2026-12-23 as the board's own fault, `scroll-1-pixel`: rows 4 to 58, its
+top scroll band, are the band of the detectors' next frame. No side has its timing a frame off. In
+frame 13 the game tests bank `$F7` for backup memory. Here it finds none and goes on after about two
+lines; Mesen2 has one, and the game reads its header and writes to it, which takes about 40 lines
+more. In the next frame the game clears the seven counters behind its bands: here on line 5, before
+the top band's raster interrupt on line 17 adds one; there on line 55, after it. The top band's
+counter stays one apart for good. With
+a formatted 2 KiB at bank `$F7`, as a trial, both pictures equal both detectors' in every row.
+Barbarian (Atari ST) never touches bank `$F7` in its first 600 frames; its cause is another one.
 
 ### Differs from both detectors, not run down (9)
 
@@ -147,7 +156,6 @@ python3 -I scripts/m5_sweep.py "$NO_INTRO_DIR/NEC - PC Engine - TurboGrafx-16" S
 | Group | NAME |
 | --- | --- |
 | raster-compare-fixed | Pac-Land (USA) |
-| scroll-1-pixel | Coryoon (Japan) |
 | no-backup-memory | Lady Sword |
 | random-start | Galaga '88 (Japan) |
 | other-moment | Makai Hakkenden |

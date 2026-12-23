@@ -120,7 +120,7 @@ def make_system(
     card_path: str,
     speed: bool = False,
     blocks: bool = False,
-    vblank_dots: int | None = None,
+    vblank_lead: int = 0,
     mame_vertical: bool = False,
     entry7: bool = False,
 ):
@@ -133,7 +133,7 @@ def make_system(
         # reset sequence, on line 260.
         start_line=260,
         start_offset=HSYNC_CLOCKS - RESET_CLOCKS,
-        vblank_dots=vblank_dots,
+        vblank_lead=vblank_lead,
     )
     system = build(board, mame_core(speed, blocks, entry7) if speed or blocks or entry7 else None)
     system.step()  # the start sequence; the first traced instruction is next
@@ -219,7 +219,11 @@ def main() -> int:
         "--mame-blocks", action="store_true", help="MAME's block transfers (experiment)"
     )
     ap.add_argument(
-        "--vblank-dots", type=int, default=0, help="vblank test N dots after the sync (default 0)"
+        "--vblank-lead",
+        type=int,
+        default=24,
+        help="the blanking flag N dots before the display start (default 24; for HDS 2 that is the "
+        "end of the sync, this script's old default)",
     )
     ap.add_argument(
         "--mame-vertical",
@@ -237,7 +241,7 @@ def main() -> int:
         args.context,
         args.mame_csh,
         args.mame_blocks,
-        args.vblank_dots,
+        args.vblank_lead,
         args.mame_vertical,
         args.mame_entry7,
     )
