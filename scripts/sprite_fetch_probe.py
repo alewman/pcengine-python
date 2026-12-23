@@ -17,9 +17,10 @@ CPU came through: the wait. A delay of varying length between samples spreads th
 The access is two VRAM words written back to back (`--access write`: the chip takes the first at once
 and the CPU waits with the second until the first is stored) or a read address set and its word read
 (`read`). One word written, then only the next one's low byte (`low`), a new write address
-(`address`) or a status read (`status`) tells which accesses are held. `select` is the control: five
-writes of the chip's address register, no VRAM. The sprites' patterns are all zero, so nothing of
-them is seen.
+(`address`) or a status read (`status`) tells which accesses are held; so do `mawr-low`,
+`mawr-high`, `marr-low`, `marr-high`, `other` (a register that has no part in it) and `read-byte`,
+one byte each. `select` is the control: five writes of the chip's address register, no VRAM. The
+sprites' patterns are all zero, so nothing of them is seen.
 
 `--dma`: a VRAM-to-VRAM transfer longer than the vertical blanking is started every third frame, so
 the samples meet it halted (frames are told apart by their number, modulo three).
@@ -51,6 +52,15 @@ STA = (
 ST = 3
 STEP_VARY = 6  # cycles a step of the varying delay, 64 steps
 SAT = 0x7F00
+# `--access NAME`: one byte of one register, right after a word written: (register, ST1 or ST2).
+# LENR's low byte stands for the registers that do not touch the VRAM port.
+BYTES = {
+    "mawr-low": (0, 1),
+    "mawr-high": (0, 2),
+    "marr-low": (1, 1),
+    "marr-high": (1, 2),
+    "other": (0x12, 1),
+}
 
 
 def build(a: argparse.Namespace) -> tuple[bytes, dict]:
@@ -139,12 +149,19 @@ def build(a: argparse.Namespace) -> tuple[bytes, dict]:
             c.st(2, 0)
             c.st(1, 0)
             c.st(2, 0)
-        elif a.access in ("low", "address", "status"):
+        elif a.access in ("low", "address", "status", "read-byte", *BYTES):
             c.st(0, 2)
             c.st(1, 0)
             at = c.cycles + ST
             c.st(2, 0)
-            if a.access == "low":
+            if a.access in BYTES:
+                register, port = BYTES[a.access]
+                c.st(0, register)
+                c.st(port, 0x20 if port == 2 else 0)
+                c.st(0, 2)
+            elif a.access == "read-byte":
+                c.load(2)
+            elif a.access == "low":
                 c.st(1, 0)
             elif a.access == "address":
                 c.st(0, 0)
@@ -296,7 +313,7 @@ def main() -> int:
     p.add_argument("--wide", action="store_true", help="32 dots wide")
     p.add_argument("--x", type=int, default=0, help="the first sprite's display column")
     p.add_argument("--spread", type=int, default=0, help="dots from one sprite to the next")
-    kinds = ("write", "read", "low", "address", "status", "select")
+    kinds = ("write", "read", "low", "address", "status", "select", "read-byte", *BYTES)
     p.add_argument("--access", choices=kinds, default="write")
     p.add_argument("--dma", type=number, default=0, metavar="LENGTH")
     p.add_argument("--vblank", type=float, default=None, metavar="LINE")

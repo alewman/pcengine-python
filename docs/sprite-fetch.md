@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # The CPU's wait while sprites are fetched (2026-12-23)
 
-**A proposal. No code has it, and no game had been run with it when this was written.** (Two earlier
+**Under trial** in huc6270-python, branch `sprite-fetch-2026-12-23` (`053bad1`); no board pins it. The
+rule and what it should do were written down before any game had run with it. (Two earlier
 trials on one game used other numbers and held other accesses: [compatibility.md](compatibility.md),
 Barbarian. What they were taken to show is corrected at the end of this page.) It would give the core
 (huc6270-python) a wait it lacks: between two display lines the video chip reads the sprite patterns
@@ -60,8 +61,10 @@ Mesen2 (OBSERVED):
 - Sprites off the screen count (X beyond the display). With the sprite layer off there is no wait; with
   the background off and sprites on it is the same.
 - The blanking before display line 0 has the wait. The one after the last display line has none.
-- **Held**: the next word's low byte, its high byte, a new MAWR, a read's data. Not held: a status
-  read, the chip's address register. The first word written in the wait is taken at once.
+- **Held** while a word is pending: either byte of VWR, of MAWR and of MARR; and the data read after a
+  new MARR. Not held: a status read, the chip's address register, another register (LENR's low byte),
+  the low byte of a data read when only a write is pending. The first word written in the wait is
+  taken at once.
 - **The sprite table's transfer** at the vertical blanking never meets the fetch. It holds the CPU for
   about 1,024 dots, let go at the same clock with no sprites and with 16.
 - **A VRAM-to-VRAM transfer still running at the display's start**: with no sprites the CPU is held from
@@ -80,14 +83,19 @@ the "short window of each line" of U33. So the two detectors disagree, and only 
 In the blanking before a display line, with the sprite layer on and no burst, the VRAM is not the
 CPU's from the end of the display width for `n * c` dots:
 
-- `n`: the patterns fetched for that line, as `fetch_sprites` counts them already (32 wide is two; 16
-  at most; cut by the manual's table);
+- `n`: the patterns the line asks for among the entries searched (32 wide is two; 16 at most);
 - `c`: 4 dots at SM 0 and 1, 8 at SM 2, 16 at SM 3;
 - never past 16 dots before the display width starts.
 
 An access that finds the VRAM taken is left pending, as in the display today (`Vdc.slot_time`). While
-one is pending the CPU is held at **either byte of VWR**, at MAWR and at a VRR read. The core lets VWR's
-low byte and MAWR pass now; this second half matters as much as the first (Barbarian, below).
+one is pending the CPU is held at **either byte of VWR, MAWR and MARR**. The core before this rule let
+the low bytes and MAWR pass; this second half matters as much as the first (Barbarian, below).
+
+Two corrections were made while the rule was written into the core, both before any game but
+Barbarian had run with it. (1) `n` was first "as `fetch_sprites` counts them, cut by the manual's
+table". At SM 3 that gives 4 patterns, 64 dots, and the table above had 69.0 from Mesen2 with 69.2
+wrongly entered as the rule's: only the time cuts the wait, not the count. At SM 0 to 2 nothing
+changes. (2) MARR and the low byte of MAWR were measured byte by byte and added.
 
 | Part | Rests on |
 | --- | --- |
@@ -113,3 +121,10 @@ limit) and VM other than 0 were not separated from other effects.
    clock 171) agreed by chance.
 3. Every card that writes VRAM in the blanking beside sprites runs a little later. Pictures that match
    Mesen2 today should still match; one that stops matching counts against the rule.
+
+## What it did
+
+1. **Met** (2026-12-23). Barbarian (Atari ST), frame 600, no input: every pixel of Mesen2's, from a
+   save state at 596 and from power-on; without the rule 10 pixels differ.
+2. **Met.** One pixel still differs from Beetle PCE's picture, on row 179.
+3. Being compared: 24 cards, every frame from 1 to 600, with the rule and without.
