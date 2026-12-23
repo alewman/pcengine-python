@@ -152,9 +152,10 @@ load_state(another_system, data)  # the same card on the same machine; continues
   continues exactly as the run that was never interrupted: every CPU bus cycle (address, value,
   direction, master clock), the picture, the mixed audio and the CPU's state of every frame after;
   and the loaded system, saved at once, gives the same bytes back.
-- **Measured (2026-11-12, PyPy):** the 18 picture-gate titles, saved 148-2,477 instructions into
-  frame 300 with pad input before and after, 60 frames compared: 18 of 18 equal, on a fresh system
-  and on one that had run (states of 23-110 KiB). The add-ons' own runs are in their start-here.
+- **Measured (2026-11-12, PyPy; again on 2026-12-23, 777 instructions into the frame, the same
+  result):** the 18 picture-gate titles, saved 148-2,477 instructions into frame 300 with
+  pad input before and after, 60 frames compared: 18 of 18 equal, on a fresh system and on one that
+  had run (states of 23-110 KiB). The add-ons' own runs are in their start-here.
   Mapper cards (Street Fighter II', Populous, Tennokoe) are covered by unit tests of their registers
   and RAM, not by a run of the real cards.
 - **For an add-on:** call `register_package("your_package")` in its `__init__`; give media classes

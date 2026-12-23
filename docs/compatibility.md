@@ -15,7 +15,8 @@ when they find one ran on both machines, so there are 482 rows and 964 runs.
 
 **Since the sweep (2026-12-23):** this board now has a new rule for where in the line the raster
 compare comes and the scroll is taken ([raster-line.md](raster-line.md)). It fixes all six cards of
-the `raster-compare` group. The Rust versions do not have it yet, and the library was not run again
+the `raster-compare` group. The blanking flag moved after it, the same day: on 83 images no card's place
+in the tables below changed. The Rust versions have neither yet, and the library was not run again
 to 18,000 frames. The runs below are the sweep's; "Against Mesen2 and Beetle PCE" and the
 causes are brought up to date.
 
@@ -93,7 +94,7 @@ is hardware evidence. A "trial" is a scratch change to this board, not kept.
 | Power League II | row 239 at 300, rows 185 to 226 at 600 | same as both |
 | Power League III | rows 223 to 241 at 600 | same as both |
 | Soldier Blade - Special Version | a few pixels at the left edge of rows 3 to 222 | same as both |
-| Gradius (PC Engine Mini) | froze when started | starts and plays (seen at frame 900, in the first stage, with the presses below; 99.7 % of the pixels equal both detectors', and what differs is the star field, as in the `random-start` group) |
+| Gradius (PC Engine Mini) | froze when started | starts and plays (seen at frame 900, in the first stage, with the presses below; the same as both detectors there since the blanking flag moved too, 99.7 % of the pixels before that) |
 
 **Why Gradius froze.** After its 240-line display the card sets the raster compare to `$130`, the
 line on which vertical blanking also begins. The board raised the raster flag at clock 0 of that line

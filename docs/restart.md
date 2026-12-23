@@ -289,7 +289,9 @@ transcribed the withdrawn one) is tainted the same way and must be rewritten fro
 - **The timer window**: bounded below only; 3 is a hypothesis.
 - The vblank fit: -18 fits the photographs better than the default -16. **Decided 2026-11-20
   (owner's ruling, Aubrey): -16 is kept as the default**; -18 stays available as
-  `Board(vblank_dots=-18)`. No behaviour change.
+  `Board(vblank_dots=-18)`. No behaviour change. (2026-12-23: the same places are now
+  `vblank_lead` 24, the default, and 26: the flag hangs from the display start, and the
+  photographs' card has HDS 0. [raster-line.md](raster-line.md).)
 
 ## Progress (kept current for a later session)
 

@@ -82,7 +82,8 @@ the scroll at two different times, 32 clocks apart, and a BYR byte between them 
    vertical counter takes BYR on the display's first line; BYR + 1 if either byte was written since
    the last time; and otherwise counts one. BXR and CR's layer bits are taken at the same moment.
    (DOC for "BYR + 1"; OBSERVED for the single moment. 34: FITTED.)
-3. The vertical blanking flag stays where the photographs put it.
+3. The vertical blanking flag stays where the photographs put it. (Changed the same day: it hangs
+   from the display start. Its own section is below.)
 
 **Why 15 and 34 and not Beetle's 4 and 24.** They differ by the picture delay above, and only the
 photographs say anything about that delay: they put the blanking flag 24 to 26 dots before the
@@ -120,17 +121,28 @@ cards (one is in the second row) ran on supergrafx-python with this board and co
   the colour of the first one to three dots of its split rows (3, 170, 222). Its handler writes no
   scroll, only the next RCR, so a palette write is the likely cause (inferred, the writes to the
   colour chip were not logged): the handler runs 66 to 72 clocks sooner, before the row starts.
-- **Coryoon and Barbarian (Atari ST) did not move**, so they have other causes. Coryoon's band
-  (rows 4 to 58) is the detectors' band of the next frame, on both and at both frames.
+- **Coryoon and Barbarian (Atari ST) did not move**, so they have other causes. Coryoon's is backup
+  memory, which the detectors have and a bare console has not ([compatibility.md](compatibility.md));
+  Barbarian's is not known.
 - **Covell's photographs fit exactly as before**: the seven residuals in RAM mode at `vblank_dots` -8
   and the seven at -16 are the ones [restart.md](restart.md) has. That test uses the blanking flag
   only, so it says nothing for or against the new rule.
-- A state saved before the change loads, and the five frames after it equal an uninterrupted run of
-  the new code (Pac-Land, saved at frame 300).
+- A state saved before the change loaded, and the five frames after it equalled an uninterrupted run
+  of the new code (Pac-Land, saved at frame 300). That was one lucky moment: the saved fields had
+  changed, and a save in the middle of a line could draw that line wrong (found by review the same
+  day, by reading). Such states are refused now (`state.VERSION` 2).
+
+**The games do not decide between the two pairs.** As an experiment, not kept, this board ran with
+Beetle PCE's places instead (4 dots for the compare, 24 for the scroll), the blanking flag where it
+was: the ten cards of the list, with the three deciders among them, and 30 of the control, 80
+pictures. With 21 for the scroll, the ten cards again, 20 pictures. **Every picture is the same, pixel
+for pixel, as with 15 and 34.** So are Gradius' at frames 260, 600, 700, 800 and 900 with RUN pressed,
+with both of Beetle's values and the new blanking flag (below). So the agreement of these games with the detectors supports what the
+places hang from and the distance between the two events, and says nothing for 15 and 34 against 4
+and 24.
 
 **What this does not show.** The rule makes this board agree with two emulators on more games. No
-console was asked. Nor do the games choose the numbers: Beetle PCE draws them the same with both
-places about 11 dots later, and that pair was not tried on this board.
+console was asked.
 
 ## What the Rust versions must carry
 
@@ -157,8 +169,27 @@ pcengine-rust and their fast versions. Every item changes the per-cycle trace.
 8. A fast version that predicts the next raster interrupt or parks the CPU until one must use the
    new place, which moves with HDS, HDW and the dot clock and can be changed by a write mid-line.
 
+Then from `ee7c482` to `adadbe0`, which goes with the next section and is best carried in one step
+with the list above. The per-cycle trace changes again wherever HDS is not 0:
+
+9. **The blanking flag.** `vblank_dots` (clocks from the line step, or none) becomes `vblank_lead`,
+   dots back from the display start, 24 by default. `hsync` schedules it at
+   `max(sync fall, display start - vblank_lead * divider)`, with the HDS of that moment; at the step
+   if the display would start at or past the next step. An option that meant -16 is 24 at HDS 0, and
+   "none" (the display start) is 0.
+10. **The scroll event has two names**, chosen when it is scheduled: "early latch" before the step
+    asks "VDS with no lines left"; "latch", at the step or after it, asks "VDW with `display_count` 0",
+    also when it lands past the next line's sync (HDS 39 or more at 5 MHz). `_stepped` is gone (3
+    and 5 above).
+11. **The saved state.** Of the fields under 7, `_stepped` is out again; `vblank_dots` is out and
+    `vblank_lead` in. This board's `state.VERSION` is 2 and refuses other numbers. Each Rust board
+    raises its own number, once, for 7 and 11 together, and refuses older states with a message.
+12. huc6280-python `1fcc0ed`: `CPUState.opcode` (default 0) and the refusal of `halted`: the traces
+    and state cases gain a key. No cycle changes.
+
 supergrafx-python, pcenginecd-python and pcfx-python use the same core and need their own gates
-with it before they move their pins.
+with it before they move their pins. The first two save through this board's `state.py`, so they
+get its number with the pin; pcfx-python has no save states.
 
 ## The vertical blanking flag: what it hangs from
 
@@ -207,11 +238,45 @@ comes 64 clocks later than before (237 after the sync falls, not 173); at HDS 5 
 So a card whose blanking handler races the display by less than that can change. In Gradius the gap
 between the two flags grows from about 240 clocks to 304.
 
-*(Written and committed before a game was run with it.)*
+*(Everything above in this section was committed as `882d13d` before a game was run with it. What
+follows came after.)*
+
+**What games do with it.** The board with huc6270-python `adadbe0`, no input, frames 300 and 600,
+against its own pictures at `ee7c482` and against both detectors. 83 images, 166 pictures (the first
+twelve ran before the change of `adadbe0` at HDS 39 and more; no image here sets more than 11):
+
+| Cards | Images | Pictures that changed |
+| --- | ---: | ---: |
+| the list `tests/detectors/smoke-raster-2026-12-23.txt` | 10 | 0 of 20 |
+| the other images that differed from a detector | 24 | 15 of 48, in 8 images |
+| images the same as both: 12 of the smoke list, 18 with an HDS other than 2, 30 of the control (they overlap) | 49 | 0 of 98 |
+
+- **No image that agreed with the detectors moved**, among them 18 whose HDS is 3 to 6, where the
+  flag moved most.
+- **Battle Royale is nearer to both at both frames.** At 300 it differed from both on line 35 and is
+  now the same as Beetle PCE, with one row of 242 left against Mesen2; at 600 the rows that agree go
+  from 0.607 to 0.640 (Mesen2) and 0.620 (Beetle PCE).
+- **Gradius (PC Engine Mini) with RUN pressed twice is now the same as both detectors at frame 900**,
+  every pixel of the overlap, in its first stage. With the flag at its old place 99.7 % were equal and
+  the star field differed. (No press falls in the runs of the table, where it is unchanged.)
+- **The other seven decide nothing**: the three Galaga images (their random star fields), both
+  Wallaby!! (which kangaroos run), Super Metal Crusher and Makai Hakkenden (the same scene at another
+  moment). All were in the groups `random-start` and `other-moment` of
+  [compatibility.md](compatibility.md) before, for the same reason: a later flag shifts when the
+  program looks. Row counts there went up for some and down for others.
+
+So the games allow the rule and two of them support it. They do not prove it: what the flag hangs
+from still rests on two emulators.
+
+**What would settle it on a console:** Covell's test, or `raster_probe.py flags`, photographed at two
+HDS values with the same width. If the flag hangs from the display start the mark stays where it is
+in the picture; if from the sync, it moves by 8 dots for each step of HDS.
 
 ## Not studied
 
-- Which line's HDS counts, when a card changes it on the last display line.
+- Which line's HDS counts, when a card changes it on the last display line. Here the scroll and the
+  blanking flag are placed when the sync falls and the display start at the line step, each with HDS
+  as it stands then, so a write between the two moves one and not the other.
 - Lines whose programmed characters fall far short of the VCE's line (above).
 - What would settle 15 and 34: this probe, or any timed palette write after a raster interrupt,
   photographed on a console.

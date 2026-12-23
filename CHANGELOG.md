@@ -15,9 +15,18 @@ Not on PyPI (the cores are pinned by git commit).
   Fixes Pac-Land (both regions), Power League II and III, Soldier Blade - Special Version and the
   freeze of Gradius (PC Engine Mini). OBSERVED on two detectors with a probe card
   (`scripts/raster_probe.py`), the two numbers FITTED: [docs/raster-line.md](docs/raster-line.md).
+- **The vertical blanking flag hangs from the display start** (2026-12-23, behaviour; huc6270-python
+  `adadbe0`): 24 dots before it, not 16 dots before the end of the sync. The same place at HDS 0, the
+  setting of Covell's card, whose 14 residuals are unchanged; 16 dots later at HDS 2. OBSERVED on two
+  detectors, the 24 FITTED. Interface: `Board(vblank_dots=)` is now `Board(vblank_lead=)`, dots
+  before the display start, and so are the scripts' options.
+- **Save states: version 2** (2026-12-23). The cores' saved fields changed (the video chip's, and the
+  CPU's `opcode`, huc6280-python `1fcc0ed`), and a version 1 state would have loaded without a word.
+  It is refused with a message now. A test holds the saved names, so the next change cannot pass
+  unnoticed. `state.MOVED` is gone: only version 1 states needed it.
 - **The PSG moves to its own core, huc6280-psg-python** (2026-12-08, pinned by commit): the
   second board that needs it is pcfx-python (the HuC6230 contains the same generator). Behaviour
-  unchanged (docs/status.md); a state saved before the move still loads (`state.MOVED`).
+  unchanged (docs/status.md); a state saved before the move still loaded (until version 2, above).
 
 The clean rewrite of 2026-11-19 ([docs/restart.md](docs/restart.md)): the parts the licence audit
 marked "rewrite" or "unclear" were withdrawn unread and written again from Hudson's manuals,
