@@ -106,7 +106,8 @@ Counts are instructions equal before the first difference (the instruction at th
   too long to be slot waits; they are probably VDC accesses blocked behind a DMA (the same model as
   After Burner; not checked).
 - **Colour table at power-on** (`--adopt-power-on`): Final Soldier reads `$0404/5` before writing the
-  table; Mednafen has a checkerboard, the board zeros, hardware is random (U7). Named, tier 5.
+  table; Mednafen has a checkerboard, the board zeros, hardware is random (U7). Named, tier 5. How
+  the checkerboard came to us: [provenance.md](provenance.md), "The colour table at power-on".
 
 ### Against MAME
 

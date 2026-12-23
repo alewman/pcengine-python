@@ -110,8 +110,10 @@ local branches whose work is on main (`62d878c`, `7b17f76`).
   2026-12-23 and not fixed. The board has no wait for a VRAM write that comes while the video chip
   fetches sprites ([compatibility.md](compatibility.md)). Next: a probe card that measures the wait.
 - The blanking rule and save states version 2 are in no Rust version yet; the raster rule is, on
-  unmerged branches ([raster-line.md](raster-line.md), "What the Rust versions must carry"). The
-  add-ons pass on this board and need only their pins moved, once these commits are on GitHub.
+  unmerged branches ([raster-line.md](raster-line.md), "What the Rust versions must carry").
+- **supergrafx-python's and pcenginecd-python's pins** of this board and its cores: to be moved
+  after Aubrey has pushed huc6270-python, huc6280-python and this repository, not before (a pin
+  names a commit on GitHub). Both add-ons pass on the new code, run side by side (table above).
 - No release tag exists: the `v0.2.0` tag went with the history reset of 2026-11-21, and
   CHANGELOG.md and `pyproject.toml` still say 0.2.0. A tag is the owner's call.
 - `pyproject.toml`'s comments say the two new cores are installed "from a sibling clone until

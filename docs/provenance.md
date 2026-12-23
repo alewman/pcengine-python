@@ -250,3 +250,18 @@ Audit (a search of every tracked file for furrtek, his dump and the YUV ROM; one
 No code, test, table or verdict used the fact; it was a remark for colour research. The text now
 names the pins only and says the behaviour needs new evidence. The dump was never fetched, so
 nothing moved. Counts: 1 fact, 0 backed by other evidence, 1 needing new evidence (not used).
+
+## The colour table at power-on (2026-12-23)
+
+`scripts/lockstep.py --adopt-power-on` fills the colour table with a checkerboard of `$000` and
+`$1FF` before a comparison with Mednafen. **The pattern was read from Mednafen's source**
+(GPL-2.0+), before the closed-box rule of 2026-11-19: the line's comment, there since the history
+begins (`b8f9e05`), named the file and the function, and no record shows a measurement. The audits
+above missed it. What it touches: one line of a comparison tool, behind an option; not the board, a
+test or a Rust version.
+
+The value now has a basis of its own. OBSERVED 2026-12-23: a card of ours that reads the whole table
+before writing any of it, run on Beetle PCE as a closed box, reads that pattern in all 512 entries.
+Not observed on Mednafen itself, except where Final Soldier reads the table. The line that computes
+the pattern has not been rewritten, and whether it follows the source's wording is not known: the
+source is not opened to find out.
