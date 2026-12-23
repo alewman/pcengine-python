@@ -108,7 +108,8 @@ local branches whose work is on main (`62d878c`, `7b17f76`).
 
 - The rewrite's remaining regression, Barbarian (Atari ST) at frame 600: the cause is known since
   2026-12-23 and not fixed. The board has no wait for a VRAM write that comes while the video chip
-  fetches sprites ([compatibility.md](compatibility.md)). Next: a probe card that measures the wait.
+  fetches sprites ([compatibility.md](compatibility.md)). The wait is measured and a rule proposed on
+  branch `sprite-fetch-2026-12-23`; next is the rule in huc6270-python, once it may change.
 - The blanking rule and save states version 2 are in no Rust version yet; the raster rule is, on
   unmerged branches ([raster-line.md](raster-line.md), "What the Rust versions must carry").
 - **supergrafx-python's and pcenginecd-python's pins** of this board and its cores: to be moved
