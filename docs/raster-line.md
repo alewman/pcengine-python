@@ -17,8 +17,9 @@ then did with it is at the end.
 | When vertical blanking is flagged | manual, status; pcetech 5 | the first line after the display; no place in the line |
 | A status read as a flag rises | none found | |
 
-One fact has hardware behind it: Covell's photographs put the blanking flag 40 to 42 dots before
+One fact has hardware behind it: Covell's photographs put the blanking flag **24 to 26 dots** before
 the display start, as the picture shows it (`vblank_dots` -16 to -18, [restart.md](restart.md)).
+(Corrected the same day: this said 40 to 42, taking the test's HDS for 2. It is 0: below.)
 No test program with captured results covers the compare or the scroll. The `LATCHING_TEST` card of
 `rgalland/PCEngine_TestRoms` has no licence and no published result, so it was not used.
 
@@ -84,9 +85,10 @@ the scroll at two different times, 32 clocks apart, and a BYR byte between them 
 3. The vertical blanking flag stays where the photographs put it.
 
 **Why 15 and 34 and not Beetle's 4 and 24.** They differ by the picture delay above, and only the
-photographs say anything about that delay: they put the blanking flag 40 dots before the display
-start, where Mesen2 has 26 and Beetle 1. Mesen2 is the nearer, so its pair is used. That is a
-HYPOTHESIS about the console, chosen without running a game.
+photographs say anything about that delay: they put the blanking flag 24 to 26 dots before the
+display start, where Mesen2 has 26 and Beetle 1. Mesen2 is the nearer, so its pair is used. That is
+a HYPOTHESIS about the console, chosen without running a game. (Corrected: this said 40 dots. The
+choice stands, on better evidence than it was made on.)
 
 **What it predicts.** After Burner II and Bomberman '94 stay right, with 64 and 50 clocks to spare.
 Pac-Land and both Power Leagues gain their "+1". In Gradius the raster flag comes about 240 clocks
@@ -158,10 +160,58 @@ pcengine-rust and their fast versions. Every item changes the per-cycle trace.
 supergrafx-python, pcenginecd-python and pcfx-python use the same core and need their own gates
 with it before they move their pins.
 
+## The vertical blanking flag: what it hangs from
+
+Before this section the board raised it 16 dots before the line step (the end of the sync), whatever
+HDS held.
+
+**The detectors** (`scripts/raster_probe.py flags`, OBSERVED). The flag's place in dots before the
+display start, with the line's total kept at the VCE's length:
+
+| Dot clock | HDS | Mesen2 | Beetle PCE |
+| --- | --- | --- | --- |
+| 5 MHz | 0, 1, 2, 3, 4, 5, 6 | 26 to 27 at every one | 0 to 1 at 2 and more |
+| 7 MHz | 0, 1, 2, 4, 5, 8, 11 | 26 to 27 at 1 and more | 0 at 4 and more |
+| 10 MHz | 0, 2, 5, 8, 11, 15 | 26 to 28 at 8 and more | 0 to 1 at 11 and 15 |
+
+HSW 0 and 5 change nothing. At the smaller HDS values the display starts left of the picture the
+emulator returns, so the probe measures from the picture's edge, a fixed place in the line. There
+the flag moves 8 dots later for each step of HDS, on both. So by either measure **the flag hangs
+from the display start, in dots, and not from the sync**.
+
+**Covell's photographs** (TEST ROM) settle its place, for one geometry. His card runs with HDS 0,
+HDW `$23` (288 dots) at 5 MHz in all seven groups, read from the card as it runs. Its splits on each
+machine, less the photograph's, in dots (groups 2 to 8; the photographs carry about 1.2 dots of
+error):
+
+| Machine | RAM mode | ROM mode |
+| --- | --- | --- |
+| Mesen2 | -1.6 -2.0 +2.0 -3.1 +2.7 +3.0 +3.8 | +3.6 +0.0 +1.4 -0.3 -1.8 -1.4 -0.2 |
+| Beetle PCE | +26.4 +25.0 +23.0 +24.9 +23.2 +30.0 +25.8 | +26.6 +28.0 +23.4 +25.7 +27.7 +22.6 +23.8 |
+| this board, 24 dots before the display start | +3.4 +3.0 +1.0 +1.4 +0.2 +4.0 +5.8 | +2.6 +1.0 +4.4 +2.2 +1.2 +1.6 +4.8 |
+
+So on this event a real PC Engine agrees with Mesen2 and not with Beetle PCE, by some 25 dots. What
+the photographs **cannot** say is what the flag hangs from: with one HDS, "16 dots before the sync's
+end" and "24 dots before the display start" are the same place.
+
+**The rule.** The vertical blanking flag rises **24 dots before the display start** that the HDS of
+its own line gives, at every dot clock.
+
+- What it hangs from: OBSERVED, on two detectors that agree.
+- The 24: FITTED to the photographs at HDS 0. It is the default the board had there, unchanged (Aubrey's
+  ruling of 2026-11-20 keeps it, though 26 fits better).
+- That the unit is the dot at 7 and 10 MHz: OBSERVED; the photographs are all at 5 MHz.
+
+**What it predicts.** Covell's test does not move by a dot. At HDS 2, the common setting, the flag
+comes 64 clocks later than before (237 after the sync falls, not 173); at HDS 5 and 7 MHz, 120 later.
+So a card whose blanking handler races the display by less than that can change. In Gradius the gap
+between the two flags grows from about 240 clocks to 304.
+
+*(Written and committed before a game was run with it.)*
+
 ## Not studied
 
-- The blanking flag hangs from the line step here and from the display start (HDS) in both
-  detectors. Every photograph has HDS 2, where the two are the same. Left as it was.
+- Which line's HDS counts, when a card changes it on the last display line.
 - Lines whose programmed characters fall far short of the VCE's line (above).
 - What would settle 15 and 34: this probe, or any timed palette write after a raster interrupt,
   photographed on a console.
