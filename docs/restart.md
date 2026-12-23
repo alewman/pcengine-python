@@ -109,6 +109,12 @@ regressions**, both raster-timed pictures, both open:
 
 ### The raster compare's place and the scroll latch: two closed-box fits
 
+> **Superseded on 2026-12-23** by [raster-line.md](raster-line.md), which did the study this section
+> asks for. Both values below are gone: the compare hangs from the display's end and the scroll is
+> counted and taken in one step 34 dots before the display start. This section is kept as the
+> record of what was tried. The missing piece it looks for was that the line was counted at one
+> time and its scroll taken at another, so a BYR byte written between the two lost its "+1".
+
 The full sweep found Bomberman '94 (Japan), identical before, one line wrong at a split (row 51:
 the board white, both referees black; at 600 four rows), from frame 300 on. Moving the compare
 (`sequencer.RASTER_COMPARE_CLOCKS`, master clocks after the sync falls) and comparing at frame
@@ -219,6 +225,9 @@ VCE read value differed before the stops.
 
 ## What the Rust transcription (pcengine-rust) must carry
 
+> Items 1 (where RCR is compared) and 4 changed on 2026-12-23: carry
+> [raster-line.md](raster-line.md), "What the Rust versions must carry", in their place.
+
 Behaviour changes (every one changes the per-cycle trace):
 
 1. The line machine of `vdc/sequencer.py`, wholesale: events "step" (sync end, `HSYNC_CLOCKS`
@@ -259,6 +268,9 @@ transcribed the withdrawn one) is tainted the same way and must be rewritten fro
 
 ## What stays open, and what would settle it
 
+- (2026-12-23: the next two items are answered at the emulator tier by [raster-line.md](raster-line.md).
+  Pac-Land is fixed; Barbarian ST's ten pixels are not, and have another cause. The hardware
+  observation is still missing.)
 - **The raster compare's place in the line, and mid-frame scroll writes** (the lockstep's earlier
   stops; Barbarian ST's ten pixels and Pac-Land's one-line split, the sweep's two regressions):
   MAME's "as the sync falls" is the only readable source. A hardware

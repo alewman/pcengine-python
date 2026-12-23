@@ -9,6 +9,12 @@ Not on PyPI (the cores are pinned by git commit).
 
 ## Unreleased
 
+- **Where in the line the raster compare comes and the scroll is taken** (2026-12-23, behaviour;
+  huc6270-python `ee7c482`): RCR is compared 15 dots before the display width ends, not as the sync
+  falls, and BYR, BXR and CR's layer bits are taken in one step 34 dots before the display start.
+  Fixes Pac-Land (both regions), Power League II and III, Soldier Blade - Special Version and the
+  freeze of Gradius (PC Engine Mini). OBSERVED on two detectors with a probe card
+  (`scripts/raster_probe.py`), the two numbers FITTED: [docs/raster-line.md](docs/raster-line.md).
 - **The PSG moves to its own core, huc6280-psg-python** (2026-12-08, pinned by commit): the
   second board that needs it is pcfx-python (the HuC6230 contains the same generator). Behaviour
   unchanged (docs/status.md); a state saved before the move still loads (`state.MOVED`).

@@ -113,10 +113,14 @@ def test_raster_compare_counts_from_40_at_the_first_active_line(offset):
     board.vdc.status = 0
     when = step_until(board, lambda: board.vdc.status & r.RR)
     line, at = line_and_offset(board, when)
-    # [emu: MAME] the compare is made as the horizontal sync falls, the start of the board's
-    # line: RCR $40 is "line 25" [hw: pcetech 5.1] and arrives at the start of it.
-    assert line == 25 + offset
-    assert at < 237
+    # RCR $40 is "line 25" [hw: pcetech 5.1]. Its flag rises 15 dots before the display width of the
+    # line before it ends, 68 clocks before the board's line 25 (docs/raster-line.md: OBSERVED).
+    assert line == 25 + offset - 1
+    assert abs(at - RASTER_FLAG) <= 4
+
+
+# HDS 2 and HDW $1F at 4 clocks a dot: the end of the display width, less 15 dots
+RASTER_FLAG = 237 + (3 + 32) * 8 * 4 - 15 * 4
 
 
 def test_raster_out_of_range_never_fires():
@@ -134,8 +138,9 @@ def test_raster_146_interrupts_at_line_24_of_the_next_frame():
     board.advance(LINE_CLOCKS * 263)
     board.vdc.status = 0
     when = step_until(board, lambda: board.vdc.status & r.RR)
-    frame_line = divmod(when, LINE_CLOCKS)[0] - 263 * 2  # lines since the start of frame 2
-    assert frame_line == 24 and divmod(when, LINE_CLOCKS)[1] < 237
+    frame_line, at = divmod(when, LINE_CLOCKS)
+    frame_line -= 263 * 2  # lines since the start of frame 2
+    assert frame_line == 23 and abs(at - RASTER_FLAG) <= 4  # line 24's, as line 23's display ends
 
 
 def test_a_negative_vblank_position_raises_the_flag_before_the_sync_ends():

@@ -23,8 +23,17 @@ the behaviour main has, by way of the two "behaviour unchanged" rows, not by an 
 
 ## Checks
 
+**2026-12-23: the raster compare and the scroll moved within the line** (huc6270-python `ee7c482`,
+[raster-line.md](raster-line.md)). It is the first change of behaviour since the rewrite of
+2026-11-19. The first five rows are on the code with it; every row below them is from before it.
+
 | Check | Command | Count | Commit, date |
 | --- | --- | --- | --- |
+| Unit tests | `pytest -q`, Covell's test present | 221 passed, 2 deselected (CPython 3.14.4); 220 passed, 2 skipped, 1 deselected (PyPy 7.3.20: numpy absent). Run in a worktree beside huc6270-python's, not from GitHub pins: the new pin is not pushed | the raster-line commit, 2026-12-23 |
+| Covell's CPU timing test (TEST ROM) | `pytest -q -m slow tests/test_covell.py`; `scripts/covell_calibrate.py`, RAM mode, `--vblank-dots` -8 and -16 | 1 passed; all 14 residuals as in restart.md | the same |
+| Pictures at frames 300 and 600 against Mesen2 and Beetle PCE (OBSERVED), 161 images | the judge of `scripts/m5_sweep.py` | every image that differed in the sweep, 110 random ones that did not, the 30-title smoke list, five SuperGrafx cards: 9 pictures changed, all from different to the same as both; 313 unchanged pixel for pixel | the same |
+| Where the VDC does things in the line (OBSERVED) | `scripts/raster_probe.py flags OUTDIR --on board mesen beetle`, and `byr`, `bxr`, `layers` | the table in raster-line.md | the same |
+| Save states across a raster split | `scripts/state_roundtrip.py --at 290 --to 330` on Power League II (PyPy) | equal; a state from before the change also loads (Pac-Land, five frames equal) | the same |
 | Unit tests | `python -m pytest -q` in a clean virtual environment made from this commit (cores from their GitHub pins) | 220 passed, 1 skipped, 2 deselected before the fetch; 221 passed, 2 deselected with Covell's test fetched (`fetch_references.py --no-repos`); CPython 3.14.4. PyPy not rerun: 220 passed, 2 skipped at the PSG-move commit, 2026-12-08 (row below) | `67d6204`, 2026-12-22 |
 | Covell's CPU timing test, the slow test | `python -m pytest -q -m slow tests/test_covell.py` | 1 passed in 47 s, CPython 3.14.4 (the marks are vertical in every group) | `67d6204`, 2026-12-22 |
 | The README's example | extracted from the README and run on Covell's test card | runs, asserts hold, writes a 341 x 242 picture; 60 frames in 22 s of CPU time, 26 s elapsed (0.04 of real time, CPython 3.14.4, a shared Linux machine) | `67d6204`, 2026-12-22 |
@@ -40,6 +49,10 @@ the behaviour main has, by way of the two "behaviour unchanged" rows, not by an 
 | The HuC6270 moved to its own core (huc6270-python `bd8ac38`, 2026-12-07): behaviour unchanged | `pytest -q` before (`96f132e`) and after; the reference traces of pcengine-rust's lockstep regenerated from this commit and compared byte for byte with `4fd534c`'s | quick suite 258 passed before, 241 + 18 moved to the core (its `tests/test_port.py`) + 1 new (an old state still loads) after, CPython 3.14.4; PyPy 7.3.23: 257 before, 240 + 18 + 1 after; supergrafx-python 44 and pcenginecd-python 106 (+1 chd-python not installed) / PyPy 107, the same on both bases; pcengine-rust's lockstep traces of all 277 cases made again from `2ce9079`: byte-identical to `4fd534c`'s (pcengine-rust docs/status.md, 2026-12-07) | `2ce9079`, 2026-12-07 |
 | The PSG moved to its own core (huc6280-psg-python `9e75523`, 2026-12-08): behaviour unchanged | `pytest -q` before (`b1e02a0`) and after; `EMU_TOOLS_GPL=... pytest -q -m slow tests/test_psg_referees.py` before and after; the moved `chip.py` compared with the old one as Python syntax trees, docstrings aside | quick suite 241 passed before, 221 after (21 moved to the core's `tests/test_psg.py`, the boundary case for `psg/` gone, a boundary test for the core and an old-state test new), CPython 3.14; PyPy: 240 before, 220 after (2 skipped, numpy and Covell, as before); **the referee comparison against MAME's and Mednafen's chips: passed before and after**; the syntax trees identical; supergrafx-python 44 and pcenginecd-python 106 (+1 chd-python not installed) / PyPy 107, the same on this tree and on `b1e02a0`'s | the PSG-move commit, 2026-12-08 |
 | Downstream: supergrafx-python, pcenginecd-python, pcengine-rust | their own docs/status.md | | |
+
+(The paragraphs below and "Not rerun" speak of the code before the raster rule of 2026-12-23. With
+it, the collection was rerun in part, 161 images; the Mednafen comparison, the timer window and the
+save states of the 18 titles were not.)
 
 The last run of the whole HuCard collection is the "M5. Library sweep" row: 168 of 179 identical
 to Mesen2 at frames 300 and 600, 2026-11-19. On 2026-12-23 a wider run took 479 images to 18,000
@@ -66,7 +79,7 @@ frames on the Rust versions, and compared the 300 new ones with both detectors a
 | What | Commit | Read from |
 | --- | --- | --- |
 | huc6280-python, the CPU | `03d1247` | `pyproject.toml` |
-| huc6270-python, the video chip (HuC6270) | `a7170c4` | `pyproject.toml` |
+| huc6270-python, the video chip (HuC6270) | `ee7c482` (2026-12-23; `a7170c4` before) | `pyproject.toml` |
 | huc6280-psg-python, the sound generator | `9e75523` | `pyproject.toml` |
 | supergrafx-python depends on this board at | `b1e02a0` | its `pyproject.toml` |
 | pcenginecd-python depends on this board at | `b1e02a0` | its `pyproject.toml` |
@@ -88,9 +101,12 @@ local branches whose work is on main (`62d878c`, `7b17f76`).
 
 ## Owed
 
-- The two pictures that got worse in the rewrite (Pac-Land (USA); Barbarian (Atari ST) at frame
-  600) and the earlier stops of the Mednafen comparison: open, [restart.md](restart.md), "What
-  stays open, and what would settle it".
+- The rewrite's remaining regression (Barbarian (Atari ST) at frame 600; Pac-Land is fixed since
+  2026-12-23) and the earlier stops of the Mednafen comparison: open, [restart.md](restart.md),
+  "What stays open, and what would settle it". That comparison was not rerun with the new raster
+  rule, which moves its stops.
+- The new raster rule is in no Rust version and no add-on yet: [raster-line.md](raster-line.md), "What
+  the Rust versions must carry".
 - Save states on the 18 titles, rerun on the code as it is.
 - No release tag exists: the `v0.2.0` tag went with the history reset of 2026-11-21, and
   CHANGELOG.md and `pyproject.toml` still say 0.2.0. A tag is the owner's call.

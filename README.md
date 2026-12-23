@@ -31,8 +31,9 @@ speed: to play, or to embed, use [pcengine-rust](https://github.com/alewman/pcen
 **Works.** The PC Engine and the TurboGrafx-16 (a switch: US cards check a region bit). Plain
 HuCards of every size and the three special ones: Street Fighter II' (bank switching), Populous
 (battery RAM) and Tennokoe Bank (backup RAM). The 2-button and 6-button pads and the multitap.
-Picture, sound and save states. In the last run of a whole collection (2026-11-19), 168 of 179
-HuCards drew the same two frames as another emulator, Mesen2; docs/restart.md names the rest.
+Picture, sound and save states. 451 of 479 HuCard images draw the same two frames as two other
+emulators, Mesen2 and Beetle PCE; [docs/compatibility.md](docs/compatibility.md) names the rest and
+says which were run on which version of this code.
 
 **Not here.** A window or sound output: this is a library that returns frames and samples.
 Real-time speed (measured: 0.03 to 0.04 of it). The SuperGrafx and the CD-ROM unit (above).
@@ -43,7 +44,8 @@ hardware behind it is Chris Covell's CPU timing test, which comes with photograp
 PC Engine; this board draws its marks 0.2 to 5.8 dots from the photographed ones, not within
 the one CPU cycle (0.75 dot) the goal asked for. Everything else is judged against manuals and
 other emulators, which can show a disagreement but not which side is right: where in a line
-the raster interrupt fires, when a mid-frame scroll write takes effect, every sound level
+the raster interrupt fires, when a mid-frame scroll write takes effect (both taken from what two
+emulators do: [docs/raster-line.md](docs/raster-line.md)), every sound level
 ([docs/restart.md](docs/restart.md) lists each open question and what would settle it).
 
 ## A short example
@@ -89,19 +91,17 @@ MAME are other emulators, run as programs without reading their source (tagged O
 | Test | Its answers came from | Passing shows | It cannot show |
 | --- | --- | --- | --- |
 | Covell's CPU timing test (TEST ROM) | photographs of a real PC Engine running it | instruction timing draws the marks vertical, 0.2 to 5.8 dots from the photographs | agreement within a cycle; anything about sprites or sound |
-| Picture check, 18 games at frames 300 and 600 | Mesen2 and Beetle PCE | 18 of 18 identical to both at the 9-bit colour value (one differs from Mesen2 alone at 600) | that either emulator matches the console; anything after frame 600 |
-| Collection run, 179 HuCards, same two frames | Mesen2 | 168 identical, 11 different, 2 of them (Pac-Land, Barbarian) identical before the rewrite | the same; cards outside that collection |
+| Collection run, 479 HuCard and SuperGrafx images at frames 300 and 600 | Mesen2 and Beetle PCE | 451 identical to both at the 9-bit colour value, 9 to one of the two, 19 to neither | that either emulator matches the console; anything after frame 600 |
 | Instruction by instruction beside Mednafen, six games | Mednafen 1.32.1 | agreement for 187 to 144,983 instructions; each stop is an interrupt a few clocks apart | which side is right; this check does not pass |
 | Sound generator beside two emulators' chips, five games | MAME and Mednafen | the same output step for step, with switches set to each one's rules | the real chip's levels: no recording exists |
 | Save states, 18 games | this board, uninterrupted | a saved and loaded run continues identically on every bus cycle | anything about the hardware |
 | 221 unit tests | the documents cited in the code | the code does what the documents say | that the documents were read correctly |
 
-The first four rows were last run on 2026-11-19, when the video timing was rewritten; behaviour
-has not changed since (two chips moved out into their own cores, each move shown to change no
-output). The sound row is from 2026-12-08, the save-state row from 2026-11-12 (before the
-rewrite), the unit tests from `67d6204` (2026-12-22, CPython 3.14). No faults were put into
-this code on purpose, so these checks have not been shown able to fail. CI runs the unit
-tests. [docs/status.md](docs/status.md) has every command, count, commit and date.
+The rows were not all run on the same version of the code. Most of the collection ran on the Rust
+transcription, and the instruction comparison and most of the save-state games before the last change to
+the video timing. No faults were put into this repository on purpose, so these checks have not been
+shown able to fail (the video chip's own repository does that for its tests). CI runs the unit tests.
+[docs/status.md](docs/status.md) has every command, count, commit and date.
 
 ```console
 python -m pytest -q                                 # the unit tests: 15 to 30 s
@@ -119,7 +119,7 @@ pcengine-rust-fast, makes that faster without changing a cycle. A bug found in a
 is reported here, fixed here, and carried down by merges. It is built on separate cores, each
 with its own versions, each depended on at a fixed commit (a pin):
 [huc6280-python](https://github.com/alewman/huc6280-python) (the CPU, `03d1247`),
-[huc6270-python](https://github.com/alewman/huc6270-python) (the video chip, `a7170c4`) and
+[huc6270-python](https://github.com/alewman/huc6270-python) (the video chip, `ee7c482`) and
 [huc6280-psg-python](https://github.com/alewman/huc6280-psg-python) (sound, `9e75523`).
 supergrafx-python and pcenginecd-python depend on this board at `b1e02a0`; pcengine-rust
 follows it at `4fd534c`. A browser player, play-pce, runs the fast version.

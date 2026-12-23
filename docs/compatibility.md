@@ -13,6 +13,12 @@ once with a **blind script** of RUN, I, II and directions, the same for every ca
 a TurboGrafx-16, because they check the country bit. The three Darius cards that use a SuperGrafx
 when they find one ran on both machines, so there are 482 rows and 964 runs.
 
+**Since the sweep (2026-12-23):** this board now has a new rule for where in the line the raster
+compare comes and the scroll is taken ([raster-line.md](raster-line.md)). It fixes all six cards of
+the `raster-compare` group. The Rust versions do not have it yet, and the library was not run again
+to 18,000 frames. The runs below are the sweep's; "Against Mesen2 and Beetle PCE" and the
+causes are brought up to date.
+
 ## What this shows, and what it does not
 
 - The run without input shows what a card **boots to**. The scripted run shows how far blind button
@@ -37,7 +43,8 @@ when they find one ran on both machines, so there are 482 rows and 964 runs.
 name. No run stopped, stayed black, ran an undefined opcode or BRK, or fetched code from the
 hardware page or from an empty address.
 
-The one that freezes is Gradius (Japan) (En) (PC Engine Mini), below under `raster-compare`.
+The one that freezes is Gradius (Japan) (En) (PC Engine Mini), below under "Fixed since the sweep":
+on this board it now starts and plays.
 
 Two cards come up, then say in words that hardware is missing once RUN is pressed. Bomberman - Users
 Battle asks for a multitap, and goes on to its match menu when given one. Ten no Koe Bank asks for a
@@ -50,12 +57,17 @@ was not looked into.
 the detector's frames within 8 either side. 179 cards were compared on 2026-11-19 and 300 on
 2026-12-23.
 
-| | Images |
-| --- | ---: |
-| same as both | 446 |
-| differs from one, same as the other | 9 |
-| differs from both | 24 |
-| **images** | **479** |
+| | In the sweep | With the new rule |
+| --- | ---: | ---: |
+| same as both | 446 | 451 |
+| differs from one, same as the other | 9 | 9 |
+| differs from both | 24 | 19 |
+| **images** | **479** | **479** |
+
+The second column is the sweep's count with the five cards that changed moved. The new rule was run
+on 161 of the 479, not on all of them: every image that differed, and 126 that did not
+([raster-line.md](raster-line.md)). 110 of the 126 were drawn at random and none changed, which puts
+the rate of a change among the 318 images not run below about 2.7 % (95 %): at most about 9.
 
 ## Better or worse since the sweep of 2026-11-19
 
@@ -64,33 +76,44 @@ equal, pixel for pixel, those of the board as it was then, in its Rust transcrip
 `c7b9175`): 179 of 179. The Python board of that sweep (`5827480`) was rerun on 24 of them, among
 them all 12 that differed from a detector then: 24 of 24 equal.
 
-So the two regressions that sweep left open, Pac-Land (USA) and Barbarian (Atari ST), are still open.
-The old sweep did not go past frame 600, so nothing later can be compared.
+Of the two regressions that sweep left open, Pac-Land (USA) was still open in this one and is fixed
+since; Barbarian (Atari ST) is still open. The old sweep did not go past frame 600, so nothing
+later can be compared.
 
 ## Causes, by number of images
 
 Signatures and trial results are MEASURED on the emulators. Explanations are HYPOTHESIS until there
 is hardware evidence. A "trial" is a scratch change to this board, not kept.
 
-### The board's own: both detectors agree against it (8)
+### Fixed since the sweep (6): `raster-compare`
 
-| Group | Images | Signature | Trial | Next step |
-| --- | ---: | --- | --- | --- |
-| raster-compare | 6 | a raster split one line off (Pac-Land in both regions, Power League II, Power League III), a few pixels at the left edge of rows 3 to 222 (Soldier Blade - Special Version), or a freeze (Gradius, PC Engine Mini) | **6 of 6 improve** when the compare comes 100 master clocks before the sync falls, not at it: five become the same as both detectors, and Gradius goes on. After Burner II stays the same at 300. **Bomberman '94 gets worse**: from same to 0.99 of its rows at 300 and 0.76 at 600, from row 51 | an accuracy sitting; see below |
-| scroll-1-pixel | 1 | Coryoon: rows 4 to 58, the top scroll band, are one pixel to the side | not moved by the trial above | find when the game writes the band's scroll |
-| ten-pixels | 1 | Barbarian (Atari ST): ten pixels from row 152 at 600 | not moved by the trial above | as in [restart.md](restart.md) |
+| Image | In the sweep | With the new rule, at 300 and 600 |
+| --- | --- | --- |
+| Pac-Land (USA), Pac-Land (Japan) | the picture one line off below row 40 | same as both |
+| Power League II | row 239 at 300, rows 185 to 226 at 600 | same as both |
+| Power League III | rows 223 to 241 at 600 | same as both |
+| Soldier Blade - Special Version | a few pixels at the left edge of rows 3 to 222 | same as both |
+| Gradius (PC Engine Mini) | froze when started | starts and plays (seen at frame 900, in the first stage, with the presses below; 99.7 % of the pixels equal both detectors', and what differs is the star field, as in the `random-start` group) |
 
-**Why Gradius freezes.** After its 240-line display the card sets the raster compare to `$130`, the
-line on which vertical blanking also begins. The board raises the raster flag at clock 0 of that line
-and the blanking flag at clock 173. The interrupt handler's one status read also lands at clock 173,
-so it returns both flags (`$24`) and clears both. The handler serves the raster branch first and never
-does its blanking work, so the main loop waits for ever. Both detectors start the game with the same
-presses. The Python board freezes the same way, so this is not a Rust fault.
+**Why Gradius froze.** After its 240-line display the card sets the raster compare to `$130`, the
+line on which vertical blanking also begins. The board raised the raster flag at clock 0 of that line
+and the blanking flag at clock 173. The interrupt handler's one status read landed just after, at
+clock 176, so it returned both flags (`$24`) and cleared both. The handler serves the raster branch
+first and never did its blanking work, so the main loop waited for ever. Now the raster flag comes
+about 240 clocks before the blanking flag, and the read finds it alone.
 
-**Why this group is the one to sit with.** [restart.md](restart.md) already lists the compare's
-place in the line as open and fitted to emulators. These six cards say "earlier" and Bomberman '94
-says "not simply earlier", so they bound the answer from both sides. A single constant does not fit.
-The cards are listed in `tests/detectors/smoke-raster-2026-12-23.txt`.
+**Two faults, not one.** The compare's place was wrong, and the line was counted and its scroll taken
+at two different times, so a scroll byte written between them showed one line off. An earlier trial
+that only moved the compare 100 clocks improved all six and spoiled Bomberman '94; with both rules
+Bomberman '94 and After Burner II stay as they were. The cards are listed in
+`tests/detectors/smoke-raster-2026-12-23.txt`.
+
+### The board's own: both detectors agree against it (2)
+
+| Group | Images | Signature | Next step |
+| --- | ---: | --- | --- |
+| scroll-1-pixel | 1 | Coryoon: rows 4 to 58, the top scroll band, are the band of the detectors' **next** frame (all 55 rows, at 300 and 600), so its scroll value reaches the board a frame early. Not moved by the new rule | find when the game computes the band's scroll against its interrupts |
+| ten-pixels | 1 | Barbarian (Atari ST): ten pixels from row 152 at 600. Not moved by the new rule | as in [restart.md](restart.md) |
 
 ### By design: a bare console has no such hardware (10)
 
@@ -123,7 +146,7 @@ python3 -I scripts/m5_sweep.py "$NO_INTRO_DIR/NEC - PC Engine - TurboGrafx-16" S
 
 | Group | NAME |
 | --- | --- |
-| raster-compare | Pac-Land (USA) |
+| raster-compare-fixed | Pac-Land (USA) |
 | scroll-1-pixel | Coryoon (Japan) |
 | no-backup-memory | Lady Sword |
 | random-start | Galaga '88 (Japan) |
@@ -131,7 +154,8 @@ python3 -I scripts/m5_sweep.py "$NO_INTRO_DIR/NEC - PC Engine - TurboGrafx-16" S
 
 Barbarian (Atari ST) is in the set's "(Aftermarket)" folder.
 
-The Gradius freeze, with no detector: the two pictures it writes are the same.
+The Gradius freeze, with no detector: before the fix the two pictures it writes are the same; now
+the second is the game's black screen before its first stage.
 
 ```
 unzip -p "$NO_INTRO_DIR/NEC - PC Engine - TurboGrafx-16/Gradius (Japan) (En) (PC Engine Mini).zip" |
@@ -162,7 +186,8 @@ the rule's where they differed (`by` in the table).
 ## The full table
 
 [compatibility.tsv](compatibility.tsv) has one row for each image and machine: `class` and `cause` as
-above, `by` (`rule` or `eye`), `play` (whether the picture still moved after frame 1,800 under the
+above (`raster-compare-fixed`: `class` and `play` are the sweep's, the comparison is the new
+rule's), `by` (`rule` or `eye`), `play` (whether the picture still moved after frame 1,800 under the
 script), `mesen2` and `beetle` (`same`; `near`, at least 0.99 of the rows; `differs`; the worse of
 frames 300 and 600), and `compared` (the date of that comparison). The three Darius rows on the
 SuperGrafx were not compared.

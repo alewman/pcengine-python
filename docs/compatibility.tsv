@@ -179,7 +179,7 @@ Ghost Manor (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-
 Gokuraku! Chuuka Taisen (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 Gomola Speed (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
 Gradius (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
-Gradius (Japan) (En) (PC Engine Mini)	re-release	pc-engine	frozen	raster-compare	eye	still	same	same	2026-12-23
+Gradius (Japan) (En) (PC Engine Mini)	re-release	pc-engine	frozen	raster-compare-fixed	eye	still	same	same	2026-12-23
 Gradius (World) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 Great Fumo Binning, The (World) (Aftermarket) (Unl)	aftermarket	pc-engine	moving	-	rule	moving	same	same	2026-11-19
 Gunboat (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
@@ -309,8 +309,8 @@ Out Live (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 OutRun (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
 Override (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
 P-47 - The Freedom Fighter (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-11-19
-Pac-Land (Japan) (En)	official	pc-engine	moving	raster-compare	rule	moving	differs	differs	2026-12-23
-Pac-Land (USA)	official	turbografx-16	moving	raster-compare	rule	moving	differs	differs	2026-11-19
+Pac-Land (Japan) (En)	official	pc-engine	moving	raster-compare-fixed	rule	moving	same	same	2026-12-23
+Pac-Land (USA)	official	turbografx-16	moving	raster-compare-fixed	rule	moving	same	same	2026-12-23
 Pachio-kun - Juuban Shoubu (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 Paranoia (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 Parasol Stars - The Story of Bubble Bobble III (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
@@ -336,8 +336,8 @@ Power League '93 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-
 Power League (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 Power League 4 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 Power League 5 (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
-Power League II (Japan)	official	pc-engine	moving	raster-compare	rule	moving	differs	differs	2026-12-23
-Power League III (Japan)	official	pc-engine	moving	raster-compare	rule	moving	differs	differs	2026-12-23
+Power League II (Japan)	official	pc-engine	moving	raster-compare-fixed	rule	moving	same	same	2026-12-23
+Power League III (Japan)	official	pc-engine	moving	raster-compare-fixed	rule	moving	same	same	2026-12-23
 Power Sports (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 Power Sports (Japan) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 Power Tennis (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
@@ -390,7 +390,7 @@ Soldier Blade (Japan) (En)	official	pc-engine	moving	-	rule	moving	same	same	202
 Soldier Blade (Japan) (En) (Wii U Virtual Console)	re-release	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 Soldier Blade (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
 Soldier Blade (USA, Europe) (Wii U Virtual Console)	re-release	turbografx-16	moving	-	rule	moving	same	same	2026-12-23
-Soldier Blade - Special Version (Japan) (En)	official	pc-engine	moving	raster-compare	rule	moving	differs	differs	2026-12-23
+Soldier Blade - Special Version (Japan) (En)	official	pc-engine	moving	raster-compare-fixed	rule	moving	same	same	2026-12-23
 Somer Assault (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19
 Son Son II (Japan)	official	pc-engine	moving	-	rule	moving	same	same	2026-12-23
 Sonic Spike - World Championship Beach Volleyball (USA)	official	turbografx-16	moving	-	rule	moving	same	same	2026-11-19

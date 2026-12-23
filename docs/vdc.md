@@ -149,8 +149,10 @@ decisions (C7 resumes) and the pictures that judge them. The board draws a line 
 width begins. Since the clean rewrite (2026-11-19, [restart.md](restart.md)) the line machine is
 the one described in `vdc/sequencer.py`'s docstring: the line step at the end of the horizontal
 sync, the display (HDS + 1) characters later, the vertical periods VSW + 1, VDS + 2, VDW + 1 and
-VCR + 3 lines, RCR compared as the sync falls, the scroll taken 16 dots before the display
-starts (fitted), the SAT transfer holding the VRAM three lines.
+VCR + 3 lines, the SAT transfer holding the VRAM three lines. Since 2026-12-23
+([raster-line.md](raster-line.md)) RCR is compared as the display width ends (15 dots before its
+end, so the flag for a line rises in the line before it), and BYR, BXR and CR's layer bits are taken
+in one step 34 dots before the display starts: OBSERVED on two detectors, the numbers FITTED.
 
 ## What the board must model, and at what grain
 

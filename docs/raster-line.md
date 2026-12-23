@@ -3,7 +3,8 @@
 
 Measured on 2026-12-23. **Nothing here was measured on a console.** The numbers are Mesen2's and
 Beetle PCE's, run as closed boxes with a probe card of our own (OBSERVED), so they say what two
-emulators do. The rule at the end was written down, and committed, before any game was run with it.
+emulators do. The rule was written down, and committed, before any game was run with it; what games
+then did with it is at the end.
 
 ## What documents say
 
@@ -90,3 +91,77 @@ HYPOTHESIS about the console, chosen without running a game.
 **What it predicts.** After Burner II and Bomberman '94 stay right, with 64 and 50 clocks to spare.
 Pac-Land and both Power Leagues gain their "+1". In Gradius the raster flag comes about 240 clocks
 before the blanking flag, so the first read finds it alone.
+
+*(Everything above was committed as `5977dae` before a game was run. What follows came after.)*
+
+## What games do with it
+
+This board with huc6270-python `ee7c482`, no input, frames 300 and 600, against Mesen2 and Beetle
+PCE as [compatibility.md](compatibility.md) does it, and against this family's pictures of the
+2026-12-22 sweep, pixel for pixel. 161 of the library's 479 images, two pictures each:
+
+| Cards | Images | Pictures that changed | Against the detectors now |
+| --- | ---: | ---: | --- |
+| the list `tests/detectors/smoke-raster-2026-12-23.txt` | 10 | 9 of 20 | all nine became the same as both |
+| every other image that differed from a detector in the sweep | 25 | 0 of 50 | as in the sweep |
+| control: images the same as both, a random 110 (seed 20261223) | 110 | 0 of 220 | all the same as both |
+| the rest of the 30-title smoke list and four SuperGrafx cards | 16 | 0 of 32 | all the same as both |
+
+The nine are Pac-Land (both images, both frames), Power League II (both frames), Power League III
+(600) and Soldier Blade - Special Version (both frames). No picture got worse. The five SuperGrafx
+cards (one is in the second row) ran on supergrafx-python with this board and core under it.
+
+- **Every prediction held.** After Burner II and Bomberman '94 are unchanged; Pac-Land (both) and
+  Power League II and III are now the same as both detectors. Gradius starts and plays: seen to
+  frame 900 with RUN pressed twice.
+- Soldier Blade - Special Version was not predicted. It is now the same as both too. What changes is
+  the colour of the first one to three dots of its split rows (3, 170, 222). Its handler writes no
+  scroll, only the next RCR, so a palette write is the likely cause (inferred, the writes to the
+  colour chip were not logged): the handler runs 66 to 72 clocks sooner, before the row starts.
+- **Coryoon and Barbarian (Atari ST) did not move**, so they have other causes. Coryoon's band
+  (rows 4 to 58) is the detectors' band of the next frame, on both and at both frames.
+- **Covell's photographs fit exactly as before**: the seven residuals in RAM mode at `vblank_dots` -8
+  and the seven at -16 are the ones [restart.md](restart.md) has. That test uses the blanking flag
+  only, so it says nothing for or against the new rule.
+- A state saved before the change loads, and the five frames after it equal an uninterrupted run of
+  the new code (Pac-Land, saved at frame 300).
+
+**What this does not show.** The rule makes this board agree with two emulators on more games. No
+console was asked. Nor do the games choose the numbers: Beetle PCE draws them the same with both
+places about 11 dots later, and that pair was not tried on this board.
+
+## What the Rust versions must carry
+
+From huc6270-python `a7170c4` to `ee7c482` (`sequencer.py`, `chip.py`), for huc6270-rust,
+pcengine-rust and their fast versions. Every item changes the per-cycle trace.
+
+1. **The compare event.** `RASTER_COMPARE_CLOCKS` is gone and `hsync` no longer compares. At the
+   display start, on every line (blanking and burst mode too), "raster" is scheduled at
+   `max(now, now + width - 15 * divider)`, with `width` = (HDW + 1) x 8 x divider, not cut at the
+   line's end. The event compares the counter as this line's step left it.
+2. **The owed compare.** `_compare_owed` is set by the line step and cleared by the compare. The next
+   step, before it counts, makes a compare still owed and drops the pending "raster".
+3. **The scroll event.** "latch" is scheduled in `hsync`, with the HDS of that moment, at
+   `max(sync fall, display start - 34 * divider)`; at the step itself if the display would start at
+   or past the next step. The step no longer drops it. It can come before the step (HDS below 4).
+4. **What it does**, in one event: CR's SB/BB into the line's copy (`cr_cache`, no longer taken at the
+   display start); BXR's 10 bits; and the vertical offset: BYR on the first display line, BYR + 1 if
+   either byte was written since the last taking (`_byr_written`), else the last offset + 1, 9 bits.
+5. **The first display line** is known on both sides of the step: before it, VDS with no lines left;
+   after it (`_stepped`), VDW with `display_count` 0.
+6. `line_begins` and `display_period_starts` no longer touch the scroll; `_bg_y_counter` is gone;
+   `latch_scroll` takes `first_line`.
+7. The saved state: `_bg_y_counter` out; `_byr_written`, `_compare_owed` and `_stepped` in.
+8. A fast version that predicts the next raster interrupt or parks the CPU until one must use the
+   new place, which moves with HDS, HDW and the dot clock and can be changed by a write mid-line.
+
+supergrafx-python, pcenginecd-python and pcfx-python use the same core and need their own gates
+with it before they move their pins.
+
+## Not studied
+
+- The blanking flag hangs from the line step here and from the display start (HDS) in both
+  detectors. Every photograph has HDS 2, where the two are the same. Left as it was.
+- Lines whose programmed characters fall far short of the VCE's line (above).
+- What would settle 15 and 34: this probe, or any timed palette write after a raster interrupt,
+  photographed on a console.

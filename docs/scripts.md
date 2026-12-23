@@ -37,6 +37,7 @@ It needs `git` and `curl`. The wiki pages are live: a changed page is reported a
 | `scripts/libretro_run.py` | a card or CD on a libretro core (Beetle PCE, Geargrafx) through a ctypes host |
 | `scripts/detectors_compare.py` | MAME, Mesen2 and Beetle PCE against each other on a card list |
 | `scripts/m2_ours.py`, `m2_refs.py`, `m2_compare.py` | a card's frame on this board, on Mesen2 and Beetle PCE, and their comparison at the 9-bit palette value (the picture gate) |
+| `scripts/raster_probe.py` | a probe card of our own that times the raster flag, the blanking flag and the scroll's taking within the line, on this board, Mesen2 and Beetle PCE ([raster-line.md](raster-line.md)) |
 | `scripts/m5_sweep.py`, `m5_summary.py` | the library sweep against Mesen2 and Beetle PCE, and its counts |
 | `scripts/lockstep.py`, `mame_lockstep.py`, `mednafen_record.py` | instruction-by-instruction lockstep against Mednafen and MAME |
 | `scripts/covell_calibrate.py`, `covell_photo_splits.py` | Covell's CPU timing test against his photographs |
