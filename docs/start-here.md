@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Start here: the machine, the clocks, the module shape
 
 Read [README.md](../README.md) first, then this, then [memory-map.md](memory-map.md),
@@ -64,6 +65,65 @@ with `huc6280-python` (the CPU core) pinned by git revision and nothing copied. 
 forbidden (a second VDC is a second instance). The VDC and the PSG sit behind import-boundary tests so
 a later extraction (PC-FX for the VDC family; nothing for the PSG) is a move, not a rewrite.
 
+## Using the board: pads, sound, save states
+
+> Moved from the README on 2026-12-22 (its text of 2026-12-08). Corrected in the move: the
+> install line named a `v0.2.0` tag that no longer exists (the tags went with the history reset
+> of 2026-11-21, [provenance.md](provenance.md)), so it now installs the main line; and "PyPy is
+> several times faster" is gone, because the one measurement says otherwise ("Performance"
+> below).
+
+```sh
+pip install "pcengine-python @ git+https://github.com/alewman/pcengine-python"
+```
+
+Not on PyPI (the cores are pinned by git commit). Python 3.11 or newer, CPython or PyPy.
+
+```python
+from pcengine_python import pads
+from pcengine_python.board import Board
+from pcengine_python.cards import card_from_path
+from pcengine_python.machine import PC_ENGINE  # or TURBOGRAFX_16 for a US card
+from pcengine_python.state import load_state, save_state
+from pcengine_python.system import build
+
+pad = pads.Pad2()
+board = Board(PC_ENGINE, card=card_from_path("your-card.pce"), pad=pad)
+system = build(board)  # the HuC6280 core on the board
+for _ in range(300):
+    system.run_frame()
+frame = board.capture.last_frame  # 242 rows of 9-bit palette values
+samples = board.take_audio()  # stereo, 44.1 kHz
+pad.pressed = pads.RUN  # hold a button for the next frames
+state = save_state(system)  # the whole console as bytes; load_state() puts it back
+```
+
+There is no window or player yet: the board is a library, and the family's front end is a later
+project.
+
+## Shape: base board plus add-ons (the Sega console pattern)
+
+> Moved from the README on 2026-12-22 (its text of 2026-12-08); "private repositories at the
+> time of writing" corrected: both add-ons are public.
+
+`pcengine-python` is the base board. The **SuperGrafx**
+([supergrafx-python](https://github.com/alewman/supergrafx-python)) and the **CD-ROM² / Super
+CD-ROM² / Arcade Card** ([pcenginecd-python](https://github.com/alewman/pcenginecd-python)) are
+separate boards that pin this one and plug into its sockets ([sockets.md](sockets.md));
+both are built and public.
+
+| Machine | Where |
+| --- | --- |
+| PC Engine, NTSC-J, HuCard: the reference | here |
+| TurboGrafx-16 (US): a machine-table row, region bit | here |
+| SuperGrafx | supergrafx-python |
+| CD-ROM², Super CD-ROM², Arcade Card | pcenginecd-python |
+| PC-FX (two HuC6270s on its HuC6261; beyond the 1990 cutoff) | pcfx-python, through the VDC core huc6270-python (broken out of this board's `vdc/` on 2026-12-07) and the PSG core huc6280-psg-python (its `psg/`, 2026-12-08) |
+
+Judges that run here headless: MAME 0.285, Mesen2, Beetle PCE (Mednafen's core, built from the
+pinned tree), Mednafen 1.32.1 and Geargrafx; the only hardware-photographed judge found is Chris
+Covell's CPU timing test.
+
 ## Save states
 
 `pcengine_python.state` (the family's standard, first built for famicom-python): `save_state(system)`
@@ -108,6 +168,13 @@ load_state(another_system, data)  # the same card on the same machine; continues
 ## Performance: correct, not fast
 
 The reference board is **correct, not fast**; speed is a later `pcengine-rust` / `-fast` project's job.
+
+**Measured since (added 2026-12-22):** 0.03 of real time on PyPy 3.11 (Space Harrier, 300 frames,
+1.8 frames a second, 2026-10-30; CPython was no slower on a 20-frame run:
+[m5-record.md](m5-record.md), "U17"), and 0.04 on CPython 3.14 at `67d6204` (Covell's test card,
+61 frames in 24 s on a shared Linux machine, 2026-12-22). The extrapolation below, written before
+the board existed, was about ten times too high; it is kept as written.
+
 For scale (an extrapolation, **nothing here was measured on a PC Engine board**): famicom-python,
 built on the same 6502-python frame, runs a NES at 0.89x real time on PyPy and 0.15x on CPython with
 the full PPU/APU, and does 5.4 M CPU cycles/s on PyPy (`famicom-python/docs/validation.md`). A PC Engine
@@ -117,7 +184,7 @@ whole board around 0.2-0.5x on PyPy and 0.05-0.1x on CPython until the VDC runs 
 (a few per line) and not by dot. That is acceptable for a reference; the milestones are judged by traces, not by
 frames per second.
 
-## Floors and rules (from Aubrey)
+## Floors and rules (the author's)
 
 Python floor **3.11** (newest PyPy supports): `requires-python = ">=3.11"`, ruff `target-version =
 "py311"`. Modern forms over compatibility shims. Reference boards are correct, not fast. Never copy a
