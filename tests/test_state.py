@@ -187,6 +187,19 @@ def test_a_state_of_something_else_is_refused():
         load_state(system, zlib.compress(json.dumps(body).encode()))
 
 
+@pytest.mark.parametrize("field, value", [("halted", True), ("opcode", 300), ("unknown", 0)])
+def test_a_cpu_part_the_cpu_refuses_is_a_state_error_and_nothing_is_loaded(field, value):
+    system = system_with(RomCard(program()))
+    system.run_frame()
+    body = json.loads(zlib.decompress(save_state(system)))
+    body["cpu"][field] = value
+    other = system_with(RomCard(program()))
+    before = save_state(other)
+    with pytest.raises(StateError, match=f"CPU part is refused: .*{field}"):
+        load_state(other, zlib.compress(json.dumps(body).encode()))
+    assert save_state(other) == before
+
+
 def test_a_state_names_no_class_outside_the_registered_packages():
     system = system_with(RomCard(program()))
     body = json.loads(zlib.decompress(save_state(system)))

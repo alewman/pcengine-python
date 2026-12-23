@@ -30,6 +30,9 @@ it is imported), depth first in attribute order, as plain data. Not saved:
   length only, and loading refuses a system whose attribute there holds other bytes. That is how a
   state of another card (or another System Card) is recognised: BYOR, no ROM byte is in a state.
 
+The chips' timing options (`vblank_lead`, `dma_resumes`) are attributes like any other, so they are
+in the state, and loading puts the saved ones in place of those the system was built with.
+
 **The format** is zlib-compressed JSON: a header (format, version, the machine's name, the
 packages whose classes the state names) and the encoded graph, each value tagged by type. It holds
 no code: loading creates nothing but the registered packages' own classes and plain data.
@@ -390,6 +393,9 @@ def load_state(system: System, data: bytes) -> None:
     if missing:
         raise StateError(f"a state that needs {', '.join(sorted(missing))}: import the add-on")
     cpu: Any = system.cpu
-    cpu_state = type(cpu.capture_state())(**body["cpu"])
+    try:
+        cpu_state = type(cpu.capture_state())(**body["cpu"])
+    except (TypeError, ValueError) as error:  # a field it does not know, or a value it refuses
+        raise StateError(f"the state's CPU part is refused: {error}") from None
     _Decoder().into(board, body["board"], "board")
     cpu.restore_state(cpu_state)

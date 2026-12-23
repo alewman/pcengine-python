@@ -23,7 +23,8 @@ Not on PyPI (the cores are pinned by git commit).
 - **Save states: version 2** (2026-12-23). The cores' saved fields changed (the video chip's, and the
   CPU's `opcode`, huc6280-python `1fcc0ed`), and a version 1 state would have loaded without a word.
   It is refused with a message now. A test holds the saved names, so the next change cannot pass
-  unnoticed. `state.MOVED` is gone: only version 1 states needed it.
+  unnoticed. `state.MOVED` is gone: only version 1 states needed it. A state whose CPU part the CPU
+  refuses raises `StateError` like every other refusal (it was a bare `ValueError` or `TypeError`).
 - **The PSG moves to its own core, huc6280-psg-python** (2026-12-08, pinned by commit): the
   second board that needs it is pcfx-python (the HuC6230 contains the same generator). Behaviour
   unchanged (docs/status.md); a state saved before the move still loaded (until version 2, above).
