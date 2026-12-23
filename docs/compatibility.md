@@ -78,8 +78,8 @@ equal, pixel for pixel, those of the board as it was then, in its Rust transcrip
 them all 12 that differed from a detector then: 24 of 24 equal.
 
 Of the two regressions that sweep left open, Pac-Land (USA) was still open in this one and is fixed
-since; Barbarian (Atari ST) is still open. The old sweep did not go past frame 600, so nothing
-later can be compared.
+since; Barbarian (Atari ST) is open, its cause known. The old sweep did not go past frame 600, so
+nothing later can be compared.
 
 ## Causes, by number of images
 
@@ -113,7 +113,30 @@ Bomberman '94 and After Burner II stay as they were. The cards are listed in
 
 | Group | Images | Signature | Next step |
 | --- | ---: | --- | --- |
-| ten-pixels | 1 | Barbarian (Atari ST): ten pixels from row 152 at 600. Not moved by the new rule | as in [restart.md](restart.md) |
+| ten-pixels | 1 | Barbarian (Atari ST): ten pixels from row 152 at 600. Cause found 2026-12-23, not fixed: a VRAM write does not wait here while the video chip fetches sprites (below) | measure that wait with a probe card, then a rule in the core |
+
+**Barbarian (Atari ST).** While the picture of frame 600 is drawn, the game rewrites the patterns
+of the sprites on the screen, 1,024 words from VRAM `$7000`, from line 152 to the end of the frame.
+Each line shows a word as new or old by whether the write came before that line's sprite fetch. The
+same loop has just filled `$6000` on lines 29 to 132, which have no sprites, and there Mesen2's
+writes keep exactly the place in the line that ours have, all 1,024. On lines 145 to 208, which have
+12 sprite patterns each, 38 of Mesen2's writes come 15 to 60 master clocks late, and every one of
+those lands at the same place, 171 clocks after the sync falls. By line 208 its CPU is 1.7 lines
+behind ours. A first write in the blanking is taken at once, and it is the next one, 120 clocks
+later, that waits: the first is still pending because the VRAM is busy. This board has that second
+part (`Vdc._data_access`), but takes the VRAM to be free in the whole blanking (`Vdc.slot_time`, U1).
+
+Two trials, neither kept: (1) our board, with its sprite fetch shown each word at the time Mesen2
+wrote it, draws Mesen2's frame 600, every pixel. (2) With the VRAM busy up to clock 171 on lines that
+fetch sprites, it needs no such help: busy for the 60 or 64 dots before, it draws Mesen2's frame, every
+pixel, and its waits are the same few lengths, about as often; busy for 48 dots, it draws Beetle
+PCE's, every pixel. (The two detectors differ from each other by one pixel here.) OBSERVED, two
+emulators. That patterns are fetched in the blanking is in Hudson's manual (2.4.1 (6)); that a CPU
+access waits for it is an inference. The 171 clocks and the lengths are for this card's lines only
+(7 MHz, HSW 3, HDS 5, HDW 39, HDE 6, 12 patterns): what they hang from, and whether the length goes
+with the number of sprites, must be measured before this can be a rule. Every card that writes VRAM
+in the blanking beside sprites would run a little later with it, so it needs the whole comparison
+again.
 
 ### By design: a bare console has no such hardware (11)
 
@@ -130,7 +153,7 @@ more. In the next frame the game clears the seven counters behind its bands: her
 the top band's raster interrupt on line 17 adds one; there on line 55, after it. The top band's
 counter stays one apart for good. With
 a formatted 2 KiB at bank `$F7`, as a trial, both pictures equal both detectors' in every row.
-Barbarian (Atari ST) never touches bank `$F7` in its first 600 frames; its cause is another one.
+Barbarian (Atari ST) never touches bank `$F7` in its first 600 frames; its cause is another (above).
 
 ### Differs from both detectors, not run down (9)
 

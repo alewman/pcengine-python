@@ -30,7 +30,9 @@ row below those is from before.
 
 | Check | Command | Count | Commit, date |
 | --- | --- | --- | --- |
-| Unit tests, with the blanking flag's new place and save states version 2 (huc6270-python `adadbe0`, huc6280-python `1fcc0ed`) | `pytest -q`, Covell's test present | 221 passed, 2 deselected (CPython 3.14.4); 220 passed, 2 skipped, 1 deselected (PyPy 7.3.20: numpy absent). Worktrees side by side, not GitHub pins: the pins are not pushed | `834e46b`, 2026-12-23 |
+| Unit tests, with the blanking flag's new place and save states version 2 (huc6270-python `adadbe0`, huc6280-python `1fcc0ed`) | `pytest -q`, Covell's test present | 224 passed, 2 deselected (CPython 3.14.4); 223 passed, 2 skipped, 1 deselected (PyPy 7.3.20: numpy absent). Worktrees side by side, not GitHub pins: the pins are not pushed | `ee88b40`, 2026-12-23 |
+| supergrafx-python (`745c968`, unchanged) on this board and the two new cores | its `pytest -q`; its five library cards, no input, frames 300 and 600, by the judge of `scripts/m5_sweep.py`; its `scripts/sgx_state.py` on the same five | 44 passed on CPython and PyPy; 10 of 10 pictures as in the sweep of 2026-12-22 (Granzort's row 0 differs from Mesen2 only, as before); 5 of 5 save states equal | `f01fd95`, 2026-12-23 (the PyPy suite again on `ee88b40`) |
+| pcenginecd-python (`19a604e`, unchanged) on the same | its `pytest -q`, `pytest -q -m slow`, and `scripts/cd_boot.py`, 1,000 frames with RUN at 450, against its present pins: Insanity, and Ryuuko no Ken with the Arcade Card | PyPy 107 passed; CPython 106 and one failure, chd-python not installed there, as before; slow 3 passed; 12 of 12 pictures the same, the same drive commands 54 to 81 clocks later | `f01fd95`, 2026-12-23 (the PyPy suite again on `ee88b40`) |
 | Covell's CPU timing test (TEST ROM) | `pytest -q -m slow tests/test_covell.py`; `scripts/covell_calibrate.py`, both modes | 1 passed; all 14 residuals as in restart.md | `834e46b`, 2026-12-23 |
 | Pictures at frames 300 and 600 with the blanking flag's new place, 83 images | the judge of `scripts/m5_sweep.py` | no image that agreed with the detectors moved (49, and the raster list's 10); 8 of the 24 others did, one of them nearer to both: raster-line.md | `834e46b`, 2026-12-23 |
 | Looking for copied code | `scripts/provenance_check.py` on this repository, huc6270-python and huc6280-python, against `reference/src` | 97 pairs of files with a hit, before this day's work and after it, the same counts in each pair: nothing new. The 97 were not read again | `834e46b`, 2026-12-23 |
@@ -47,7 +49,7 @@ row below those is from before.
 | M2/M3. Picture gate, 18 titles at frames 300 and 600 against Mesen2 and Beetle PCE (OBSERVED, emulator tier) | `scripts/m5_sweep.py --names` | 18 of 18 identical to both referees at both frames (After Burner II's known Mesen2-only difference at 600 unchanged) | the clean rewrite, 2026-11-19 (`tests/detectors/m5-sweep-smoke-clean-2026-11-19.txt`) |
 | M4. PSG against MAME's and Mednafen's chips, five games (emulator tier) | `pytest tests/test_psg_referees.py` (referees from `$EMU_TOOLS_GPL`) | step for step with each referee's own switches | 2026-11-12 (m4-record.md); run again before and after the PSG's move on 2026-12-08 and passed both times (the PSG row below; corrected 2026-12-22, this cell said "not re-measured since 2026-11-12") |
 | M5. Library sweep, 179 HuCards at frames 300 and 600 against Mesen2 | `scripts/m5_sweep.py LIB SCRATCH OUT.jsonl --cards 6 --jobs 1 --refs-cache DIR` | 168 identical, 11 different (169 identical to Beetle at both frames); two regressions against the withdrawn code's 170, open: Barbarian (Atari ST) at 600, Pac-Land (USA) | the clean rewrite (`5827480`), 2026-11-19 (`tests/detectors/m5-sweep-full-clean-2026-11-19.txt`); `03ac699`'s crop changes no line on any of the 179 cards (checked, sweep not rerun) |
-| M5. Lockstep with Mednafen 1.32.1, 2,000,000 instructions per game, `--check-reads` | `scripts/lockstep.py` | first difference after 187 (After Burner II, the SAT hold) to 144,983 (R-Type I) instructions; six games, each stop named in restart.md | the clean rewrite, 2026-11-19 |
+| M5. Lockstep with Mednafen 1.32.1, 2,000,000 instructions per game, `--check-reads` | `scripts/lockstep.py` with the flags its help names under "Mednafen's places" | R-Type I the same for all 2,000,000 (raster shift -23); the others differ first after 187 (After Burner II, the SAT hold), 107,737 (Gradius), 142,068 (Bonk's Adventure), 343,164 (Bomberman '94) and 830,985 (Final Soldier) instructions, each stop named in restart.md. Without the new flags the stops are those of 2026-11-19 | `f01fd95`'s board, 2026-12-23 |
 | Timer window C25, Battle Royale against Mesen2 and Beetle | restart.md, "The timer window" | every window from 1 to 60 master clocks gives the same picture; 0 gives the stuck poll; 3 kept (HYPOTHESIS from the manual) | the clean rewrite, 2026-11-19 |
 | Save states, the 18 gate titles, 60 frames after a save at frame 300 (PyPy) | start-here.md, "Save states" | 18 of 18 equal, on a fresh system and on one that had run, RUN pressed before and after the save (`scripts/state_roundtrip.py --at 300 --to 360 --press run@290+20 --press run@330+10`) | `834e46b`, 2026-12-23 (and 2026-11-12, before the clean rewrite) |
 | Socket 5, `PortDevice.next_due` (2026-12-04): a device honoured or caught up every cycle, the same lines, reads and accesses | `pytest tests/test_sockets.py -k next_due` | 3 passed (the fakes' runs equal; a one-cycle-late board fails the first) | `7b17f76`, 2026-12-04 |
@@ -104,12 +106,12 @@ local branches whose work is on main (`62d878c`, `7b17f76`).
 
 ## Owed
 
-- The rewrite's remaining regression (Barbarian (Atari ST) at frame 600; Pac-Land is fixed since
-  2026-12-23) and the earlier stops of the Mednafen comparison: open, [restart.md](restart.md),
-  "What stays open, and what would settle it". That comparison was not rerun with the new raster
-  rule, which moves its stops.
-- The new raster and blanking rules and save states version 2 are in no Rust version and no add-on
-  yet: [raster-line.md](raster-line.md), "What the Rust versions must carry".
+- The rewrite's remaining regression, Barbarian (Atari ST) at frame 600: the cause is known since
+  2026-12-23 and not fixed. The board has no wait for a VRAM write that comes while the video chip
+  fetches sprites ([compatibility.md](compatibility.md)). Next: a probe card that measures the wait.
+- The blanking rule and save states version 2 are in no Rust version yet; the raster rule is, on
+  unmerged branches ([raster-line.md](raster-line.md), "What the Rust versions must carry"). The
+  add-ons pass on this board and need only their pins moved, once these commits are on GitHub.
 - No release tag exists: the `v0.2.0` tag went with the history reset of 2026-11-21, and
   CHANGELOG.md and `pyproject.toml` still say 0.2.0. A tag is the owner's call.
 - `pyproject.toml`'s comments say the two new cores are installed "from a sibling clone until

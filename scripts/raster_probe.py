@@ -401,7 +401,9 @@ def first_lines(picture, kind: str) -> tuple:
 
 
 def events(kind: str, frames: dict, divider: int):
-    """[(place in clocks from the display start, before, after)] for each change of the result."""
+    """[(place, frame, before, after)] for each change of the result. The place is in clocks from the
+    display start, within a line (-1300 to 64): it does not say which line. The access moves three
+    clocks a frame, so the frames between two changes do: they give the clocks between them."""
     seen = []
     places = []
     for n, picture in sorted(frames.items()):
@@ -421,7 +423,8 @@ def events(kind: str, frames: dict, divider: int):
     out = []
     for (_, before), (n, after) in itertools.pairwise(seen):
         if before != after:
-            out.append(((3 * n + c + access_after_mark(kind)) % 1365 - 1365, before, after))
+            place = (3 * n + c + access_after_mark(kind) + 1300) % 1365 - 1300
+            out.append((place, n, before, after))
     return out
 
 
@@ -450,9 +453,13 @@ def main() -> int:
             frames = run_board(card, 30, last, a.python)
         else:
             frames = (run_mesen if machine == "mesen" else run_beetle)(card, 30, last)
-        for place, before, after in events(a.kind, frames, divider):
+        last_n = None
+        for place, n, before, after in events(a.kind, frames, divider):
+            gap = "" if last_n is None else f", {3 * (n - last_n)} clocks after the one above"
+            last_n = n
             print(
-                f"  {machine:6s} {place:6d} clocks = {place / divider:7.1f} dots: {before} -> {after}"
+                f"  {machine:6s} {place:6d} clocks = {place / divider:7.1f} dots: "
+                f"{before} -> {after}{gap}"
             )
     return 0
 

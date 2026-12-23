@@ -123,7 +123,7 @@ cards (one is in the second row) ran on supergrafx-python with this board and co
   colour chip were not logged): the handler runs 66 to 72 clocks sooner, before the row starts.
 - **Coryoon and Barbarian (Atari ST) did not move**, so they have other causes. Coryoon's is backup
   memory, which the detectors have and a bare console has not ([compatibility.md](compatibility.md));
-  Barbarian's is not known.
+  Barbarian's is a VRAM write that should wait for the sprite fetch (the same page).
 - **Covell's photographs fit exactly as before**: the seven residuals in RAM mode at `vblank_dots` -8
   and the seven at -16 are the ones [restart.md](restart.md) has. That test uses the blanking flag
   only, so it says nothing for or against the new rule.
@@ -137,14 +137,17 @@ Beetle PCE's places instead (4 dots for the compare, 24 for the scroll), the bla
 was: the ten cards of the list, with the three deciders among them, and 30 of the control, 80
 pictures. With 21 for the scroll, the ten cards again, 20 pictures. **Every picture is the same, pixel
 for pixel, as with 15 and 34.** So are Gradius' at frames 260, 600, 700, 800 and 900 with RUN pressed,
-with both of Beetle's values and the new blanking flag (below). So the agreement of these games with the detectors supports what the
-places hang from and the distance between the two events, and says nothing for 15 and 34 against 4
-and 24.
+with both of Beetle's values and the new blanking flag (below). So the agreement of these games with
+the detectors supports what the places hang from and the distance between the two events, and says
+nothing for 15 and 34 against 4 and 24.
 
 **What this does not show.** The rule makes this board agree with two emulators on more games. No
 console was asked.
 
 ## What the Rust versions must carry
+
+*(State on 2026-12-23: 1 to 8 are written and gated in the four repositories, on their branches named
+`carry-pce-raster`, not merged. 9 to 12 are in none of them.)*
 
 From huc6270-python `a7170c4` to `ee7c482` (`sequencer.py`, `chip.py`), for huc6270-rust,
 pcengine-rust and their fast versions. Every item changes the per-cycle trace.
@@ -188,8 +191,9 @@ with the list above. The per-cycle trace changes again wherever HDS is not 0:
     and state cases gain a key. No cycle changes.
 
 supergrafx-python, pcenginecd-python and pcfx-python use the same core and need their own gates
-with it before they move their pins. The first two save through this board's `state.py`, so they
-get its number with the pin; pcfx-python has no save states.
+with it before they move their pins. (2026-12-23: the first two pass theirs with no change to their
+code; what ran is in [status.md](status.md).) The first two save through this board's `state.py`,
+so they get its number with the pin; pcfx-python has no save state of the whole machine.
 
 ## The vertical blanking flag: what it hangs from
 
@@ -203,7 +207,14 @@ display start, with the line's total kept at the VCE's length:
 | --- | --- | --- | --- |
 | 5 MHz | 0, 1, 2, 3, 4, 5, 6 | 26 to 27 at every one | 0 to 1 at 2 and more |
 | 7 MHz | 0, 1, 2, 4, 5, 8, 11 | 26 to 27 at 1 and more | 0 at 4 and more |
-| 10 MHz | 0, 2, 5, 8, 11, 15 | 26 to 28 at 8 and more | 0 to 1 at 11 and 15 |
+| 10 MHz | 0, 2, 5, 8, 11, 15 | 26 to 28 at 8 and more | 0 to 1 after it at 11 and 15 |
+
+The probe reads a place within the line and does not say which line. (Its log had Beetle PCE's
+0 at 7 and 10 MHz as a whole line, -455 and -682 dots: the script wrote the display start itself, and
+the clock or two after it, as a place a line before. Found by review, corrected.) That it is the same
+line on both was checked by the time from the raster flag to the blanking flag, which the script now
+prints. In clocks, Mesen2 and Beetle PCE: 297 and 360 at 5 MHz (HDS 2), 372 and 417 at 7 MHz (HDS 2,
+4, 5, 8), 321 and 348 to 351 at 10 MHz (HDS 11, 15). All are inside one blanking.
 
 HSW 0 and 5 change nothing. At the smaller HDS values the display starts left of the picture the
 emulator returns, so the probe measures from the picture's edge, a fixed place in the line. There
@@ -229,9 +240,13 @@ end" and "24 dots before the display start" are the same place.
 its own line gives, at every dot clock.
 
 - What it hangs from: OBSERVED, on two detectors that agree.
-- The 24: FITTED to the photographs at HDS 0. It is the default the board had there, unchanged (Aubrey's
-  ruling of 2026-11-20 keeps it, though 26 fits better).
+- The 24: FITTED to the photographs at HDS 0, and **PROVISIONAL: 26 fits the same photographs better**
+  (it was -18 in [restart.md](restart.md)'s fit, against -16). 24 is the place the board had there
+  before, kept by the owner's ruling of 2026-11-20 and left so on 2026-12-23.
 - That the unit is the dot at 7 and 10 MHz: OBSERVED; the photographs are all at 5 MHz.
+- With HDS 38 and more at 5 MHz the rule puts the flag past the next line's sync, and with a display
+  that never starts it is put at the line step: two choices. The probe went to HDS 15; none of the
+  156 cards scanned sets more than 11.
 
 **What it predicts.** Covell's test does not move by a dot. At HDS 2, the common setting, the flag
 comes 64 clocks later than before (237 after the sync falls, not 173); at HDS 5 and 7 MHz, 120 later.
@@ -243,7 +258,8 @@ follows came after.)*
 
 **What games do with it.** The board with huc6270-python `adadbe0`, no input, frames 300 and 600,
 against its own pictures at `ee7c482` and against both detectors. 83 images, 166 pictures (the first
-twelve ran before the change of `adadbe0` at HDS 39 and more; no image here sets more than 11):
+twelve ran before the last part of `adadbe0`, which acts only at HDS 39 and more; no image here sets
+more than 11, so none of the twelve can reach it and they were not run again):
 
 | Cards | Images | Pictures that changed |
 | --- | ---: | ---: |
@@ -277,6 +293,8 @@ in the picture; if from the sync, it moves by 8 dots for each step of HDS.
 - Which line's HDS counts, when a card changes it on the last display line. Here the scroll and the
   blanking flag are placed when the sync falls and the display start at the line step, each with HDS
   as it stands then, so a write between the two moves one and not the other.
+- When the sprite patterns are fetched in the blanking, and the CPU's wait for it: seen at one setting
+  ([compatibility.md](compatibility.md), Barbarian). This board has neither.
 - Lines whose programmed characters fall far short of the VCE's line (above).
 - What would settle 15 and 34: this probe, or any timed palette write after a raster interrupt,
   photographed on a console.
