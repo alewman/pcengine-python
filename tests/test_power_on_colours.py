@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: MIT
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I leaves this directory out
+
+from power_on_colours import power_on_colours
+
+# OBSERVED: entry number of the first value in each row, then sixteen values, all hexadecimal.
+TABLE = """
+    000: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    010: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    020: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    030: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    040: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    050: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    060: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    070: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    080: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    090: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    0A0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    0B0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    0C0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    0D0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    0E0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    0F0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    100: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    110: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    120: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    130: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    140: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    150: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    160: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    170: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    180: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    190: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    1A0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    1B0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    1C0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    1D0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    1E0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+    1F0: 1FF 000 1FF 000 1FF 000 1FF 000 000 1FF 000 1FF 000 1FF 000 1FF
+"""
+
+
+def test_power_on_colours() -> None:
+    expected = []
+    for line in TABLE.strip().splitlines():
+        entry, values = line.split(":")
+        assert int(entry, 16) == len(expected)
+        row = [int(v, 16) for v in values.split()]
+        assert len(row) == 16
+        expected += row
+    assert len(expected) == 512
+
+    got = power_on_colours()
+    assert len(got) == 512
+    for i, (g, e) in enumerate(zip(got, expected)):
+        assert g == e, f"entry {i:03X}: got {g:03X}, table has {e:03X}"
+    assert power_on_colours() is not got
+    print(f"compared {len(expected)} values: all equal")
+
+
+if __name__ == "__main__":
+    test_power_on_colours()

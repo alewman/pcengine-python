@@ -265,3 +265,7 @@ before writing any of it, run on Beetle PCE as a closed box, reads that pattern 
 Not observed on Mednafen itself, except where Final Soldier reads the table. The line that computes
 the pattern has not been rewritten, and whether it follows the source's wording is not known: the
 source is not opened to find out.
+
+**Replaced, 2026-12-23:** `scripts/power_on_colours.py` and its test were written by another agent
+(Claude) from the observed table alone, given neither the old line nor any emulator's source; placed
+as written, although it came to the same expression as the line it replaces.

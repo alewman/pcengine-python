@@ -79,11 +79,12 @@ known-first-party = ["pcengine_python"]
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/*" = ["E501"]
+"tests/test_power_on_colours.py" = ["B905"]  # kept as its author wrote it (docs/provenance.md)
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers -ra -m 'not slow'"
-pythonpath = ["src", "tests"]
+pythonpath = ["src", "tests", "scripts"]
 markers = [
     "slow: runs a test ROM or an oracle for many emulated seconds (pytest -m slow)",
     "needs_cpu: needs huc6280-python, the real core (pinned in pyproject)",

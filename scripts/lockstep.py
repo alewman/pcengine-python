@@ -64,6 +64,7 @@ from pathlib import Path
 
 from huc6270_python import sequencer
 from mame_lockstep import B_FLAG, RESET_CLOCKS, mame_core
+from power_on_colours import power_on_colours
 
 from pcengine_python.board import Board
 from pcengine_python.cards import RomCard
@@ -192,10 +193,9 @@ def make_system(referee: str, card_path: str, tg16: bool, args):
     if args.adopt_cd_sense:
         board.cpu_io.port._cd_attached = lambda: True  # D7 of $1000 clear, as MAME reads it (C6)
     if referee == "mednafen" and args.adopt_power_on:
-        # A checkerboard (the board's is zeros). Learned from Mednafen's source before 2026-11-19
-        # (docs/provenance.md); all 512 entries OBSERVED since, on Beetle PCE as a closed box.
-        for i in range(512):
-            board.vce.palette[i] = 0 if (i ^ (i >> 3)) & 1 else 0x1FF
+        # The board's is zeros. OBSERVED on Beetle PCE as a closed box (docs/provenance.md).
+        for i, colour in enumerate(power_on_colours()):
+            board.vce.palette[i] = colour
     gate = TimerGate(system.cpu, board) if args.adopt_timer_lag else None
     return system, watch, gate
 
