@@ -1,0 +1,115 @@
+<!-- SPDX-License-Identifier: MIT -->
+# The CPU's wait while sprites are fetched (2026-12-23)
+
+**A proposal. No code has it, and no game had been run with it when this was written.** (Two earlier
+trials on one game used other numbers and held other accesses: [compatibility.md](compatibility.md),
+Barbarian. What they were taken to show is corrected at the end of this page.) It would give the core
+(huc6270-python) a wait it lacks: between two display lines the video chip reads the sprite patterns
+of the next line, and the CPU gets no VRAM access until it has done so. This board lets the CPU in at
+once (the same card, 16 sprites on the line: no access held in 260).
+
+Evidence tags as everywhere here: DOC is Hudson's HuC6270 manual, OBSERVED an emulator run as a closed
+box. Nothing on this page was measured on a console.
+
+## What the manual says (DOC)
+
+- MWR, table (b) "Sprite Access Width Mode", assigns the eight dots of a character cycle in the
+  horizontal blanking. SM 0: SP0 SP1 SP2 SP3, twice. **Every dot belongs to a sprite word and none to
+  the CPU**, where table (a), for the display, gives the CPU four dots of the eight (VM 0). So a
+  pattern costs 4 dots at SM 0 and SM 1, 8 at SM 2, 16 at SM 3.
+- 2.4.1 (6): at most 2(e - 2) patterns are fetched at SM 0 and 1, e - 2 at SM 2, (e - 2) / 2 at SM 3, 16
+  at most, with e = HDE + HSW + HDS + 3 the blanking in characters. At those costs each is the
+  blanking less two characters.
+- It does not say that a CPU access waits for the fetch, or where in the blanking the fetch begins.
+  The wait is an inference from the table.
+
+## What the probe saw
+
+`scripts/sprite_fetch_probe.py` (its docstring has the method). 520 or 820 samples a run. "Let go" is
+the end of the wait, in dots after the display's end; it is good to a dot or two at 5 and 7 MHz and
+read up to 5 dots (10 master clocks) late at 10 MHz. From what the script prints: "let go", less the
+least wait, plus 15 clocks (the held access comes 5 CPU cycles after the word that is timed), less the
+display's end. The rule column is the proposal below.
+
+Mesen2 (OBSERVED):
+
+| Clock | HSR, HDR | SM | Patterns on the line | Let go | Rule |
+| --- | --- | --- | --- | --- | --- |
+| 5 | `$0202` `$041F` | 0 | 8 | 31.0 | 32 |
+| 5 | the same | 0 | 12 | 48.0 | 48 |
+| 5 | the same | 0 | 15 | 60.0 | 60 |
+| 5 | the same | 0 | 16; 20; 8, 12, 16 or 32 sprites 32 dots wide | 64.5 | 64 |
+| 5 | the same | 1 | 16 | 64.5 | 64 |
+| 5 | the same | 2 | 8 | 64.5 | 64 |
+| 5 | the same | 2 | 16 | 69.0 | 69.2 (cut) |
+| 5 | the same | 3 | 8; 16 | 69.0 | 69.2 (cut) |
+| 5 | `$0002` `$061F`; `$0502` `$011F`; `$0206` `$001F` | 0 | 16 | 64 to 64.5 | 64 |
+| 5 | `$0202` `$0221` | 0 | 16 | 53.0 | 53.2 (cut) |
+| 5 | `$0102` `$0123` | 0 | 16 | 37.5 | 37.2 (cut) |
+| 5 | `$0002` `$0124` | 0 | 16 | 29.5 | 29.2 (cut) |
+| 7 | `$0503` `$0627` | 0 | 12; 6 sprites 32 wide | 48 | 48 |
+| 7 | `$0503` `$0627`; `$0203` `$0927`; `$0302` `$052B` | 0 | 16 | 64 to 65 | 64 |
+| 7 | `$0202` `$022F` | 0 | 16 | 56 | 55 (cut) |
+| 10 | `$0B02` `$043F` | 0 | 8 | 34 | 32 |
+| 10 | the same | 0 | 16 | 69 | 64 |
+| 10 | the same | 2 | 16 | 129.5 | 128 |
+
+- The wait begins at the display's end, whatever HDE, HSW and HDS are: the first access held is 0 to 5
+  dots before it. The wait falls clock for clock as the access comes later.
+- One sprite, 4 dots, is less than the probe can tell from an ordinary access.
+- Sprites off the screen count (X beyond the display). With the sprite layer off there is no wait; with
+  the background off and sprites on it is the same.
+- The blanking before display line 0 has the wait. The one after the last display line has none.
+- **Held**: the next word's low byte, its high byte, a new MAWR, a read's data. Not held: a status
+  read, the chip's address register. The first word written in the wait is taken at once.
+- **The sprite table's transfer** at the vertical blanking never meets the fetch. It holds the CPU for
+  about 1,024 dots, let go at the same clock with no sprites and with 16.
+- **A VRAM-to-VRAM transfer still running at the display's start**: with no sprites the CPU is held from
+  the display's end to 69.0 dots, 16 dots before the next display; with 16 sprites it is let go at 64.5
+  as without a transfer. So on Mesen2 the transfer seems to go on in the horizontal blankings. This
+  board held no access there (250 samples). A separate question (C7), not part of the rule.
+- With or without sprites there is a second, short wait of up to 8 dots that ends some 4 dots after
+  (HDE + 1) characters. No document we have explains it; not proposed.
+
+Beetle PCE (OBSERVED): **no wait that goes with the sprites**, in any of these runs. An access in a few
+dots around the horizontal sync waits a long time (some 30 to 180 clocks), with no sprites as with 16:
+the "short window of each line" of U33. So the two detectors disagree, and only one speaks for the rule.
+
+## The proposed rule
+
+In the blanking before a display line, with the sprite layer on and no burst, the VRAM is not the
+CPU's from the end of the display width for `n * c` dots:
+
+- `n`: the patterns fetched for that line, as `fetch_sprites` counts them already (32 wide is two; 16
+  at most; cut by the manual's table);
+- `c`: 4 dots at SM 0 and 1, 8 at SM 2, 16 at SM 3;
+- never past 16 dots before the display width starts.
+
+An access that finds the VRAM taken is left pending, as in the display today (`Vdc.slot_time`). While
+one is pending the CPU is held at **either byte of VWR**, at MAWR and at a VRR read. The core lets VWR's
+low byte and MAWR pass now; this second half matters as much as the first (Barbarian, below).
+
+| Part | Rests on |
+| --- | --- |
+| 4, 8, 16 dots a pattern, no CPU slot in them | DOC, and OBSERVED on Mesen2 |
+| the cut at two characters | DOC (e - 2), and OBSERVED on Mesen2 |
+| it begins at the display's end | OBSERVED on Mesen2 only |
+| the CPU is held, and at which accesses | OBSERVED on Mesen2; an inference from the DOC tables |
+| Beetle PCE | against: it has no such wait |
+
+**Not known.** Whether a word that lands after the fetch and before our line step (where
+`fetch_sprites` runs now) still shows in that line: the fetch would have to move to the window for the
+rule to be whole. HYPOTHESIS until a card tests it. Fewer than 32 characters of display (the search
+limit) and VM other than 0 were not separated from other effects.
+
+## What it should do, said beforehand
+
+1. **Barbarian (Atari ST), frame 600.** Its lines have 12 patterns (six sprites, 32 wide) at 7 MHz: 48
+   dots, from clock 1341 to clock 120 of the next line. Mesen2's log agrees: the *low* byte is written
+   at 66 to 111 and let go at about 126, and the high byte follows 45 clocks later, at 171. The rule
+   should draw Mesen2's frame, every pixel, with no number fitted to it.
+   The earlier trial took 171 for the end of the fetch, which made it 60 to 64 dots long: wrong.
+2. It should not explain Beetle PCE's picture of that frame. The trial that drew it (48 dots up to
+   clock 171) agreed by chance.
+3. Every card that writes VRAM in the blanking beside sprites runs a little later. Pictures that match
+   Mesen2 today should still match; one that stops matching counts against the rule.
