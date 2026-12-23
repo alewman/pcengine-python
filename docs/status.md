@@ -1,28 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Status
 
-Every rung, its command, its count, and the commit and date it was measured (charter
-methodology, "Documents"). Tier: `x-python`, the reference PC Engine / TurboGrafx-16 board,
-on huc6280-python. The numbers are taken from the records as they stand
-([restart.md](restart.md) for everything run after the clean rewrite of 2026-11-19, the
-milestone records for the rest); this file re-measures nothing except the quick suite (the
-"today" row).
+Every check with its command, its count, and the commit and date it was measured. This is the
+Python version of the PC Engine / TurboGrafx-16 board, the specification its Rust versions are
+transcribed from. Brought up to date on 2026-12-22 at `67d6204`: the rows marked 2026-12-22 were
+run that day; every other number is quoted from the record named beside it and was not rerun.
+
+**What the judges are.** Mesen2, Beetle PCE, Mednafen and MAME are other emulators, run as closed
+boxes: they can show a disagreement, not which side is right (the family's tag is OBSERVED). The
+only check with hardware behind it is Covell's photographed CPU timing test (TEST ROM). Nothing
+here ran on a real console.
 
 **The commits.** The history before `b8f9e05` was removed on 2026-11-21 (see restart.md and
-provenance.md), so the commits the records name (`5827480`, `03ac699`) are on no branch now.
-`b8f9e05` committed the tree of the clean rewrite as one commit, and `git diff b8f9e05 HEAD -- src`
-is empty: every row below "the clean rewrite" describes the code main has today. The referees
-(Mesen2, Beetle PCE, Mednafen, MAME) are emulators run as closed boxes, tier 5 detectors; the only
-hardware judge is Covell's photographed CPU timing test. Nothing here ran on a real console.
+provenance.md), so the commits the records name (`5827480`, `03ac699`) are on no branch.
+`b8f9e05` committed the tree of the clean rewrite as one commit. Since then `src/` has changed
+in three ways, each with its own row below: socket 5's `next_due` (`7b17f76`, an addition that
+changes nothing unless a device uses it), the video chip's move to huc6270-python (`2ce9079`) and
+the sound generator's move to huc6280-psg-python (`9914ccb`). (Corrected 2026-12-22: this file
+said `git diff b8f9e05 HEAD -- src` is empty; that was true until `7b17f76`, and at `67d6204` the
+diff is 23 files, nearly all of it the two moves.) The rows from 2026-11-19 therefore describe
+the behaviour main has, by way of the two "behaviour unchanged" rows, not by an empty diff.
 
-## Rungs
+## Checks
 
-| Rung | Command | Count | Commit, date |
+| Check | Command | Count | Commit, date |
 | --- | --- | --- | --- |
-| Quick suite, today | `pytest -q` (no `EMU_TOOLS_GPL` needed since `1703b95`) | 258 passed, 2 deselected with Covell's test fetched (257 passed, 1 skipped without it); CPython 3.14.4, the repository's `.venv` (core installed at `6ce348e`, the tree main pins as `03d1247`); PyPy 7.3 (3.11): 257 passed, 2 skipped (numpy absent, Covell absent) | `7b17f76` (socket 5's `next_due`), 2026-12-04 |
+| Unit tests | `python -m pytest -q` in a clean virtual environment made from this commit (cores from their GitHub pins) | 220 passed, 1 skipped, 2 deselected before the fetch; 221 passed, 2 deselected with Covell's test fetched (`fetch_references.py --no-repos`); CPython 3.14.4. PyPy not rerun: 220 passed, 2 skipped at the PSG-move commit, 2026-12-08 (row below) | `67d6204`, 2026-12-22 |
+| Covell's CPU timing test, the slow test | `python -m pytest -q -m slow tests/test_covell.py` | 1 passed in 47 s, CPython 3.14.4 (the marks are vertical in every group) | `67d6204`, 2026-12-22 |
+| The README's example | extracted from the README and run on Covell's test card | runs, asserts hold, writes a 341 x 242 picture; 61 frames in 24 s (0.04 of real time, CPython 3.14.4, a shared Linux machine) | `67d6204`, 2026-12-22 |
+| Unit tests as they stood on 2026-12-04, before the two chips moved out (the counts fell as their tests moved with them: rows below) | `pytest -q` (no `EMU_TOOLS_GPL` needed since `1703b95`) | 258 passed, 2 deselected with Covell's test fetched (257 passed, 1 skipped without it); CPython 3.14.4, the repository's `.venv` (core installed at `6ce348e`, the tree main pins as `03d1247`); PyPy 7.3 (3.11): 257 passed, 2 skipped (numpy absent, Covell absent) | `7b17f76` (socket 5's `next_due`), 2026-12-04 |
 | M1. Covell's CPU timing test against its photographs (TEST ROM, the only hardware judge) | `python -I scripts/covell_calibrate.py`; `pytest tests/test_covell.py` | a documented provisional: splits vertical in every group; residuals within 0.2 to 5.8 dots at the default `vblank_dots=-16` (best fit -18: worst 3.0 RAM, 2.6 ROM), not within the one cycle the exit asked for | the clean rewrite (`5827480`), 2026-11-19 |
 | M2/M3. Picture gate, 18 titles at frames 300 and 600 against Mesen2 and Beetle PCE (OBSERVED, emulator tier) | `scripts/m5_sweep.py --names` | 18 of 18 identical to both referees at both frames (After Burner II's known Mesen2-only difference at 600 unchanged) | the clean rewrite, 2026-11-19 (`tests/detectors/m5-sweep-smoke-clean-2026-11-19.txt`) |
-| M4. PSG against MAME's and Mednafen's chips, five games (emulator tier) | `pytest tests/test_psg_referees.py` (referees from `$EMU_TOOLS_GPL`) | step for step with each referee's own switches | not re-measured since 2026-11-12 (m4-record.md) |
+| M4. PSG against MAME's and Mednafen's chips, five games (emulator tier) | `pytest tests/test_psg_referees.py` (referees from `$EMU_TOOLS_GPL`) | step for step with each referee's own switches | 2026-11-12 (m4-record.md); run again before and after the PSG's move on 2026-12-08 and passed both times (the PSG row below; corrected 2026-12-22, this cell said "not re-measured since 2026-11-12") |
 | M5. Library sweep, 179 HuCards at frames 300 and 600 against Mesen2 | `scripts/m5_sweep.py LIB SCRATCH OUT.jsonl --cards 6 --jobs 1 --refs-cache DIR` | 168 identical, 11 different (169 identical to Beetle at both frames); two regressions against the withdrawn code's 170, open: Barbarian (Atari ST) at 600, Pac-Land (USA) | the clean rewrite (`5827480`), 2026-11-19 (`tests/detectors/m5-sweep-full-clean-2026-11-19.txt`); `03ac699`'s crop changes no line on any of the 179 cards (checked, sweep not rerun) |
 | M5. Lockstep with Mednafen 1.32.1, 2,000,000 instructions per game, `--check-reads` | `scripts/lockstep.py` | first difference after 187 (After Burner II, the SAT hold) to 144,983 (R-Type I) instructions; six games, each stop named in restart.md | the clean rewrite, 2026-11-19 |
 | Timer window C25, Battle Royale against Mesen2 and Beetle | restart.md, "The timer window" | every window from 1 to 60 master clocks gives the same picture; 0 gives the stuck poll; 3 kept (HYPOTHESIS from the manual) | the clean rewrite, 2026-11-19 |
@@ -31,3 +40,94 @@ hardware judge is Covell's photographed CPU timing test. Nothing here ran on a r
 | The HuC6270 moved to its own core (huc6270-python `bd8ac38`, 2026-12-07): behaviour unchanged | `pytest -q` before (`96f132e`) and after; the reference traces of pcengine-rust's lockstep regenerated from this commit and compared byte for byte with `4fd534c`'s | quick suite 258 passed before, 241 + 18 moved to the core (its `tests/test_port.py`) + 1 new (an old state still loads) after, CPython 3.14.4; PyPy 7.3.23: 257 before, 240 + 18 + 1 after; supergrafx-python 44 and pcenginecd-python 106 (+1 chd-python not installed) / PyPy 107, the same on both bases; pcengine-rust's lockstep traces of all 277 cases made again from `2ce9079`: byte-identical to `4fd534c`'s (pcengine-rust docs/status.md, 2026-12-07) | `2ce9079`, 2026-12-07 |
 | The PSG moved to its own core (huc6280-psg-python `9e75523`, 2026-12-08): behaviour unchanged | `pytest -q` before (`b1e02a0`) and after; `EMU_TOOLS_GPL=... pytest -q -m slow tests/test_psg_referees.py` before and after; the moved `chip.py` compared with the old one as Python syntax trees, docstrings aside | quick suite 241 passed before, 221 after (21 moved to the core's `tests/test_psg.py`, the boundary case for `psg/` gone, a boundary test for the core and an old-state test new), CPython 3.14; PyPy: 240 before, 220 after (2 skipped, numpy and Covell, as before); **the referee comparison against MAME's and Mednafen's chips: passed before and after**; the syntax trees identical; supergrafx-python 44 and pcenginecd-python 106 (+1 chd-python not installed) / PyPy 107, the same on this tree and on `b1e02a0`'s | the PSG-move commit, 2026-12-08 |
 | Downstream: supergrafx-python, pcenginecd-python, pcengine-rust | their own docs/status.md | | |
+
+The last run of the whole HuCard collection is the "M5. Library sweep" row: 168 of 179 identical
+to Mesen2 at frames 300 and 600, 2026-11-19. It has not been rerun since.
+
+## Not rerun, and why that is safe (or not)
+
+- **The picture check, the collection run, the Mednafen comparison, Covell's fit and the timer
+  window** are from 2026-11-19. The code they ran differs from main only by the three changes
+  named under "The commits"; the two moves were each checked for unchanged behaviour (their rows:
+  unit tests before and after, the sound comparison before and after, and for the video chip all
+  277 of pcengine-rust's reference traces byte-identical). That is evidence of no change, not a
+  rerun.
+- **Save states on the 18 titles** were last run on 2026-11-12, before the rewrite of 2026-11-19.
+  Not safe to assume: owed below. (`tests/test_state.py` runs in the unit tests, on a synthetic
+  card and on Covell's.)
+- **No faults have been put into this repository on purpose** to show its checks can fail. Its
+  Rust transcription does that for the transcription (pcengine-rust, docs/seeded-faults.md); that
+  says nothing about these checks.
+
+## Upstream and downstream
+
+| What | Commit | Read from |
+| --- | --- | --- |
+| huc6280-python, the CPU | `03d1247` | `pyproject.toml` |
+| huc6270-python, the video chip (HuC6270) | `a7170c4` | `pyproject.toml` |
+| huc6280-psg-python, the sound generator | `9e75523` | `pyproject.toml` |
+| supergrafx-python depends on this board at | `b1e02a0` | its `pyproject.toml` |
+| pcenginecd-python depends on this board at | `b1e02a0` | its `pyproject.toml` |
+| pcengine-rust follows this board at | `4fd534c` | its `scripts/fetch_pcenginepython.sh` |
+
+**Waiting to travel.** pcengine-rust follows `4fd534c`. Since then: `2ce9079` (the video chip's
+move; pcengine-rust made the same move at its `2dc5e94` and checked this commit's traces, but has
+not repinned), `b1e02a0` (huc6270-python `a7170c4`, the `vram_words` option, default unchanged)
+and `9914ccb` (the sound generator's move, not yet made in the Rust versions). The add-ons pin
+`b1e02a0`, one behaviour-neutral step behind `9914ccb`.
+
+**Not pushed.** Local main is one commit ahead of GitHub: `67d6204` (fetch_references: fetched
+files readable by all), a one-line change to a script.
+
+## Branches
+
+`main`; `docs-2026-12-22` (this documentation pass, local). `author-respect` and `next-due` are
+local branches whose work is on main (`62d878c`, `7b17f76`).
+
+## Owed
+
+- The two pictures that got worse in the rewrite (Pac-Land (USA); Barbarian (Atari ST) at frame
+  600) and the earlier stops of the Mednafen comparison: open, [restart.md](restart.md), "What
+  stays open, and what would settle it".
+- Save states on the 18 titles, rerun on the code as it is.
+- No release tag exists: the `v0.2.0` tag went with the history reset of 2026-11-21, and
+  CHANGELOG.md and `pyproject.toml` still say 0.2.0. A tag is the owner's call.
+- `pyproject.toml`'s comments say the two new cores are installed "from a sibling clone until
+  its GitHub repository exists"; both are public and the pins install from GitHub (checked
+  2026-12-22). A comment to fix in a code pass.
+
+## Milestones as closed
+
+> Moved whole from the README on 2026-12-22 (its text of 2026-12-08). It is history: where a
+> number differs from the table above, the table is right. Two differ: M1's "0.6 to 6.6 dots" is
+> the fit before the rewrite (0.2 to 5.8 at the default since, restart.md), and "250 tests" is
+> 221 since two chips took their tests with them.
+
+Public at https://github.com/alewman/pcengine-python since 2026-11-05 (published by Claude Sonnet 5.5
+for alewman; no ROMs, System Card or other BIOS are included, bring your own).
+
+A readable, pure-Python emulator of the **PC Engine / TurboGrafx-16**, built as a board on the
+family's CPU core, [huc6280-python](https://github.com/alewman/huc6280-python) (pinned by commit,
+nothing copied). The core owns the CPU; this repository owns everything around it: the 21-bit
+physical decode and the hardware page, the master clock and the VDC/VCE wait states, the timer,
+interrupt controller and I/O port, the **HuC6270 VDC**, the **HuC6260 VCE**, the six-channel
+wavetable **PSG**, the HuCard slot and its mappers, the pads, save states, and **documented
+sockets** for add-on boards.
+
+**Status (2026-11-12, release 0.2.0): built; milestones M1 to M5 are closed.** It is a reference
+board: correct first, slower than real time (see [docs/start-here.md](start-here.md)
+"Performance"). Every rung with its command, count, commit and date is in
+[docs/status.md](status.md). Every fact in [`docs/`](README.md) has its source and tier; nothing here was
+run on a real console.
+
+| Milestone | Result | Record |
+| --- | --- | --- |
+| M1 clocks, timer, interrupts, raster | closed as a **documented provisional**: Covell's CPU timing test (the only hardware-photographed judge) is drawn with its splits within 0.6 to 6.6 dots of the photographs, not within the one cycle the exit asked for | [m1-record](m1-record.md) |
+| M2 background, M3 sprites | 18 titles (27 pictures) pixel-identical to Mesen2 and Beetle PCE at the 9-bit palette value | [m2](m2-record.md), [m3](m3-record.md) |
+| M4 PSG | reproduces MAME's and Mednafen's chips step for step, each with its own switches, on five games (emulator tier only) | [m4-record](m4-record.md) |
+| M5 mappers, library sweep, lockstep | all 179 library HuCards at frames 300 and 600, after the clean rewrite of 2026-11-19: **168 identical** to Mesen2, 11 different (before the rewrite 170 and 9; the two regressions, Barbarian (Atari ST) and Pac-Land, are open); lockstep with Mednafen, 2 million instructions a game, stops between 187 and 144,983 instructions, for named reasons (before the rewrite R-Type held for 20 million) | [restart](restart.md), [m5-record](m5-record.md), [m5-lockstep-record](m5-lockstep-record.md) |
+| Save states | a saved and loaded run continues bus cycle for bus cycle on 18 of 18 titles | [start-here](start-here.md) "Save states" |
+
+250 tests on CPython and PyPy; CI runs them on PyPy 3.11.
+
+Downstream: supergrafx-python, pcenginecd-python and pcengine-rust keep their own docs/status.md.
