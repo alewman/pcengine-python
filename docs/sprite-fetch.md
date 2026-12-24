@@ -129,14 +129,16 @@ limit) and VM other than 0 were not separated from other effects.
 2. **Met.** One pixel still differs from Beetle PCE's picture, on row 179.
 3. **Not met to the letter: one frame of After Burner II stopped matching, and two began to.** The
    comparison (24 cards fixed beforehand, frames 1 to 600, no input, with the rule and without) was
-   stopped there, after 12 cards, as had been agreed.
+   stopped there, after 12 cards, as had been agreed, and finished once that frame was explained.
 
-| Card (12 of 24) | Frames changed | Judged against Mesen2 (OBSERVED) |
+| Card | Frames changed | Judged against Mesen2 (OBSERVED) |
 | --- | --- | --- |
-| Barbarian, ZX Spectrum; Blazing Lazers; Super Star Soldier; Aero Blasters; Soldier Blade Special; Final Soldier Special; R-Type; Parodius Da! | 0 | the same picture in all 600 |
-| Barbarian, Atari ST | 6 (392 to 600) | 600: 10 pixels off without the rule, 0 with it. The other 5 not judged |
-| Barbarian, Amiga 500 | 11 (215 to 587) | not judged; 300 and 600 are unchanged and equal |
-| Barbarian, Commodore 64 | 4 (260 to 512) | not judged; 300 and 600 are unchanged and equal |
+| Barbarian, ZX Spectrum; Blazing Lazers; Super Star Soldier; Aero Blasters; Soldier Blade Special; Final Soldier Special; R-Type; Parodius Da!; Space Harrier; Parasol Stars; Bonk's Revenge; Splatterhouse; Order of the Griffon; Night Creatures; Pac-Land | 0 | the same picture in all 600 |
+| Ninja Spirit; Bonk's Adventure; Bomberman '94; Gradius (PC Engine Mini) | 0 | not one wait with the rule, so the same run (the run without it was not made) |
+| Air Zonk | 103 (108 to 590) | the program runs one frame later. Frames 100 to 600 all equal Mesen2's: its two later without the rule, its one later with it |
+| Barbarian, Atari ST | 6 (392 to 600) | with the rule 392, 468, 470, 502 and 600 are equal, and were 2 to 10 pixels off; 486 was equal and is **2 pixels off** |
+| Barbarian, Amiga 500 | 11 (215 to 587) | with the rule 7 are equal and were not; 255, 327 and 587 are nearer (7, 4 and 6 pixels off, now 3, 2 and 2); 215 is farther (3, now **14**) |
+| Barbarian, Commodore 64 | 4 (260 to 512) | with the rule 260, 468 and 512 are equal, and were 4, 14 and 10 pixels off; 449 has 16 off, and had 18 |
 | After Burner II | 3 (103, 119, 295) | pixels off without and with: 103, 42 and **442**; 119, 442 and 42; 295, 677 and 29 |
 
 **After Burner II is a near miss in time, not a wrong wait.** Its status bar's scroll is written on one
@@ -163,11 +165,56 @@ allows interrupts again. Clocks on line 228, on our board without the rule (MEAS
 - No block transfer, VDC wait or other interrupt is in it; the I flag is set by the two entries only.
 - **Mesen2 has the same race (OBSERVED).** In 592 of 596 frames its scroll write came within 15 clocks
   of the earliest. In the other four it came 24 to 90 clocks after all of those, and in just those
-  four the timer interrupt had been entered 108 clocks before the raster's. In the two latest its own picture breaks: 170 has, on rows 223 to 231, the same
-  number of pixels wrong row by row as our frame 119; 282 has row 215 alone, which our 295 has too.
-  Its frames 169 and 171 equal ours on all those rows.
+  four the timer interrupt had been entered 108 clocks before the raster's. In the two latest its own
+  picture breaks: 170 has, on rows 223 to 231, the same number of pixels wrong row by row as our
+  frame 119; 282 has row 215 alone, which our 295 has too. Its frames 169 and 171 equal ours on all
+  those rows.
 - The two run the timer at the same rate: the distance between timer and raster differs by 1,881 to
   1,923 clocks in all six frames compared, 117 to 119 and 293 to 295 (ours; Mesen2's three later). So it
   is the start of the timer against the picture that differs, and which frames are unlucky with it.
 - Not looked into: where that constant comes from. Any small difference in the time from power-on to
   the game's starting its timer would make one.
+
+**Barbarian (Atari ST), frame 486: a late write again, by its timer.** The game rewrites a sprite's
+patterns while the beam draws it, one word every 120 clocks. The two pixels are one word, `$7099`,
+which must land before our line step (clock 237 of line 170). Mesen2's write clocks, turned into ours
+with the 143 clocks between the two scales that After Burner II's scroll write gives (good to some
+6 clocks), beside ours (MEASURED; OBSERVED for Mesen2's):
+
+| Word | Mesen2 | With the rule | Without |
+| --- | --- | --- | --- |
+| `$7078` | line 167, 14 | 167, 9 | 166, 1095 |
+| `$7079`, after the wait | 167, 170 | 167, 165 | 166, 1215 (no wait) |
+| `$707F` | 167, 890 | 167, 1059: our timer interrupt, 174 clocks | 167, 570 |
+| `$7086` | 168, 584: its timer interrupt, 174 clocks | 168, 546 | 168, 231 |
+| `$7099` | 170, 170 (in time) | 170, 294 (**late by 57**) | 169, 1146 (in time) |
+
+From `$7070` to `$707E` the rule keeps every word 5 clocks from Mesen2's, the wait at `$7079`
+included; without it the same words come 284 clocks and more too early. Then the timer interrupt, which
+comes every 3,072 clocks here, falls some 900 clocks earlier than Mesen2's, and which side of a line a
+word lands on is chance. Without the rule this frame was right by such a chance: its words were 389
+clocks off.
+
+**Barbarian (Amiga 500), frame 215: an early change, not a late one.** Something the game changes in the
+middle of row 33 shows 3 pixels off without the rule and 14 with it. In that frame our writes come 11
+clocks before Mesen2's without the rule and 44 before with it: 3.7 and 14.7 dots at 7 MHz. The 33 clocks
+between the two were there before the frame's first write in the log, and no wait of the rule is among
+the writes compared. That it is the same sort of chance as above is an inference; where the 33 clocks
+come from was not found. What was measured instead is the whole run:
+
+**The better judge: how far our writes are from Mesen2's, over 600 frames.** Every write of one word the
+game keeps rewriting (`$7F00`), the n-th here with the n-th there, clocks modulo a frame, the scales
+143 apart as above:
+
+| Card | Writes | Mean distance, without and with the rule | More than 1,000 clocks off |
+| --- | --- | --- | --- |
+| Barbarian, Amiga 500 | 2,475 | 217 and **76** | 186 and **2** |
+| Barbarian, Atari ST | 2,213 | 299 and **66** | 352 and **1** |
+
+Single writes go both ways: with the rule 1,344 are nearer and 749 farther (Amiga 500), 1,124 and 650
+(Atari ST), the rest within 6 clocks of each other. `$7F10` gives the same picture.
+
+**All in all** (OBSERVED against Mesen2; Beetle PCE has no such wait, and no console has judged it): of the
+21 changed frames of the three Barbarian cards 19 are nearer to Mesen2, 15 of them now equal, and 2 are
+farther; After Burner II has 2 nearer and 1 farther; Air Zonk is one frame nearer throughout; 19 cards
+do not change. It shows that the rule does what Mesen2 does, not that the console does it.
