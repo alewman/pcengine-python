@@ -25,11 +25,16 @@ the behaviour main has, by way of the two "behaviour unchanged" rows, not by an 
 
 **2026-12-23: the raster compare and the scroll moved within the line** (huc6270-python `ee7c482`,
 [raster-line.md](raster-line.md)), **then the vertical blanking flag** (`adadbe0`). They are the first
-changes of behaviour since the rewrite of 2026-11-19. The first ten rows are on code with them; every
-row below those is from before.
+changes of behaviour since the rewrite of 2026-11-19. **Then the CPU's wait while sprites are fetched**
+(`49ea495`, [sprite-fetch.md](sprite-fetch.md)), the first four rows. The ten rows after them are on code
+with the first two changes and without the wait; every row below those is from before all three.
 
 | Check | Command | Count | Commit, date |
 | --- | --- | --- | --- |
+| Unit tests, with the CPU's wait while sprites are fetched (huc6270-python `49ea495`) | `pytest -q`, Covell's test present | 225 passed, 2 deselected (CPython 3.14.4); 224 passed, 2 skipped, 1 deselected (PyPy 7.3.20). Worktrees side by side, not GitHub pins | this commit's tree, 2026-12-23 |
+| Covell's CPU timing test (TEST ROM), the same | `pytest -q -m slow tests/test_covell.py`; `scripts/covell_calibrate.py`, both modes, with the rule and without | 1 passed; all 14 residuals the same with and without the rule | the same |
+| Pictures of 24 cards, frames 1 to 600, no input, the same | a scratch script: every frame, the clock of its end and the count of waits, against the run that [sprite-fetch.md](sprite-fetch.md) describes (the rule at huc6270-python `1d10266`, this board before the join) | 24 of 24 the same: neither the join nor the review's change to the rule moves any of them | the same |
+| Save states of the 18 titles, the same | `scripts/state_roundtrip.py`, as in the row further down | not complete when this was written; no saved field changed | |
 | Unit tests, with the blanking flag's new place and save states version 2 (huc6270-python `adadbe0`, huc6280-python `1fcc0ed`) | `pytest -q`, Covell's test present | 224 passed, 2 deselected (CPython 3.14.4); 223 passed, 2 skipped, 1 deselected (PyPy 7.3.20: numpy absent). Worktrees side by side, not GitHub pins: the pins are not pushed | `ee88b40`, 2026-12-23 |
 | supergrafx-python (`745c968`, unchanged) on this board and the two new cores | its `pytest -q`; its five library cards, no input, frames 300 and 600, by the judge of `scripts/m5_sweep.py`; its `scripts/sgx_state.py` on the same five | 44 passed on CPython and PyPy; 10 of 10 pictures as in the sweep of 2026-12-22 (Granzort's row 0 differs from Mesen2 only, as before); 5 of 5 save states equal | `f01fd95`, 2026-12-23 (the PyPy suite again on `ee88b40`) |
 | pcenginecd-python (`19a604e`, unchanged) on the same | its `pytest -q`, `pytest -q -m slow`, and `scripts/cd_boot.py`, 1,000 frames with RUN at 450, against its present pins: Insanity, and Ryuuko no Ken with the Arcade Card | PyPy 107 passed; CPython 106 and one failure, chd-python not installed there, as before; slow 3 passed; 12 of 12 pictures the same, the same drive commands 54 to 81 clocks later | `f01fd95`, 2026-12-23 (the PyPy suite again on `ee88b40`) |
@@ -84,7 +89,7 @@ frames on the Rust versions, and compared the 300 new ones with both detectors a
 | What | Commit | Read from |
 | --- | --- | --- |
 | huc6280-python, the CPU | `1fcc0ed` (2026-12-23; `03d1247` before) | `pyproject.toml` |
-| huc6270-python, the video chip (HuC6270) | `adadbe0` (2026-12-23; `ee7c482` for a few hours, `a7170c4` before) | `pyproject.toml` |
+| huc6270-python, the video chip (HuC6270) | `49ea495` (2026-12-23, its branch `sprite-fetch-2026-12-23`; `ee7c482`, then `adadbe0`, earlier that day; `a7170c4` before) | `pyproject.toml` |
 | huc6280-psg-python, the sound generator | `9e75523` | `pyproject.toml` |
 | supergrafx-python depends on this board at | `b1e02a0` | its `pyproject.toml` |
 | pcenginecd-python depends on this board at | `b1e02a0` | its `pyproject.toml` |
@@ -106,10 +111,12 @@ local branches whose work is on main (`62d878c`, `7b17f76`).
 
 ## Owed
 
-- The rewrite's remaining regression, Barbarian (Atari ST) at frame 600: the cause is known since
-  2026-12-23 and not fixed. The board has no wait for a VRAM write that comes while the video chip
-  fetches sprites ([compatibility.md](compatibility.md)). The wait is measured and a rule proposed on
-  branch `sprite-fetch-2026-12-23`; next is the rule in huc6270-python, once it may change.
+- The rewrite's remaining regression, Barbarian (Atari ST) at frame 600, is gone on branch
+  `pce-joined-2026-12-23`: the CPU now waits while the video chip fetches sprites
+  ([sprite-fetch.md](sprite-fetch.md)). Owed for it: a run of the whole library, which waits for the
+  Rust versions, and those.
+- A CPU that waits for a VRAM-to-VRAM transfer is held through a whole display here, and on neither
+  emulator ([vram-dma.md](vram-dma.md)). No code yet.
 - The blanking rule and save states version 2 are in no Rust version yet; the raster rule is, on
   unmerged branches ([raster-line.md](raster-line.md), "What the Rust versions must carry").
 - **supergrafx-python's and pcenginecd-python's pins** of this board and its cores: to be moved

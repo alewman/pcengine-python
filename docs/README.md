@@ -17,7 +17,7 @@ history, kept as written: where they differ from status.md and restart.md, those
 | [memory-map.md](memory-map.md) | The HuC6280's MMU and the 21-bit map, the hardware page, the I/O buffer, the I/O port and pads, interrupts, the timer, clocks; **who owns what** between core and board |
 | [sockets.md](sockets.md) | What the Sega socket list teaches; the 12 sockets; CD and SuperGrafx as add-on or mode; what each add-on needs |
 | [vdc.md](vdc.md) | The HuC6270: registers, VRAM, BAT, sprites, DMA, burst mode, the display and the memory schedule, what is unknown |
-| [sprite-fetch.md](sprite-fetch.md) | How long a CPU access to VRAM waits while the next line's sprites are fetched: the manual, a probe card on two detectors, a proposed rule (in no code yet) |
+| [sprite-fetch.md](sprite-fetch.md) | How long a CPU access to VRAM waits while the next line's sprites are fetched: the manual, a probe card on two detectors, the rule in the video chip's core, what 24 games do with it |
 | [vram-dma.md](vram-dma.md) | When a VRAM-to-VRAM transfer runs and how long the CPU waits behind it: the documents, a probe card on two detectors, where this board differs (a study, no code) |
 | [raster-line.md](raster-line.md) | Where in the line the raster compare, the scroll and the vertical blanking flag come: measured on two detectors with a probe card, the rule, what games do with it, what the Rust versions must carry |
 | [vce.md](vce.md) | The HuC6260: palette, dot clocks, 262/263 lines, palette conflicts, output colours |

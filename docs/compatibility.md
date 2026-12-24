@@ -78,8 +78,8 @@ equal, pixel for pixel, those of the board as it was then, in its Rust transcrip
 them all 12 that differed from a detector then: 24 of 24 equal.
 
 Of the two regressions that sweep left open, Pac-Land (USA) was still open in this one and is fixed
-since; Barbarian (Atari ST) is open, its cause known. The old sweep did not go past frame 600, so
-nothing later can be compared.
+since; so is Barbarian (Atari ST), later the same day (below). The old sweep did not go past frame 600,
+so nothing later can be compared.
 
 ## Causes, by number of images
 
@@ -113,7 +113,7 @@ Bomberman '94 and After Burner II stay as they were. The cards are listed in
 
 | Group | Images | Signature | Next step |
 | --- | ---: | --- | --- |
-| ten-pixels | 1 | Barbarian (Atari ST): ten pixels from row 152 at 600. Cause found 2026-12-23, not fixed: a VRAM write does not wait here while the video chip fetches sprites (below) | the wait is measured and a rule proposed (below); then the core |
+| ten-pixels | 1 | Barbarian (Atari ST): ten pixels from row 152 at 600. Cause found 2026-12-23: a VRAM write did not wait here while the video chip fetches sprites (below). Mended by huc6270-python `49ea495` | the library again, on the Rust versions |
 
 **Barbarian (Atari ST).** While the picture of frame 600 is drawn, the game rewrites the patterns
 of the sprites on the screen, 1,024 words from VRAM `$7000`, from line 152 to the end of the frame.
@@ -135,13 +135,13 @@ PCE's, every pixel. (The two detectors differ from each other by one pixel here.
 emulators.
 
 **The lengths in trial 2 are not the chip's** (corrected 2026-12-23, after a probe card measured the
-wait: branch `sprite-fetch-2026-12-23`, `docs/sprite-fetch.md`). Clock 171 is where the high byte
+wait: [sprite-fetch.md](sprite-fetch.md)). Clock 171 is where the high byte
 lands, not where the VRAM is let go. On Mesen2 the wait is 4 dots a pattern from the display's end, so
 48 dots here, to clock 120, and the low byte waits too; that agrees with the manual's table for the
 sprite access width. Beetle PCE has no wait that goes with the sprites, so its agreement with "48
-dots" up to clock 171 was chance. The rule is proposed on that branch and in no code; every card that
-writes VRAM in the blanking beside sprites would run a little later with it, so it needs the whole
-comparison again.
+dots" up to clock 171 was chance. The rule is in the pinned video chip since huc6270-python `49ea495`,
+and with it frame 600 is Mesen2's, every pixel. Every card that writes VRAM in the blanking beside
+sprites runs a little later with it, so the whole comparison is owed again; 24 cards are done.
 
 ### By design: a bare console has no such hardware (11)
 

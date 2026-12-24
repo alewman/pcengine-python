@@ -1,13 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # The CPU's wait while sprites are fetched (2026-12-23)
 
-**Under trial** in huc6270-python, branch `sprite-fetch-2026-12-23` (`053bad1`); no board pins it. The
-rule and what it should do were written down before any game had run with it. (Two earlier
-trials on one game used other numbers and held other accesses: [compatibility.md](compatibility.md),
-Barbarian. What they were taken to show is corrected at the end of this page.) It would give the core
-(huc6270-python) a wait it lacks: between two display lines the video chip reads the sprite patterns
-of the next line, and the CPU gets no VRAM access until it has done so. This board lets the CPU in at
-once (the same card, 16 sprites on the line: no access held in 260).
+**In the pinned core** (huc6270-python `49ea495`) on branch `pce-joined-2026-12-23`, not yet run over the
+whole library. The rule and what it should do were written down before any game had run with it. (Two
+earlier trials on one game used other numbers and held other accesses:
+[compatibility.md](compatibility.md), Barbarian. What they were taken to show is corrected under "What
+it should do".) It gives the core a wait it lacked: between two display lines the video chip reads the
+sprite patterns of the next line, and the CPU gets no VRAM access until it has done so. Before, this
+board let the CPU in at once (the same card, 16 sprites on the line: no access held in 260).
 
 Evidence tags as everywhere here: DOC is Hudson's HuC6270 manual, OBSERVED an emulator run as a closed
 box. Nothing on this page was measured on a console.
@@ -60,13 +60,17 @@ Mesen2 (OBSERVED):
 - One sprite, 4 dots, is less than the probe can tell from an ordinary access.
 - Sprites off the screen count (X beyond the display). With the sprite layer off there is no wait; with
   the background off and sprites on it is the same.
-- The blanking before display line 0 has the wait. The one after the last display line has none.
+- The blanking before display line 0 has the wait. The one after the last display line has none: 12
+  accesses in the 278 clocks after it, 16 sprites on that line, waited 32 clocks at most.
 - **Held** while a word is pending: either byte of VWR, of MAWR and of MARR; and the data read after a
   new MARR. Not held: a status read, the chip's address register, another register (LENR's low byte),
   the low byte of a data read when only a write is pending. The first word written in the wait is
   taken at once.
 - **The sprite table's transfer** at the vertical blanking never meets the fetch. It holds the CPU for
   about 1,024 dots, let go at the same clock with no sprites and with 16.
+- The probe leaves out a sample whose wait ends out of sight, so the runs behind the last two points
+  were counted again: one sample every two frames, 75 of 76 kept (the last is cut by the run's end),
+  all 64 delays seen. No sample was lost there.
 - **A VRAM-to-VRAM transfer still running at the display's start**: with no sprites the CPU is held from
   the display's end to 69.0 dots, 16 dots before the next display; with 16 sprites it is let go at 64.5
   as without a transfer. No word of the transfer moves there, and this board, which was said here to

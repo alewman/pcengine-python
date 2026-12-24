@@ -20,6 +20,11 @@ Not on PyPI (the cores are pinned by git commit).
   setting of Covell's card, whose 14 residuals are unchanged; 16 dots later at HDS 2. OBSERVED on two
   detectors, the 24 FITTED. Interface: `Board(vblank_dots=)` is now `Board(vblank_lead=)`, dots
   before the display start, and so are the scripts' options.
+- **The CPU waits while sprites are fetched** (2026-12-23, behaviour; huc6270-python `49ea495`): from
+  the end of the display width the VRAM is taken for the next line's sprite patterns, and while a word
+  is pending a write to either byte of VWR, MAWR or MARR holds the CPU. Mends Barbarian (Atari ST) at
+  frame 600. The lengths are Hudson's (DOC), the wait OBSERVED on Mesen2; Beetle PCE has none:
+  [docs/sprite-fetch.md](docs/sprite-fetch.md). No saved field is new; an older state runs on with it.
 - **Save states: version 2** (2026-12-23). The cores' saved fields changed (the video chip's, and the
   CPU's `opcode`, huc6280-python `1fcc0ed`), and a version 1 state would have loaded without a word.
   It is refused with a message now. A test holds the saved names, so the next change cannot pass
