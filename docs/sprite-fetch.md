@@ -145,4 +145,29 @@ write comes later, and from 239 on it is too late for that line, which is then d
 scroll. In 594 frames it was that late in 119 and 295 without the rule and in 103 with it: exactly the
 three frames that changed (MEASURED on our board). The rule moves the whole program by a few hundred
 clocks, and so moves which frames are unlucky. So this card neither supports the rule nor speaks
-against it. Not known: why the write is late in those frames, and whether Mesen2 is ever late.
+against it.
+
+**Why the write is late, and that Mesen2 is late too** (studied the same day; no change was made).
+The game also runs a timer interrupt, about every 6,144 clocks (four and a half lines), and the CPU
+otherwise waits in a two-instruction loop. The timer's place moves by about 2,640 clocks a frame
+against the picture. When the timer interrupt is taken just before the raster interrupt rises, the
+raster handler has to wait for the timer handler's first eight instructions, up to the one after it
+allows interrupts again. Clocks on line 228, on our board without the rule (MEASURED):
+
+| Frame | Timer rises | Raster rises | First scroll byte, clocks after the raster rise |
+| --- | --- | --- | --- |
+| 118 (good) | long before, already served | 1298 | 219 |
+| 119 (late) | 1265 | 1298 | 294 |
+| 295 (late) | 1289 | 1298 | 312 |
+
+- No block transfer, VDC wait or other interrupt is in it; the I flag is set by the two entries only.
+- **Mesen2 has the same race (OBSERVED).** In 592 of 596 frames its scroll write came within 15 clocks
+  of the earliest. In the other four it came 24 to 90 clocks after all of those, and in just those
+  four the timer interrupt had been entered 108 clocks before the raster's. In the two latest its own picture breaks: 170 has, on rows 223 to 231, the same
+  number of pixels wrong row by row as our frame 119; 282 has row 215 alone, which our 295 has too.
+  Its frames 169 and 171 equal ours on all those rows.
+- The two run the timer at the same rate: the distance between timer and raster differs by 1,881 to
+  1,923 clocks in all six frames compared, 117 to 119 and 293 to 295 (ours; Mesen2's three later). So it
+  is the start of the timer against the picture that differs, and which frames are unlucky with it.
+- Not looked into: where that constant comes from. Any small difference in the time from power-on to
+  the game's starting its timer would make one.
