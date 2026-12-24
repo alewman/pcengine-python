@@ -69,8 +69,9 @@ Mesen2 (OBSERVED):
   about 1,024 dots, let go at the same clock with no sprites and with 16.
 - **A VRAM-to-VRAM transfer still running at the display's start**: with no sprites the CPU is held from
   the display's end to 69.0 dots, 16 dots before the next display; with 16 sprites it is let go at 64.5
-  as without a transfer. So on Mesen2 the transfer seems to go on in the horizontal blankings. This
-  board held no access there (250 samples). A separate question (C7), not part of the rule.
+  as without a transfer. No word of the transfer moves there, and this board, which was said here to
+  hold no access, in fact stops the CPU until the transfer ends: [vram-dma.md](vram-dma.md), a
+  separate study, not part of the rule.
 - With or without sprites there is a second, short wait of up to 8 dots that ends some 4 dots after
   (HDE + 1) characters. No document we have explains it; not proposed.
 
