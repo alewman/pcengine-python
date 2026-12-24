@@ -23,7 +23,9 @@ says which is right.
 `scripts/vram_dma_probe.py` (its docstring has the method): 20 to 105 starts a run. The controls: with no
 transfer, or with one that nothing waits for, the CPU came through on its counted cycles to 1.0 dot on
 both emulators. On our own board, whose rate is known to be 2 dots a word, the probe reads 2. DV is
-polled, so its time is read up to some 13 dots late; a held write is good to about 10 dots.
+polled, so its time is read up to some 13 dots late; a held write is good to about 10 dots. One start of the 94
+of the longest run (1,536 words, Mesen2) read as a negative time, twice alike: a misreading of the
+probe's that is not explained; it is left out.
 
 | | Mesen2 (OBSERVED) | Beetle PCE (OBSERVED) | This board |
 | --- | --- | --- | --- |
