@@ -127,4 +127,22 @@ limit) and VM other than 0 were not separated from other effects.
 1. **Met** (2026-12-23). Barbarian (Atari ST), frame 600, no input: every pixel of Mesen2's, from a
    save state at 596 and from power-on; without the rule 10 pixels differ.
 2. **Met.** One pixel still differs from Beetle PCE's picture, on row 179.
-3. Being compared: 24 cards, every frame from 1 to 600, with the rule and without.
+3. **Not met to the letter: one frame of After Burner II stopped matching, and two began to.** The
+   comparison (24 cards fixed beforehand, frames 1 to 600, no input, with the rule and without) was
+   stopped there, after 12 cards, as had been agreed.
+
+| Card (12 of 24) | Frames changed | Judged against Mesen2 (OBSERVED) |
+| --- | --- | --- |
+| Barbarian, ZX Spectrum; Blazing Lazers; Super Star Soldier; Aero Blasters; Soldier Blade Special; Final Soldier Special; R-Type; Parodius Da! | 0 | the same picture in all 600 |
+| Barbarian, Atari ST | 6 (392 to 600) | 600: 10 pixels off without the rule, 0 with it. The other 5 not judged |
+| Barbarian, Amiga 500 | 11 (215 to 587) | not judged; 300 and 600 are unchanged and equal |
+| Barbarian, Commodore 64 | 4 (260 to 512) | not judged; 300 and 600 are unchanged and equal |
+| After Burner II | 3 (103, 119, 295) | pixels off without and with: 103, 42 and **442**; 119, 442 and 42; 295, 677 and 29 |
+
+**After Burner II is a near miss in time, not a wrong wait.** Its status bar's scroll is written on one
+line of each frame, normally at clock 155 to 175 of that line (as the board's clock counts). Rarely the
+write comes later, and from 239 on it is too late for that line, which is then drawn with the old
+scroll. In 594 frames it was that late in 119 and 295 without the rule and in 103 with it: exactly the
+three frames that changed (MEASURED on our board). The rule moves the whole program by a few hundred
+clocks, and so moves which frames are unlucky. So this card neither supports the rule nor speaks
+against it. Not known: why the write is late in those frames, and whether Mesen2 is ever late.
