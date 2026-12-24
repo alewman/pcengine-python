@@ -31,10 +31,10 @@ with the first two changes and without the wait; every row below those is from b
 
 | Check | Command | Count | Commit, date |
 | --- | --- | --- | --- |
-| Unit tests, with the CPU's wait while sprites are fetched (huc6270-python `49ea495`) | `pytest -q`, Covell's test present | 225 passed, 2 deselected (CPython 3.14.4); 224 passed, 2 skipped, 1 deselected (PyPy 7.3.20). Worktrees side by side, not GitHub pins | this commit's tree, 2026-12-23 |
+| Unit tests, with the CPU's wait while sprites are fetched (huc6270-python `49ea495`) | `pytest -q`, Covell's test present | 225 passed, 2 deselected (CPython 3.14.4); 224 passed, 2 skipped, 1 deselected (PyPy 7.3.20). Worktrees side by side, not GitHub pins | `a7d14f9`, 2026-12-23 |
 | Covell's CPU timing test (TEST ROM), the same | `pytest -q -m slow tests/test_covell.py`; `scripts/covell_calibrate.py`, both modes, with the rule and without | 1 passed; all 14 residuals the same with and without the rule | the same |
 | Pictures of 24 cards, frames 1 to 600, no input, the same | a scratch script: every frame, the clock of its end and the count of waits, against the run that [sprite-fetch.md](sprite-fetch.md) describes (the rule at huc6270-python `1d10266`, this board before the join) | 24 of 24 the same: neither the join nor the review's change to the rule moves any of them | the same |
-| Save states of the 18 titles, the same | `scripts/state_roundtrip.py`, as in the row further down | not complete when this was written; no saved field changed | |
+| Save states of the 18 titles, the same (PyPy) | `scripts/state_roundtrip.py`, as in the row further down | 18 of 18 equal, on a fresh system and on one that had run | `a7d14f9`, 2026-12-23 |
 | Unit tests, with the blanking flag's new place and save states version 2 (huc6270-python `adadbe0`, huc6280-python `1fcc0ed`) | `pytest -q`, Covell's test present | 224 passed, 2 deselected (CPython 3.14.4); 223 passed, 2 skipped, 1 deselected (PyPy 7.3.20: numpy absent). Worktrees side by side, not GitHub pins: the pins are not pushed | `ee88b40`, 2026-12-23 |
 | supergrafx-python (`745c968`, unchanged) on this board and the two new cores | its `pytest -q`; its five library cards, no input, frames 300 and 600, by the judge of `scripts/m5_sweep.py`; its `scripts/sgx_state.py` on the same five | 44 passed on CPython and PyPy; 10 of 10 pictures as in the sweep of 2026-12-22 (Granzort's row 0 differs from Mesen2 only, as before); 5 of 5 save states equal | `f01fd95`, 2026-12-23 (the PyPy suite again on `ee88b40`) |
 | pcenginecd-python (`19a604e`, unchanged) on the same | its `pytest -q`, `pytest -q -m slow`, and `scripts/cd_boot.py`, 1,000 frames with RUN at 450, against its present pins: Insanity, and Ryuuko no Ken with the Arcade Card | PyPy 107 passed; CPython 106 and one failure, chd-python not installed there, as before; slow 3 passed; 12 of 12 pictures the same, the same drive commands 54 to 81 clocks later | `f01fd95`, 2026-12-23 (the PyPy suite again on `ee88b40`) |
@@ -99,15 +99,20 @@ frames on the Rust versions, and compared the 300 new ones with both detectors a
 move; pcengine-rust made the same move at its `2dc5e94` and checked this commit's traces, but has
 not repinned), `b1e02a0` (huc6270-python `a7170c4`, the `vram_words` option, default unchanged)
 and `9914ccb` (the sound generator's move, not yet made in the Rust versions). The add-ons pin
-`b1e02a0`, one behaviour-neutral step behind `9914ccb`.
+`b1e02a0`, one behaviour-neutral step behind `9914ccb`. (That is main's state. On unmerged branches,
+2026-12-23: pcengine-rust and -fast follow `9556c49`, branch `carry-pce-line`; the wait of `49ea495` is in
+no Rust version yet.)
 
-**Not pushed.** Local main is one commit ahead of GitHub: `67d6204` (fetch_references: fetched
-files readable by all), a one-line change to a script.
+**Not pushed** (2026-12-23). GitHub's main is `9914ccb`. Nothing after it is there: local main, the
+branches below, and the two pins this commit names, huc6270-python `49ea495` and huc6280-python
+`1fcc0ed`. Until those two are pushed, an install by the pins fails, and the cores come from sibling
+clones.
 
 ## Branches
 
-`main`; `docs-2026-12-22` (this documentation pass, local). `author-respect` and `next-due` are
-local branches whose work is on main (`62d878c`, `7b17f76`).
+`main`; `raster-2026-12-23`, `line-2026-12-23` and `sprite-fetch-2026-12-23`, all three contained in
+`pce-joined-2026-12-23`, which is the one to merge; `vram-dma-2026-12-23` (a study, not in it as a whole).
+`docs-2026-12-22`, `author-respect` and `next-due` are local branches whose work is on main.
 
 ## Owed
 
@@ -117,16 +122,16 @@ local branches whose work is on main (`62d878c`, `7b17f76`).
   Rust versions, and those.
 - A CPU that waits for a VRAM-to-VRAM transfer is held through a whole display here, and on neither
   emulator ([vram-dma.md](vram-dma.md)). No code yet.
-- The blanking rule and save states version 2 are in no Rust version yet; the raster rule is, on
-  unmerged branches ([raster-line.md](raster-line.md), "What the Rust versions must carry").
+- The raster rule, the blanking rule and the CPU's saved opcode are in pcengine-rust and -fast on
+  unmerged branches only (`carry-pce-line`; [raster-line.md](raster-line.md), "What the Rust versions must
+  carry").
 - **supergrafx-python's and pcenginecd-python's pins** of this board and its cores: to be moved
   after Aubrey has pushed huc6270-python, huc6280-python and this repository, not before (a pin
   names a commit on GitHub). Both add-ons pass on the new code, run side by side (table above).
 - No release tag exists: the `v0.2.0` tag went with the history reset of 2026-11-21, and
   CHANGELOG.md and `pyproject.toml` still say 0.2.0. A tag is the owner's call.
-- `pyproject.toml`'s comments say the two new cores are installed "from a sibling clone until
-  its GitHub repository exists"; both are public and the pins install from GitHub (checked
-  2026-12-22). A comment to fix in a code pass.
+- Tests for faults put in on purpose: of 54 tried on 2026-12-23, 17 passed all the tests (a scratch
+  trial; two or three of them may be ones that nothing can see).
 
 ## Milestones as closed
 
