@@ -68,3 +68,40 @@ def test_every_rom_group_draws_a_vertical_split_at_a_recorded_offset():
         # 8 dots the vblank default moved on 2026-11-19); the photograph-anchored calibration in
         # docs/restart.md is the judge.
         assert -12 <= offset <= 8
+
+
+LINE = 1365
+FIVE_MHZ = 4  # master clocks a dot
+
+
+def test_block_transfers_to_and_from_vram_end_where_the_photographs_show():
+    """The "X-cycle" screen: 14 colour changes, each at the end of a block transfer, most of them
+    from or to VRAM (docs/vram-access.md). An access that took no time put them up to 180 dots off.
+    """
+    pad = pads.Pad2()
+    system = build(Board(card=RomCard.from_path(ROM), pad=pad))
+    vce = system.board.vce
+    colours, write = [], vce.write
+
+    def record(offset, value, mclk):
+        if offset & 7 == 4:
+            colours.append(mclk)
+        write(offset, value, mclk)
+
+    vce.write = record
+    # SELECT runs the test from ROM; seven times RIGHT is the last screen
+    buttons = {60: pads.SELECT, **{100 + 20 * i: pads.RIGHT for i in range(7)}}
+    for frame in range(289):
+        pad.pressed = next((b for at, b in buttons.items() if at <= frame < at + 3), 0)
+        system.run_frame()
+    colours.clear()
+    system.run_frame()
+    assert len(colours) == 56
+    first, second = json.loads((ROOT / "covell_hardware_splits.json").read_text())[
+        "x_cycle_columns_rom"
+    ]
+    ends = colours[19:27] + colours[46:52]
+    half = LINE // 2
+    for end, column in zip(ends, first + second, strict=True):
+        moved = ((end - ends[0] + half) % LINE - half) / FIVE_MHZ
+        assert abs(moved - (column - first[0])) < 2.5  # dots: the photograph's 0.8, twice, and ours

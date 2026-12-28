@@ -82,7 +82,8 @@ the text, so the numbers carry about 1.2 dots of photographic error):
 - **"Within one cycle" is not shown.** Relative to the 2-cycle group the groups sit within 1.8
   dots of the hardware's (6-cycle group worst); one high-speed cycle is 0.75 dot and the photographs
   carry 1.2 dots of error, so the data neither prove nor refute one-cycle agreement.
-- Block-transfer and VRAM X-cycle rows were not measured (provisional, U1/U20).
+- Block-transfer and VRAM X-cycle rows were not measured (provisional, U1/U20). The VRAM rows were on
+  2026-12-27: [vram-access.md](vram-access.md).
 
 ### Calibration with the background (M2, 2026-10-24)
 

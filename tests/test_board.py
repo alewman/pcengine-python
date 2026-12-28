@@ -264,12 +264,14 @@ def test_power_up_is_zero_by_default_and_random_on_request_reproducibly():
 # --- the VDC's CPU slot (U1, provisional) -------------------------------------------------
 
 
-def test_vram_write_is_accepted_at_once_outside_the_display_and_commits_immediately():
+def test_vram_write_is_accepted_at_once_outside_the_display_and_stored_after_its_latency():
     board, cpu = make()
     vdc_reg(cpu, 0x00, 0x0200)
     cpu.write(HARDWARE_BASE, 0x02)
     cpu.write(HARDWARE_BASE + 2, 0x34)
     cpu.write(HARDWARE_BASE + 3, 0x12)
+    assert board.vdc.bsy
+    board.advance(28)  # 6 dots, to a dot, less the write's own time
     assert board.vdc.vram[0x200] == 0x1234
     assert not board.vdc.bsy
 
@@ -285,14 +287,14 @@ def _into_display(board, cpu):
     assert board.vdc.seq.active_start < board.mclk < board.vdc.seq.active_end
 
 
-def test_mode_0_vram_access_commits_within_one_slot_period():
+def test_mode_0_vram_access_commits_within_its_latency_and_one_slot_period():
     board, cpu = make(machine=FIXED_263)
     _into_display(board, cpu)
     cpu.write(HARDWARE_BASE, 0x02)
     cpu.write(HARDWARE_BASE + 2, 0x11)
     cpu.write(HARDWARE_BASE + 3, 0x22)  # accepted
     assert board.vdc.bsy or board.vdc.vram[0] == 0x2211
-    board.advance(8)  # mode 0 gives the CPU a slot every 2 dots = 8 master clocks at 5 MHz
+    board.advance(24 + 8)  # 6 dots, then mode 0's slot every 2 dots = 8 master clocks at 5 MHz
     assert board.vdc.vram[0] == 0x2211 and not board.vdc.bsy
 
 

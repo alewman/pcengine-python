@@ -37,7 +37,9 @@ dependencies = [
     # the scroll's place in the line; adadbe0 = that + the blanking flag's. Both change the machine
     # (docs/raster-line.md) and the saved state (state.VERSION 2). 49ea495 = adadbe0 + the CPU's
     # wait while sprites are fetched (docs/sprite-fetch.md): the machine changes, no saved field does.
-    "huc6270-python @ git+https://github.com/alewman/huc6270-python@49ea49561241a43e7fab325c3a76422399b7879f",
+    # bbcfbb1 = 49ea495 + the time of a CPU access (docs/vram-access.md), UNDER TRIAL: a commit of the
+    # branch farther-2026-12-27, not pushed.
+    "huc6270-python @ git+https://github.com/alewman/huc6270-python@bbcfbb1ba6506d9735966bdf5fadd89ba24cddda",
     # The PSG core, huc6280-psg-python, pinned by git commit: the PSG broken out of this
     # repository's psg/ package with its history on 2026-12-08 for pcfx-python's HuC6230
     # (behaviour unchanged: docs/status.md).
